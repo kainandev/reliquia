@@ -10,3 +10,6 @@ static/uploads/
 # Python
 __pycache__/
 .venv/
+
+# Arquivos baixados pelo gerador da Wiki
+tools/cache/

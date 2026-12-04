@@ -3,3 +3,4 @@ werkzeug>=3.0
 markdown2>=2.4.0
 # Só para o gerador da Wiki (tools/build_wiki.py), não é usado pelo site rodando:
 pyyaml>=6.0
+pillow>=10.0
