@@ -1,0 +1,17 @@
+# Site Relíquia em produção. O acesso de fora passa pelo Nginx Proxy Manager (rede "proxy").
+services:
+  reliquia:
+    build: .
+    container_name: reliquia
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./data/instance:/app/instance
+      - ./data/uploads:/app/static/uploads
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

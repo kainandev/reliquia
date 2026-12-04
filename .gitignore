@@ -13,3 +13,7 @@ __pycache__/
 
 # Arquivos baixados pelo gerador da Wiki
 tools/cache/
+
+# Configuração e dados do Docker em produção
+.env
+data/

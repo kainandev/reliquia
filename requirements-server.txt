@@ -1,0 +1,5 @@
+# Só o que o site precisa rodando no servidor (sem as ferramentas do gerador da Wiki).
+flask>=3.0
+werkzeug>=3.0
+markdown2>=2.4.0
+gunicorn>=22.0
