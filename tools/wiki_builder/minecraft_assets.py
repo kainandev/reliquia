@@ -99,6 +99,9 @@ class MinecraftAssets:
         item_texture = f'assets/minecraft/textures/item/{material_id}.png'
         if item_texture in self.files_in_jar:
             return self.scaled_flat_icon(self.first_animation_frame(self.read_image(item_texture)))
+        first_frame_texture = f'assets/minecraft/textures/item/{material_id}_00.png'  # bússola e relógio são quadros soltos
+        if first_frame_texture in self.files_in_jar:
+            return self.scaled_flat_icon(self.read_image(first_frame_texture))
         if material_id in SPECIAL_ICONS:
             texture_path, crop_box = SPECIAL_ICONS[material_id]
             return self.scaled_flat_icon(self.read_image(texture_path).crop(crop_box))

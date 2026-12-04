@@ -35,7 +35,7 @@ CACHE_FOLDER = os.path.join(TOOLS_FOLDER, 'cache')
 # Ícones usados no menu e nas páginas do site, além dos itens do plugin.
 SITE_ICONS = ['book', 'paper', 'writable_book', 'enchanted_book', 'emerald', 'diamond', 'nether_star', 'sunflower',
               'zombie_spawn_egg', 'allay_spawn_egg', 'grass_block', 'compass', 'filled_map', 'crafting_table',
-              'golden_apple', 'iron_sword', 'diamond_sword', 'ender_pearl', 'bricks', 'shield', 'player_head']
+              'golden_apple', 'iron_sword', 'diamond_sword', 'ender_pearl', 'bricks', 'shield']
 
 
 def read_arguments():
