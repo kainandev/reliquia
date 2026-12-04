@@ -1,248 +1,58 @@
 from flask import (Flask, render_template, request, redirect, url_for,
-                   session, jsonify, flash, abort, g)
+                   session, jsonify, flash, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
-from sqlite3 import connect, Error, Row
-from datetime import datetime
-import os, json, markdown2
+from datetime import datetime, timedelta
+import os, json, secrets, markdown2
 from functools import wraps
 
+from database.connection import db_q, db_one, db_insert, close_db
+from database.migration import migrate
+from security import csrf_token, check_csrf_token, safe_redirect_target, detect_image_format
+from util.upload_image import UploadImage
+
+# ─────────────────────────────────────────
+#  CONFIGURAÇÃO
+#  RELIQUIA_AMBIENTE=local liga o modo de desenvolvimento e o usuário de demonstração.
+#  Em produção não defina essa variável.
+# ─────────────────────────────────────────
+
+IS_LOCAL_ENVIRONMENT = os.environ.get('RELIQUIA_AMBIENTE', '') == 'local'
+PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
+INSTANCE_FOLDER = os.path.join(PROJECT_FOLDER, 'instance')
+MAX_UPLOAD_MEGABYTES = 8
+
+
+def load_secret_key():
+    """Chave que assina a sessão. Vem do ambiente; se não tiver, é criada uma vez e guardada em instance/."""
+    from_environment = os.environ.get('SECRET_KEY')
+    if from_environment:
+        return from_environment
+    os.makedirs(INSTANCE_FOLDER, exist_ok=True)
+    key_file = os.path.join(INSTANCE_FOLDER, 'secret_key.txt')
+    if not os.path.exists(key_file):
+        with open(key_file, 'w') as new_key_file:
+            new_key_file.write(secrets.token_hex(32))
+        os.chmod(key_file, 0o600)
+    with open(key_file) as existing_key_file:
+        return existing_key_file.read().strip()
+
+
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'reliquia-dev-secret-2025-change-me')
-DB_FILE = os.environ.get('DB_FILE', 'database.db')
+app.config.update(
+    SECRET_KEY=load_secret_key(),
+    DATABASE_FILE=os.environ.get('DB_FILE', os.path.join(PROJECT_FOLDER, 'database.db')),
+    MAX_CONTENT_LENGTH=MAX_UPLOAD_MEGABYTES * 1024 * 1024,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',
+    SESSION_COOKIE_SECURE=not IS_LOCAL_ENVIRONMENT,
+    PERMANENT_SESSION_LIFETIME=timedelta(days=30),
+)
+app.teardown_appcontext(close_db)
+app.before_request(check_csrf_token)
+app.jinja_env.globals['csrf_token'] = csrf_token
 
-# ─────────────────────────────────────────
-#  DATABASE
-# ─────────────────────────────────────────
+migrate(app.config['DATABASE_FILE'], IS_LOCAL_ENVIRONMENT)
 
-def get_db():
-    if 'db' not in g:
-        g.db = connect(DB_FILE)
-        g.db.row_factory = Row
-        g.db.execute("PRAGMA foreign_keys = ON")
-    return g.db
-
-@app.teardown_appcontext
-def close_db(e=None):
-    db = g.pop('db', None)
-    if db: db.close()
-
-def db_q(query, params=()):
-    db = get_db()
-    try:
-        cur = db.execute(query, params)
-        db.commit()
-        return [dict(r) for r in cur.fetchall()]
-    except Error as e:
-        db.rollback()
-        app.logger.error(f"DB Error: {e}\nQuery: {query}")
-        return []
-
-def db_one(query, params=()):
-    r = db_q(query, params)
-    return r[0] if r else None
-
-def db_insert(query, params=()):
-    db = get_db()
-    try:
-        cur = db.execute(query, params)
-        db.commit()
-        return cur.lastrowid
-    except Error as e:
-        db.rollback()
-        app.logger.error(f"DB Insert Error: {e}")
-        return None
-
-# ─────────────────────────────────────────
-#  INIT DB
-# ─────────────────────────────────────────
-
-def init_db():
-    db = connect(DB_FILE)
-    db.row_factory = Row
-    db.execute("PRAGMA foreign_keys = ON")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        username TEXT NOT NULL UNIQUE,
-        email TEXT NOT NULL UNIQUE,
-        password_hash TEXT NOT NULL,
-        minecraft_nick TEXT DEFAULT '',
-        role TEXT DEFAULT 'Forasteiro',
-        banned INTEGER DEFAULT 0,
-        ban_reason TEXT DEFAULT '',
-        banned_by INTEGER DEFAULT NULL,
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS role_permissions (
-        role_name TEXT PRIMARY KEY,
-        permissions TEXT NOT NULL DEFAULT '{}'
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS posts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        author_id INTEGER NOT NULL,
-        title TEXT NOT NULL,
-        content TEXT NOT NULL,
-        post_type TEXT DEFAULT 'forum',
-        version_tag TEXT DEFAULT '',
-        status TEXT DEFAULT 'open',
-        pinned INTEGER DEFAULT 0,
-        featured INTEGER DEFAULT 0,
-        image_urls TEXT DEFAULT '[]',
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (author_id) REFERENCES users(id)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS timeline (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        post_id INTEGER NOT NULL,
-        event_date TEXT NOT NULL,
-        is_version_milestone INTEGER DEFAULT 0,
-        version_id INTEGER DEFAULT NULL,
-        FOREIGN KEY (post_id) REFERENCES posts(id)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS post_reviews (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        post_id INTEGER NOT NULL,
-        user_id INTEGER NOT NULL,
-        review_type TEXT NOT NULL,
-        body TEXT DEFAULT '',
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (post_id) REFERENCES posts(id),
-        FOREIGN KEY (user_id) REFERENCES users(id)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS reactions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        post_id INTEGER DEFAULT NULL,
-        user_id INTEGER NOT NULL,
-        reaction TEXT NOT NULL,
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE(post_id, user_id, reaction)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS server_versions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL UNIQUE,
-        description TEXT DEFAULT '',
-        start_date TEXT DEFAULT '',
-        end_date TEXT DEFAULT '',
-        is_current INTEGER DEFAULT 0,
-        post_id INTEGER DEFAULT NULL,
-        map_zip TEXT DEFAULT '',
-        map_mcworld TEXT DEFAULT '',
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS version_players (
-        version_id INTEGER NOT NULL,
-        user_id INTEGER NOT NULL,
-        PRIMARY KEY (version_id, user_id),
-        FOREIGN KEY (version_id) REFERENCES server_versions(id),
-        FOREIGN KEY (user_id) REFERENCES users(id)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS achievements (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        description TEXT DEFAULT '',
-        icon TEXT DEFAULT 'nether_star',
-        color TEXT DEFAULT '#FFAA00',
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS user_achievements (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER NOT NULL,
-        achievement_id INTEGER NOT NULL,
-        awarded_by INTEGER,
-        awarded_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE(user_id, achievement_id)
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS site_settings (
-        key TEXT PRIMARY KEY,
-        value TEXT DEFAULT ''
-    )""")
-
-    db.execute("""CREATE TABLE IF NOT EXISTS image_comments (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        image_name TEXT NOT NULL,
-        nick TEXT NOT NULL,
-        comentario TEXT NOT NULL,
-        data_envio TEXT DEFAULT CURRENT_TIMESTAMP
-    )""")
-
-    db.commit()
-
-    # Default role permissions
-    default_permissions = {
-        'Forasteiro': dict(comment=True, react=True, create_post=False,
-                           upload_photos=False, post_timeline=False, archive_posts=False,
-                           ban_users=False, manage_roles=False, soft_delete_comments=False,
-                           pin_posts=False, view_admin=False, manage_versions=False,
-                           manage_settings=False, manage_featured=False, full_admin=False),
-        'Jogador':    dict(comment=True, react=True, create_post=True,
-                           upload_photos=True, post_timeline=True, archive_posts=False,
-                           ban_users=False, manage_roles=False, soft_delete_comments=False,
-                           pin_posts=False, view_admin=False, manage_versions=False,
-                           manage_settings=False, manage_featured=False, full_admin=False),
-        'Moderador':  dict(comment=True, react=True, create_post=True,
-                           upload_photos=True, post_timeline=True, archive_posts=True,
-                           ban_users=True, manage_roles=True, soft_delete_comments=True,
-                           pin_posts=True, view_admin=True, manage_versions=False,
-                           manage_settings=False, manage_featured=False, full_admin=False),
-        'Master':     dict(comment=True, react=True, create_post=True,
-                           upload_photos=True, post_timeline=True, archive_posts=True,
-                           ban_users=True, manage_roles=True, soft_delete_comments=True,
-                           pin_posts=True, view_admin=True, manage_versions=True,
-                           manage_settings=True, manage_featured=True, full_admin=True),
-    }
-    for role, perms in default_permissions.items():
-        if not db.execute("SELECT role_name FROM role_permissions WHERE role_name=?", (role,)).fetchone():
-            db.execute("INSERT INTO role_permissions (role_name,permissions) VALUES (?,?)",
-                       (role, json.dumps(perms)))
-
-    defaults = {
-        'server_name': 'Reliquia', 'server_ip': '', 'server_ip_visible': '1',
-        'home_title': 'Reliquia Server', 'home_subtitle': 'Servidor de Minecraft multiplayer',
-        'home_description': 'Entre agora e faça parte dessa jornada entre versões e eras!',
-        'discord_url': 'https://discord.gg/5tNdasxqJ8', 'maintenance_mode': '0',
-        'r2_endpoint': '', 'r2_access_key': '', 'r2_secret_key': '',
-        'r2_bucket': '', 'r2_public_url': '',
-    }
-    for k, v in defaults.items():
-        if not db.execute("SELECT key FROM site_settings WHERE key=?", (k,)).fetchone():
-            db.execute("INSERT INTO site_settings (key,value) VALUES (?,?)", (k, v))
-
-    for v in ['1', '2', '3']:
-        vname = v + '.0'
-        if not db.execute("SELECT id FROM server_versions WHERE name=?", (vname,)).fetchone():
-            db.execute("INSERT INTO server_versions (name,is_current) VALUES (?,?)",
-                       (vname, 1 if v == '3' else 0))
-
-    # Default achievements
-    ach_defaults = [
-        ('O Explorador',      'Jogou em pelo menos 2 versões do servidor',     'ender_pearl',        '#58c8c0'),
-        ('Cupim de Montanha', 'Construiu nas alturas máximas do mundo',        'diamond_pickaxe',    '#8b949e'),
-        ('Veterano',          'Membro do servidor desde o início',             'golden_sword',        '#d29922'),
-        ('Arquiteto',         'Construiu estruturas que marcaram o servidor',  'bricks',              '#3fb950'),
-        ('Sobrevivente',      'Sobreviveu à primeira noite no servidor',       'shield',              '#a371f7'),
-        ('Comerciante',       'Realizou trocas com outros jogadores',          'emerald',             '#3fb950'),
-        ('Lendário',          'Jogador que deixou sua marca na Reliquia',      'nether_star',         '#FFAA00'),
-        ('Corajoso',          'Nunca recuou de um desafio no servidor',        'iron_sword',          '#f85149'),
-    ]
-    for name, desc, icon, color in ach_defaults:
-        if not db.execute("SELECT id FROM achievements WHERE name=?", (name,)).fetchone():
-            db.execute("INSERT INTO achievements (name,description,icon,color) VALUES (?,?,?,?)",
-                       (name, desc, icon, color))
-
-    db.commit()
-    db.close()
-    print("✅ Database initialized.")
 
 
 # ─────────────────────────────────────────
@@ -339,8 +149,9 @@ def inject_globals():
 # ─────────────────────────────────────────
 
 def render_md(text):
+    """Markdown do post vira HTML. safe_mode='escape' transforma qualquer HTML digitado em texto (bloqueia XSS)."""
     if not text: return ''
-    return markdown2.markdown(text, extras=[
+    return markdown2.markdown(text, safe_mode='escape', extras=[
         'fenced-code-blocks','tables','strike','task_list','header-ids','cuddled-lists'])
 
 def fmt_date(s):
@@ -382,10 +193,11 @@ def login():
             if user['banned']:
                 flash(f'Conta banida. Motivo: {user["ban_reason"]}', 'danger')
                 return redirect(url_for('login'))
+            session.clear()
             session.permanent = True
             session.update(user_id=user['id'], username=user['username'], role=user['role'])
             flash(f'Bem-vindo de volta, {user["username"]}! ⚔️', 'success')
-            return redirect(request.args.get('next') or url_for('index'))
+            return redirect(safe_redirect_target(request.args.get('next'), url_for('index')))
         flash('Usuário ou senha incorretos.', 'danger')
     return render_template('auth/login.html')
 
@@ -875,33 +687,20 @@ def delete_review(rid):
 @login_required
 def upload_image():
     if not has_permission('upload_photos'):
-        return jsonify({'error':'Sem permissão'}), 403
-    f = request.files.get('file')
-    if not f: return jsonify({'error':'Sem arquivo'}), 400
-    ext = (f.filename.rsplit('.',1)[-1].lower()) if '.' in f.filename else ''
-    if ext not in ('png','jpg','jpeg','gif','webp'):
-        return jsonify({'error':'Tipo não permitido'}), 400
-    settings = {r['key']:r['value'] for r in db_q("SELECT key,value FROM site_settings")}
-    r2_ep = settings.get('r2_endpoint') or os.environ.get('R2_ENDPOINT','')
-    if r2_ep:
-        try:
-            import boto3
-            s3 = boto3.client('s3', endpoint_url=r2_ep,
-                              aws_access_key_id=settings.get('r2_access_key',''),
-                              aws_secret_access_key=settings.get('r2_secret_key',''),
-                              region_name='auto')
-            fname = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{session['user_id']}.{ext}"
-            s3.upload_fileobj(f, settings.get('r2_bucket',''), fname,
-                              ExtraArgs={'ContentType': f.content_type})
-            return jsonify({'url': settings.get('r2_public_url','').rstrip('/')+'/'+fname})
-        except Exception as e:
-            return jsonify({'error': str(e)}), 500
-    else:
-        upload_dir = os.path.join(app.root_path, 'static', 'uploads')
-        os.makedirs(upload_dir, exist_ok=True)
-        fname = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{session['user_id']}.{ext}"
-        f.save(os.path.join(upload_dir, fname))
-        return jsonify({'url': f'/static/uploads/{fname}'})
+        return jsonify({'error': 'Sem permissão'}), 403
+    sent_file = request.files.get('file')
+    if not sent_file:
+        return jsonify({'error': 'Nenhum arquivo enviado'}), 400
+    image_format = detect_image_format(sent_file)
+    if not image_format:
+        return jsonify({'error': 'Envie uma imagem PNG, JPG, GIF ou WEBP'}), 400
+    uploader = UploadImage(local_folder=os.path.join(app.root_path, 'static', 'uploads'))
+    try:
+        url = uploader.save(sent_file.read(), image_format, session['user_id'])
+    except Exception as error:
+        app.logger.error(f"Falha ao guardar imagem: {error}")
+        return jsonify({'error': 'Não foi possível guardar a imagem agora'}), 500
+    return jsonify({'url': url})
 
 
 # ─────────────────────────────────────────
@@ -1074,8 +873,7 @@ def admin_settings():
     if not has_permission('manage_settings'): abort(403)
     if request.method == 'POST':
         keys = ['server_name','server_ip','server_ip_visible','home_title',
-                'home_subtitle','home_description','discord_url','maintenance_mode',
-                'r2_endpoint','r2_access_key','r2_secret_key','r2_bucket','r2_public_url']
+                'home_subtitle','home_description','discord_url','maintenance_mode']
         for k in keys:
             v = '1' if request.form.get(k) else '0' if k in ('server_ip_visible','maintenance_mode') else request.form.get(k,'')
             db_q("INSERT OR REPLACE INTO site_settings (key,value) VALUES (?,?)", (k,v))
@@ -1175,21 +973,6 @@ def admin_achievements():
 
 
 # ─────────────────────────────────────────
-#  LEGACY
-# ─────────────────────────────────────────
-
-@app.route('/comentar-imagem', methods=['POST'])
-def comentar_imagem():
-    db_insert("INSERT INTO image_comments (image_name,nick,comentario) VALUES (?,?,?)",
-              (request.form.get('image_name'), request.form.get('nick'), request.form.get('comentario')))
-    return '', 204
-
-@app.route('/comentarios/<imagem>')
-def comentarios(imagem):
-    return jsonify(db_q("SELECT nick,comentario,data_envio FROM image_comments WHERE image_name=? ORDER BY data_envio DESC", (imagem,)))
-
-
-# ─────────────────────────────────────────
 #  ERRORS
 # ─────────────────────────────────────────
 
@@ -1201,6 +984,9 @@ def err_404(e): return render_template('errors/404.html'), 404
 def err_500(e): return render_template('errors/500.html'), 500
 
 
+@app.errorhandler(400)
+def err_400(e): return render_template('errors/400.html', message=e.description), 400
+
+
 if __name__ == '__main__':
-    init_db()
-    app.run(debug=True, host='0.0.0.0', port=4589)
+    app.run(debug=IS_LOCAL_ENVIRONMENT, host='0.0.0.0', port=4589)

@@ -1,5 +1,12 @@
-# Ignorar o arquivo database.db
+# Banco de dados local
 database.db
 
-# Padrões comuns para projetos Python
+# Chave secreta gerada na primeira execução
+instance/
+
+# Imagens enviadas no ambiente local
+static/uploads/
+
+# Python
 __pycache__/
+.venv/

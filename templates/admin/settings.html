@@ -76,40 +76,6 @@
     </div>
   </div>
 
-  <!-- ── Cloudflare R2 ── -->
-  <div class="mc-card p-4 mb-4" style="border-top:2px solid var(--mc-purple);">
-    <h2 class="fs-5 fw-bold mb-1"><i class="bi bi-cloud-fill me-2 text-mc-purple"></i>Cloudflare R2 — Upload de Imagens</h2>
-    <p class="text-mc-muted mb-3" style="font-size:.85rem;">
-      Configure o bucket R2 para armazenar imagens de posts. Se não configurado, as imagens ficam salvas em <code class="mc-code">/static/uploads/</code> localmente.
-    </p>
-    <div class="row g-3">
-      <div class="col-12">
-        <label class="mc-label">Endpoint R2</label>
-        <input type="text" name="r2_endpoint" class="form-control mc-input" value="{{ settings.r2_endpoint }}"
-               placeholder="https://<account-id>.r2.cloudflarestorage.com">
-      </div>
-      <div class="col-md-6">
-        <label class="mc-label">Access Key ID</label>
-        <input type="text" name="r2_access_key" class="form-control mc-input" value="{{ settings.r2_access_key }}"
-               placeholder="••••••••••••••••••••">
-      </div>
-      <div class="col-md-6">
-        <label class="mc-label">Secret Access Key</label>
-        <input type="password" name="r2_secret_key" class="form-control mc-input" value="{{ settings.r2_secret_key }}"
-               placeholder="••••••••••••••••••••••••••••••••••••••••">
-      </div>
-      <div class="col-md-6">
-        <label class="mc-label">Nome do Bucket</label>
-        <input type="text" name="r2_bucket" class="form-control mc-input" value="{{ settings.r2_bucket }}"
-               placeholder="reliquia-media">
-      </div>
-      <div class="col-md-6">
-        <label class="mc-label">URL Pública do Bucket</label>
-        <input type="text" name="r2_public_url" class="form-control mc-input" value="{{ settings.r2_public_url }}"
-               placeholder="https://media.seudominio.com">
-      </div>
-    </div>
-  </div>
 
   <div class="d-flex gap-2">
     <button type="submit" class="btn btn-mc-primary px-4">

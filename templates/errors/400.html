@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Requisição inválida | {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <h1 class="mc-title fs-3 mb-3">Algo deu errado</h1>
+  <p class="text-secondary mb-4">{{ message or 'Recarregue a página e tente de novo.' }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-mc">Voltar ao início</a>
+</div>
+{% endblock %}
