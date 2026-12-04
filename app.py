@@ -9,6 +9,7 @@ from database.connection import db_q, db_one, db_insert, close_db
 from database.migration import migrate
 from security import csrf_token, check_csrf_token, safe_redirect_target, detect_image_format
 from util.upload_image import UploadImage
+from wiki.routes import wiki_blueprint
 
 # ─────────────────────────────────────────
 #  CONFIGURAÇÃO
@@ -52,6 +53,7 @@ app.before_request(check_csrf_token)
 app.jinja_env.globals['csrf_token'] = csrf_token
 
 migrate(app.config['DATABASE_FILE'], IS_LOCAL_ENVIRONMENT)
+app.register_blueprint(wiki_blueprint)
 
 
 

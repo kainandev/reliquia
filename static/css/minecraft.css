@@ -1,44 +1,72 @@
 /* ============================================================
-   RELIQUIA — Minecraft Bootstrap Theme
+   RELÍQUIA: tema do site no estilo das wikis de Minecraft
+   (fundo azul-marinho, cartões chanfrados coloridos e fonte pixel)
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;600;700&display=swap');
-
-/* ── Variables ── */
-:root {
-  --mc-bg:        #0d1117;
-  --mc-surface:   #161b22;
-  --mc-surface-2: #21262d;
-  --mc-border:    #30363d;
-  --mc-text:      #c9d1d9;
-  --mc-muted:     #8b949e;
-
-  --mc-green:     #3fb950;
-  --mc-green-dk:  #238636;
-  --mc-teal:      #58c8c0;
-  --mc-gold:      #d29922;
-  --mc-red:       #f85149;
-  --mc-purple:    #a371f7;
-  --mc-blue:      #4fa8e0;
-
-  --mc-grass:     #5a8a1f;
-  --mc-dirt:      #6b3f2a;
-
-  /* role colours */
-  --role-forasteiro: #8b949e;
-  --role-jogador:    #3fb950;
-  --role-moderador:  #a371f7;
-  --role-master:     #d29922;
+@font-face {
+  font-family: 'Monocraft';
+  src: url('../fonts/Monocraft.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Monocraft';
+  src: url('../fonts/Monocraft-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
 }
 
-/* ── Base ── */
+:root {
+  --mc-bg:        #1a1f2e;
+  --mc-surface:   #252b3b;
+  --mc-surface-2: #2d3448;
+  --mc-border:    #3d4458;
+  --mc-text:      #e2e6ee;
+  --mc-muted:     #9ca3af;
+
+  /* Cores dos cartões: base (fundo), dark (borda e sombra de baixo), light (destaque) */
+  --mc-green:       #12a148;
+  --mc-green-dk:    #0c632f;
+  --mc-green-light: #1ed45f;
+  --mc-purple:      #643ebb;
+  --mc-purple-dk:   #47198f;
+  --mc-purple-light:#8a5de8;
+  --mc-orange:      #e37221;
+  --mc-orange-dk:   #b8570d;
+  --mc-red:         #cd0909;
+  --mc-red-dk:      #6b0606;
+  --mc-teal:        #378f8b;
+  --mc-teal-dk:     #174542;
+  --mc-teal-light:  #4dc4bf;
+  --mc-dark:        #273043;
+  --mc-dark-dk:     #1e2431;
+  --mc-gold:        #ffaa00;
+  --mc-blue:        #4fa8e0;
+
+  --mc-bevel: inset 0 0 0 2px rgba(255, 255, 255, .16);
+  --mc-drop-depth: 6px;
+  --mc-ambient: 0 9px 14px rgba(0, 0, 0, .22);
+  --mc-font: 'Monocraft', monospace;
+
+  --role-forasteiro: #aaaaaa;
+  --role-jogador:    #55ff55;
+  --role-moderador:  #ff55ff;
+  --role-master:     #ffaa00;
+
+  --bs-body-bg: var(--mc-bg);
+  --bs-body-color: var(--mc-text);
+  --bs-border-color: var(--mc-border);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   background-color: var(--mc-bg);
+  background-image: radial-gradient(ellipse at top, #232a3d 0%, var(--mc-bg) 60%);
+  background-attachment: fixed;
   color: var(--mc-text);
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: .92rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: .95rem;
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
@@ -46,26 +74,23 @@ body {
 }
 
 main { flex: 1; }
-
-a { color: var(--mc-teal); }
-a:hover { color: var(--mc-green); }
-
+a { color: var(--mc-teal-light); }
+a:hover { color: var(--mc-green-light); }
 hr { border-color: var(--mc-border); opacity: 1; }
+img.pixelated, .pixelated img { image-rendering: pixelated; }
 
-/* ── Typography ── */
+.mc-title, .mc-vt, h1, h2, h3, h4, h5, h6, .mc-font {
+  font-family: var(--mc-font);
+}
 .mc-title {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(.7rem, 1.5vw, 1.1rem);
-  letter-spacing: .05em;
-  line-height: 1.8;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.3;
   text-shadow: 2px 2px 0 #000;
+  color: #fff;
 }
-.mc-vt {
-  font-family: 'VT323', monospace;
-  font-size: 1.4rem;
-  letter-spacing: .04em;
-}
-h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.mc-vt { font-size: 1.1rem; }
+h1, h2, h3, h4, h5, h6 { font-weight: 700; }
 
 /* ── Navbar ── */
 .mc-navbar {
@@ -76,7 +101,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 }
 
 .mc-brand {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--mc-font);
   font-size: .75rem;
   color: var(--mc-green) !important;
   text-decoration: none;
@@ -106,7 +131,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   border: 1px solid var(--mc-border);
   border-radius: 3px;
   padding: .2rem .7rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .8rem;
   color: var(--mc-teal);
   display: flex;
@@ -120,7 +145,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 /* ── Role Badges ── */
 .mc-role {
   font-size: .65rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-weight: 700;
   padding: .15rem .45rem;
   border-radius: 2px;
@@ -157,7 +182,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   background: var(--mc-green-dk);
   border: 1px solid var(--mc-green);
   color: #fff;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-weight: 700;
   border-radius: 2px;
   letter-spacing: .03em;
@@ -169,7 +194,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   background: var(--mc-surface-2);
   border: 1px solid var(--mc-border);
   color: var(--mc-text);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-weight: 600;
   border-radius: 2px;
 }
@@ -180,7 +205,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   border: 1px solid var(--mc-red);
   color: var(--mc-red);
   border-radius: 2px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-weight: 600;
 }
 .btn-mc-danger:hover { background: var(--mc-red); color: #fff; }
@@ -190,7 +215,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   border: 1px solid var(--mc-gold);
   color: var(--mc-gold);
   border-radius: 2px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-weight: 600;
 }
 .btn-mc-gold:hover { background: var(--mc-gold); color: #000; }
@@ -235,7 +260,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 }
 
 .version-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .65rem;
   background: rgba(88,200,192,.15);
   color: var(--mc-teal);
@@ -244,7 +269,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   padding: .1rem .4rem;
 }
 .version-badge-post {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   background: rgba(88,200,192,.1);
   color: var(--mc-teal);
   border: 1px solid rgba(88,200,192,.35);
@@ -262,7 +287,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   padding: .2rem .55rem;
   cursor: pointer;
   transition: all .15s;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   display: inline-flex;
   align-items: center;
   gap: .25rem;
@@ -298,7 +323,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   border: 1px solid var(--mc-border);
   border-radius: 3px;
   padding: .1rem .4rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .85em;
   color: var(--mc-teal);
 }
@@ -397,7 +422,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 .timeline-regular-card:hover { border-color: #4a5568; }
 
 .timeline-date-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .72rem;
   background: var(--mc-surface-2);
   border: 1px solid var(--mc-border);
@@ -449,7 +474,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 .mc-stat-card.gold::before   { background: var(--mc-gold); }
 .mc-stat-card.purple::before { background: var(--mc-purple); }
 .mc-stat-num {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--mc-font);
   font-size: 1.6rem;
   line-height: 1.4;
 }
@@ -460,7 +485,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   border: 1px solid var(--mc-border) !important;
   color: var(--mc-text) !important;
   border-radius: 2px !important;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
 }
 .mc-input:focus {
   border-color: var(--mc-green) !important;
@@ -482,7 +507,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   color: var(--mc-text) !important;
   border: 1px solid var(--mc-border) !important;
   border-radius: 0 0 2px 2px !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  font-family: var(--mc-font) !important;
 }
 .editor-toolbar {
   background: var(--mc-surface) !important;
@@ -534,7 +559,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   font-size: 2rem;
   color: #fff;
   cursor: pointer;
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--mc-font);
   font-size: 1.2rem;
 }
 
@@ -611,7 +636,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   color: var(--mc-text);
   border-radius: 2px !important;
   margin: 0 2px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .82rem;
 }
 .mc-pagination .page-link:hover { background: var(--mc-border); color: #fff; border-color: var(--mc-border); }
@@ -621,7 +646,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
 /* ── Alerts ── */
 .mc-alert {
   border-radius: 2px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
   font-size: .88rem;
   border-left-width: 4px;
 }
@@ -640,7 +665,7 @@ h1,h2,h3,h4,h5,h6 { font-family: 'JetBrains Mono', monospace; font-weight: 700; 
   padding: 1.5rem;
 }
 .mc-footer-brand {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--mc-font);
   font-size: .7rem;
   color: var(--mc-green);
   text-shadow: 1px 1px 0 #000;
@@ -717,7 +742,7 @@ code.mc-code {
   color: var(--mc-teal);
   padding: .1rem .4rem;
   border-radius: 2px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mc-font);
 }
 .border-start-green { border-left: 3px solid var(--mc-green) !important; }
 .border-start-gold  { border-left: 3px solid var(--mc-gold) !important; }
@@ -739,3 +764,99 @@ code.mc-code {
   .admin-wrap { flex-direction: column; }
   .mc-stat-num { font-size: 1.2rem; }
 }
+
+/* ============================================================
+   Componentes no estilo da referência (vêm por último para valer
+   por cima das regras antigas com o mesmo nome)
+   ============================================================ */
+
+/* Barra superior escura com borda de grama */
+.mc-navbar {
+  background: #11151f;
+  border-bottom: 3px solid #000;
+  box-shadow: 0 3px 0 var(--mc-green-dk), 0 6px 14px rgba(0, 0, 0, .45);
+  padding: .5rem 1rem;
+}
+.mc-brand { font-family: var(--mc-font); font-weight: 700; font-size: 1.05rem; color: #fff !important; }
+.mc-brand img { width: 32px; height: 32px; image-rendering: pixelated; }
+.mc-navbar .nav-link { font-family: var(--mc-font); font-size: .85rem; border-radius: 4px; }
+.mc-navbar .nav-link.active { background: var(--mc-green); box-shadow: inset 0 -3px 0 var(--mc-green-dk); }
+
+/* Botões chanfrados: base colorida, borda preta e "degrau" embaixo */
+.btn-mc, .btn-mc-primary, .btn-mc-secondary, .btn-mc-danger, .btn-mc-gold {
+  font-family: var(--mc-font);
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid #000;
+  border-radius: 4px;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .7);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .35), inset 0 2px 0 rgba(255, 255, 255, .25);
+  transition: transform .1s, filter .1s;
+}
+.btn-mc, .btn-mc-primary { background: var(--mc-green); }
+.btn-mc-secondary { background: #6b7280; }
+.btn-mc-danger { background: var(--mc-red); }
+.btn-mc-gold { background: var(--mc-orange); }
+.btn-mc:hover, .btn-mc-primary:hover, .btn-mc-secondary:hover, .btn-mc-danger:hover, .btn-mc-gold:hover {
+  color: #fff;
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.btn-mc:active, .btn-mc-primary:active, .btn-mc-secondary:active { transform: translateY(1px); }
+
+/* Cartão chanfrado (o "bloco" da referência). Cor trocada pelas classes mc-card-green, -purple etc. */
+.mc-card, .mc-block {
+  --card-base: var(--mc-surface);
+  --card-dark: var(--mc-dark-dk);
+  background: var(--card-base);
+  border: 2px solid var(--card-dark);
+  border-radius: 6px;
+  box-shadow: var(--mc-bevel), 0 var(--mc-drop-depth) 0 var(--card-dark), var(--mc-ambient);
+  margin-bottom: var(--mc-drop-depth);
+}
+.mc-card:hover { border-color: var(--card-dark); }
+.mc-card-green  { --card-base: var(--mc-green);  --card-dark: var(--mc-green-dk); color: #fff; }
+.mc-card-purple { --card-base: var(--mc-purple); --card-dark: var(--mc-purple-dk); color: #fff; }
+.mc-card-orange { --card-base: var(--mc-orange); --card-dark: var(--mc-orange-dk); color: #fff; }
+.mc-card-red    { --card-base: var(--mc-red);    --card-dark: var(--mc-red-dk); color: #fff; }
+.mc-card-teal   { --card-base: var(--mc-teal);   --card-dark: var(--mc-teal-dk); color: #fff; }
+.mc-card-dark   { --card-base: var(--mc-dark);   --card-dark: var(--mc-dark-dk); }
+a.mc-card { display: block; color: inherit; text-decoration: none; transition: transform .15s; }
+a.mc-card:hover { transform: translateY(-3px); color: inherit; }
+
+/* Título de seção com faixa colorida embaixo, como os cabeçalhos da referência */
+.mc-section-title {
+  font-family: var(--mc-font);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  border-bottom: 3px solid var(--mc-border);
+  padding-bottom: .4rem;
+  margin: 2rem 0 1rem;
+}
+
+.mc-hero {
+  background: linear-gradient(180deg, rgba(17, 21, 31, .2), rgba(17, 21, 31, .95)), var(--hero-image, none) center / cover;
+  border-bottom: 3px solid #000;
+}
+
+.mc-input, .form-control, .form-select {
+  background: #11151f;
+  border: 2px solid #000;
+  color: var(--mc-text);
+  border-radius: 4px;
+}
+.mc-input:focus, .form-control:focus, .form-select:focus {
+  background: #11151f;
+  color: #fff;
+  border-color: var(--mc-green-light);
+  box-shadow: 0 0 0 .15rem rgba(30, 212, 95, .25);
+}
+
+.mc-footer {
+  background: #11151f;
+  border-top: 3px solid #000;
+  padding: 2rem 0 1.5rem;
+  margin-top: 3rem;
+}
+.mc-footer-brand { font-family: var(--mc-font); font-weight: 700; color: #fff; }

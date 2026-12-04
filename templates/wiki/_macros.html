@@ -1,0 +1,55 @@
+{#
+  Peças da interface do Minecraft usadas em toda a Wiki.
+  Os textos dos itens (name_html e lines_html) vêm prontos e escapados do gerador (tools/wiki_builder/minimessage.py),
+  por isso usam |safe.
+#}
+
+{% macro slot(item, large=False) -%}
+{%- if item -%}
+<span class="mc-slot{% if large %} mc-slot-large{% endif %}{% if item.glint %} mc-glint{% endif %}"
+      {% if item.glint %}style="--icon:url('{{ item.icon }}')"{% endif %}
+      tabindex="0" aria-label="{{ item.name_text }}">
+  <img class="mc-slot-icon" src="{{ item.icon }}" alt="{{ item.name_text }}" loading="lazy">
+  {%- if item.amount and item.amount > 1 %}<span class="mc-slot-amount">{{ item.amount }}</span>{% endif %}
+  <template class="mc-tooltip-content">
+    <div class="mc-tooltip-name">{{ item.name_html|safe }}</div>
+    {%- for line in item.lines_html %}<div class="mc-tooltip-line">{{ line|safe }}</div>{% endfor %}
+  </template>
+</span>
+{%- else -%}
+<span class="mc-slot mc-slot-empty{% if large %} mc-slot-large{% endif %}"></span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro window(title_html, slots) -%}
+<div class="mc-window">
+  <div class="mc-window-title">{{ title_html|safe }}</div>
+  <div class="mc-window-grid">
+    {%- for item in slots %}{{ slot(item) }}{% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro trade_row(ingredients, result) -%}
+<div class="mc-trade">
+  {% for ingredient in ingredients %}{{ slot(ingredient) }}{% endfor %}
+  <span class="mc-arrow">→</span>
+  {{ slot(result) }}
+  <span class="ms-2 small text-dark mc-font">{{ result.name_text }}</span>
+</div>
+{%- endmacro %}
+
+{% macro crafting(recipe) -%}
+<div class="mc-window">
+  <div class="mc-window-title">{{ recipe.title }}</div>
+  <div class="mc-crafting">
+    <div class="mc-crafting-grid">{% for item in recipe.grid %}{{ slot(item) }}{% endfor %}</div>
+    <span class="mc-arrow">→</span>
+    {{ slot(recipe.result, large=True) }}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro stat(label, value) -%}
+<div class="mc-stat-row"><span class="mc-stat-label">{{ label }}</span><span class="mc-stat-value">{{ value }}</span></div>
+{%- endmacro %}

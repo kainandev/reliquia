@@ -1,0 +1,52 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot, window, trade_row %}
+{% block title %}{{ page.name }} | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">{{ page.name }}</li>{% endblock %}
+
+{% block wiki_content %}
+<div class="row g-4 align-items-start">
+  <div class="col-md-4">
+    <div class="mc-card mc-card-purple mc-infobox">
+      <div class="mc-infobox-header">
+        <h1 class="mc-infobox-title">{{ page.name }}</h1>
+        <span class="mc-infobox-subtitle">{{ mage.entity_name }}</span>
+      </div>
+      {% if mage.model %}<div class="mc-model-viewer" data-model="{{ mage.model }}"><span class="mc-model-hint">Arraste para girar</span></div>{% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    {% if page.shop == 'illusionist' %}
+    <p>Vende artefatos, talismãs e feitiços. Paga com as moedas do banco.</p>
+    {{ window(shop.title_html, shop.slots) }}
+    <ul class="small text-mc-muted mt-3">
+      <li>Linhas de cima: artefatos (poder com o botão direito).</li>
+      <li>Meio: talismãs (efeito enquanto estão no inventário).</li>
+      <li>Última linha: feitiços jogados na hora.</li>
+    </ul>
+
+    {% elif page.shop == 'rune_table' %}
+    <p>Monta itens raros com runas na mesa de encantamento. Coloque as runas nos 4 cantos.</p>
+    {{ window(shop.title_html, shop.slots) }}
+    <h2 class="mc-section-title fs-5">Receitas</h2>
+    <div class="mc-window">
+      {% for recipe in shop.recipes %}
+      <div class="mc-trade">
+        {% for rune in recipe.runes %}{{ slot(rune) }}{% endfor %}
+        <span class="mc-arrow">→</span>
+        {{ slot(recipe.result) }}
+        <span class="ms-2 small text-dark mc-font">{{ recipe.result.name_text }} · {{ recipe.coins }} Coin</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% elif page.shop == 'evoker' %}
+    <p>Vende ovos de mobs na tela de troca, como um villager.</p>
+    <div class="mc-window">
+      <div class="mc-window-title">{{ shop.title_html|safe }}</div>
+      {% for trade in shop.trades %}{{ trade_row(trade.ingredients, trade.result) }}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

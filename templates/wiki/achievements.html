@@ -1,0 +1,27 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot %}
+{% block title %}Conquistas | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Conquistas</li>{% endblock %}
+
+{% block wiki_content %}
+{% set achievements = wiki.achievements %}
+<h1 class="mc-title fs-3 mb-2">Conquistas</h1>
+<p>Cada conquista do jogo (tecla L) paga uma vez só.</p>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6"><div class="mc-card mc-card-green p-3 h-100 mc-font">Conquista normal<div class="fs-4">{{ achievements.normal_coins }} {{ achievements.currency }}</div></div></div>
+  <div class="col-sm-6"><div class="mc-card mc-card-purple p-3 h-100 mc-font">Conquista secreta<div class="fs-4">{{ achievements.secret_coins }} {{ achievements.currency }}</div></div></div>
+</div>
+<h2 class="mc-section-title fs-5">Prêmios especiais</h2>
+<div class="list-group">
+  {% for achievement in achievements.specific %}
+  <div class="list-group-item bg-transparent text-light border-secondary d-flex align-items-center gap-3">
+    <div class="flex-grow-1">
+      <div class="mc-font">{{ achievement.title }}</div>
+      <small class="text-mc-muted">{{ achievement.description }}</small>
+    </div>
+    <span class="mc-font text-warning">{{ achievement.coins }} {{ achievement.currency }}</span>
+    {% for item in achievement['items'] %}{{ slot(item) }}{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

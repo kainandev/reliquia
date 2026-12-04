@@ -1,0 +1,23 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import trade_row, crafting %}
+{% block title %}Villagers e receitas | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Villagers e receitas</li>{% endblock %}
+
+{% block wiki_content %}
+<h1 class="mc-title fs-3 mb-2">Villagers e receitas</h1>
+
+<h2 class="mc-section-title fs-5">Villagers do servidor</h2>
+<div class="d-flex flex-column gap-3">
+  {% for villager in wiki.custom_villagers %}
+  <div class="mc-window">
+    <div class="mc-window-title">{{ villager.name_html|safe }}</div>
+    {% for trade in villager.trades %}{{ trade_row(trade.ingredients, trade.result) }}{% endfor %}
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="mc-section-title fs-5">Receitas na bancada</h2>
+<div class="d-flex flex-wrap gap-4">
+  {% for recipe in wiki.recipes %}{{ crafting(recipe) }}{% endfor %}
+</div>
+{% endblock %}

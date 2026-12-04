@@ -1,0 +1,29 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot %}
+{% block title %}Encantamentos | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Encantamentos</li>{% endblock %}
+
+{% block wiki_content %}
+<h1 class="mc-title fs-3 mb-2">Encantamentos especiais</h1>
+<p>Saem da mesa de encantamento, de baús e de pesca. Junte o livro com o item na bigorna.</p>
+<input type="search" class="form-control mb-3" placeholder="Buscar encantamento..." data-filter-list="#enchantment-list">
+<div class="table-responsive mc-card mc-card-dark">
+  <table class="table table-dark table-hover align-middle mb-0" id="enchantment-list">
+    <thead><tr><th></th><th>Encantamento</th><th>Raridade</th><th>Máx.</th><th>Serve em</th><th>O que faz</th></tr></thead>
+    <tbody>
+      {% for enchantment in wiki.enchantments %}
+      <tr data-filter-text="{{ (enchantment.name ~ ' ' ~ enchantment.group)|lower }}">
+        <td>{{ slot(enchantment.book) }}</td>
+        <td class="mc-font">{{ enchantment.name }}</td>
+        <td class="mc-font small">{{ enchantment.rarity_html|safe }}</td>
+        <td class="mc-font">{{ enchantment.max_level }}</td>
+        <td class="small">{{ enchantment.group }}</td>
+        <td class="small">{% for line in enchantment.description_html %}{{ line|safe }} {% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}{{ super() }}<script src="{{ url_for('static', filename='js/wiki-filter.js') }}"></script>{% endblock %}

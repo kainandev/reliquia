@@ -32,6 +32,10 @@ ICONS_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'icons')
 MODELS_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'models')
 DATA_FILE = os.path.join(SITE_FOLDER, 'wiki', 'data', 'wiki.json')
 CACHE_FOLDER = os.path.join(TOOLS_FOLDER, 'cache')
+# Ícones usados no menu e nas páginas do site, além dos itens do plugin.
+SITE_ICONS = ['book', 'paper', 'writable_book', 'enchanted_book', 'emerald', 'diamond', 'nether_star', 'sunflower',
+              'zombie_spawn_egg', 'allay_spawn_egg', 'grass_block', 'compass', 'filled_map', 'crafting_table',
+              'golden_apple', 'iron_sword', 'diamond_sword', 'ender_pearl', 'bricks', 'shield', 'player_head']
 
 
 def read_arguments():
@@ -67,16 +71,21 @@ def main():
     plugin = PluginReader(arguments.plugin, assets)
     models = EntityModels(CACHE_FOLDER, MODELS_FOLDER, '/static/wiki/models', assets)
 
+    for material in SITE_ICONS:
+        assets.icon(material)
+
     print('Lendo bosses...')
     bosses = plugin.bosses()
     for boss in bosses:
         boss['model'] = models.model_url(boss['entity'])
+        boss['icon'] = assets.icon(f"{boss['entity']}_spawn_egg")
 
     print('Lendo magos, lojas e receitas...')
     mages = plugin.mages()
     for mage in mages:
         mage['model'] = models.model_url(mage['entity'])
         mage['entity_name'] = assets.entity_name(mage['entity'])
+        mage['icon'] = assets.icon(f"{mage['entity']}_spawn_egg") if mage['entity'] != 'illusioner' else mage['egg_icon']
     evoker = plugin.evoker_trades()
     illusionist = plugin.illusionist_menu()
     rune_table = plugin.rune_table_menu()
@@ -85,7 +94,7 @@ def main():
     mobs = []
     for trade in evoker['trades']:
         mob_id = trade['mob_id']
-        mobs.append({'id': mob_id, 'name': assets.entity_name(mob_id), 'egg': trade['result'],
+        mobs.append({'id': mob_id, 'name': assets.entity_name(mob_id), 'egg': trade['result'], 'icon': trade['result']['icon'],
                      'price': trade['ingredients'], 'model': models.model_url(mob_id)})
     familiars = plugin.familiars()
     for familiar in familiars:

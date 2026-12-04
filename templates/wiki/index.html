@@ -1,0 +1,68 @@
+{% extends "wiki/layout.html" %}
+{% block title %}Wiki | {{ site.server_name or 'Relíquia' }}{% endblock %}
+
+{% block wiki_content %}
+<header class="mc-card mc-card-green p-4 mb-4">
+  <h1 class="mc-title fs-3 mb-2">Wiki do Relíquia 6.0</h1>
+  <p class="mb-0">Bosses, magos, itens e encantamentos do servidor.</p>
+</header>
+
+<h2 class="mc-section-title fs-5">Bosses</h2>
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+  {% for boss in wiki.bosses %}
+  <div class="col">
+    <a href="{{ url_for('wiki.boss', boss_id=boss.id) }}" class="mc-card {{ 'mc-card-purple' if boss.is_secret else 'mc-card-red' }} h-100 overflow-hidden">
+      <div class="wiki-card-icon"><img src="{{ boss.icon }}" alt=""></div>
+      <div class="p-3 text-center">
+        <div class="wiki-card-title">{{ boss.name }}</div>
+        <div class="wiki-card-meta mt-1">
+          {% if boss.is_secret %}Secreto{% else %}Boss {{ boss.order }}{% endif %} · {{ boss.health }} de vida
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="mc-section-title fs-5">Magos</h2>
+<div class="row row-cols-2 row-cols-md-3 g-3">
+  {% for mage in wiki_mages %}
+  <div class="col">
+    <a href="{{ url_for('wiki.mage', slug=mage.slug) }}" class="mc-card mc-card-purple h-100 overflow-hidden">
+      <div class="wiki-card-icon"><img src="{{ mage.icon }}" alt=""></div>
+      <div class="p-3 text-center"><div class="wiki-card-title">{{ mage.name }}</div></div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="mc-section-title fs-5">Mundo</h2>
+<div class="row row-cols-2 row-cols-md-3 g-3">
+  {% set world_pages = [
+    ('wiki.mobs', 'Mobs', 'zombie_spawn_egg', 'mc-card-teal', wiki.mobs|length ~ ' mobs em 3D'),
+    ('wiki.familiars', 'Familiares', 'allay_spawn_egg', 'mc-card-teal', wiki.familiars|length ~ ' companheiros'),
+    ('wiki.enchantments', 'Encantamentos', 'enchanted_book', 'mc-card-orange', wiki.enchantments|length ~ ' especiais'),
+    ('wiki.villagers_and_recipes', 'Villagers e receitas', 'emerald', 'mc-card-green', 'Trocas e bancada'),
+    ('wiki.achievements', 'Conquistas', 'diamond', 'mc-card-green', 'Prêmios em Coin'),
+    ('wiki.commands', 'Comandos', 'book', 'mc-card-dark', 'Lista completa'),
+  ] %}
+  {% for endpoint, title, icon, color, meta in world_pages %}
+  <div class="col">
+    <a href="{{ url_for(endpoint) }}" class="mc-card {{ color }} h-100 overflow-hidden">
+      <div class="wiki-card-icon"><img src="/static/wiki/icons/{{ icon }}.png" alt=""></div>
+      <div class="p-3 text-center">
+        <div class="wiki-card-title">{{ title }}</div>
+        <div class="wiki-card-meta mt-1">{{ meta }}</div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="mc-section-title fs-5">Guias</h2>
+<div class="d-flex flex-wrap gap-2">
+  {% for guide in wiki.guides %}
+  <a href="{{ url_for('wiki.guide', slug=guide.slug) }}" class="btn btn-mc-secondary btn-sm">{{ guide.title }}</a>
+  {% endfor %}
+</div>
+{% endblock %}

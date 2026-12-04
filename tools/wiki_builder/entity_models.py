@@ -47,6 +47,7 @@ class EntityModels:
         self.generated = {}
         self.entity_files_by_id = None
         self.geometries_by_id = None
+        self.animations_by_id = None
 
     # ─────────────────────────────────────────
     #  Download com cache
@@ -94,8 +95,9 @@ class EntityModels:
 
     def build_model(self, entity_id):
         bedrock_entity_id, java_texture = JAVA_ONLY_MOBS.get(entity_id, (BEDROCK_NAMES.get(entity_id, entity_id), None))
-        geometry_id, texture_path = self.entity_definition(bedrock_entity_id)
+        geometry_id, texture_path, pose_animation_ids = self.entity_definition(bedrock_entity_id)
         geometry = self.find_geometry(geometry_id)
+        self.apply_pose_animations(geometry['bones'], pose_animation_ids)
 
         texture_file = os.path.join(self.output_folder, f'{entity_id}.png')
         if java_texture:
@@ -123,7 +125,9 @@ class EntityModels:
         geometries, textures = description['geometry'], description['textures']
         geometry_id = geometries.get('default') or next(iter(geometries.values()))
         texture_path = textures.get('default') or next(iter(textures.values()))
-        return geometry_id, texture_path
+        pose_animation_ids = [animation_id for short_name, animation_id in description.get('animations', {}).items()
+                              if isinstance(animation_id, str) and is_pose_animation(short_name)]
+        return geometry_id, texture_path, pose_animation_ids
 
     def index_entity_files(self):
         """Lê todas as definições de entidade do repositório e indexa pelo id (sem o "minecraft:")."""
@@ -147,6 +151,46 @@ class EntityModels:
             if path in self.repository_files:
                 return Image.open(io.BytesIO(self.repository_file(path))).convert('RGBA')
         raise ValueError(f'textura {texture_path} não encontrada')
+
+    # ─────────────────────────────────────────
+    #  Pose parada (ex.: pernas abertas da aranha)
+    # ─────────────────────────────────────────
+
+    def index_animations(self):
+        animations = {}
+        for path in sorted(self.repository_files):
+            if not (path.startswith('resource_pack/animations/') and path.endswith('.json')):
+                continue
+            try:
+                animations.update(self.parse_json_with_comments(self.repository_file(path)).get('animations', {}))
+            except ValueError:
+                continue
+        return animations
+
+    def apply_pose_animations(self, bones, pose_animation_ids):
+        """
+        No jogo a pose parada vem de animações como "default_leg_pose". Aqui só os valores fixos são usados:
+        "45.0 - this" quer dizer "a rotação passa a ser 45" e um número sozinho soma à rotação do osso.
+        Expressões que dependem do jogo rodando (query.*, math.*) são ignoradas.
+        """
+        if not pose_animation_ids:
+            return
+        if self.animations_by_id is None:
+            self.animations_by_id = self.index_animations()
+        bones_by_name = {bone['name']: bone for bone in bones}
+        for animation_id in pose_animation_ids:
+            for bone_name, channels in self.animations_by_id.get(animation_id, {}).get('bones', {}).items():
+                rotation = channels.get('rotation') if isinstance(channels, dict) else None
+                if bone_name not in bones_by_name or not isinstance(rotation, list) or len(rotation) != 3:
+                    continue
+                bone = bones_by_name[bone_name]
+                new_rotation = list(bone['rotation'])
+                for axis, value in enumerate(rotation):
+                    replaces_current, number = fixed_rotation_value(value)
+                    if number is None:
+                        continue
+                    new_rotation[axis] = number if replaces_current else new_rotation[axis] + number
+                bone['rotation'] = new_rotation
 
     # ─────────────────────────────────────────
     #  Geometria
@@ -216,3 +260,25 @@ class EntityModels:
             'hidden': bool(bone.get('neverRender')),
             'cubes': [{key: cube[key] for key in kept_cube_keys if key in cube} for cube in bone.get('cubes', [])],
         }
+
+
+def is_pose_animation(short_name):
+    name = short_name.lower()
+    return any(word in name for word in ('default', 'pose', 'setup')) and not any(
+        word in name for word in ('look', 'walk', 'move', 'attack'))
+
+
+def fixed_rotation_value(value):
+    """Devolve (substitui_a_rotação_atual, número) ou (False, None) se o valor não for fixo."""
+    if isinstance(value, (int, float)):
+        return False, float(value)
+    if not isinstance(value, str):
+        return False, None
+    text = value.replace(' ', '')
+    replaces_current = text.endswith('-this')
+    if replaces_current:
+        text = text[:-len('-this')]
+    try:
+        return replaces_current, float(text)
+    except ValueError:
+        return False, None

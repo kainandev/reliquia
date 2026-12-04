@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/wiki.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-xxl py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small mc-font mb-0">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Início</a></li>
+      <li class="breadcrumb-item"><a href="{{ url_for('wiki.index') }}">Wiki</a></li>
+      {% block breadcrumb %}{% endblock %}
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <aside class="col-lg-3 d-none d-lg-block">
+      <nav class="wiki-sidebar mc-card mc-card-dark p-2">
+        <a href="{{ url_for('wiki.index') }}" class="{{ 'active' if request.endpoint == 'wiki.index' }}">
+          <img src="/static/wiki/icons/book.png" alt="">Início da Wiki
+        </a>
+
+        <div class="wiki-sidebar-group">Bosses</div>
+        {% for boss in wiki.bosses %}
+        <a href="{{ url_for('wiki.boss', boss_id=boss.id) }}" class="{{ 'active' if request.view_args and request.view_args.get('boss_id') == boss.id }}">
+          <img src="{{ boss.icon }}" alt="">{{ boss.name }}
+        </a>
+        {% endfor %}
+
+        <div class="wiki-sidebar-group">Magos</div>
+        {% for mage in wiki_mages %}
+        <a href="{{ url_for('wiki.mage', slug=mage.slug) }}" class="{{ 'active' if request.view_args and request.view_args.get('slug') == mage.slug }}">
+          <img src="{{ mage.icon }}" alt="">{{ mage.name }}
+        </a>
+        {% endfor %}
+
+        <div class="wiki-sidebar-group">Mundo</div>
+        <a href="{{ url_for('wiki.mobs') }}" class="{{ 'active' if request.endpoint == 'wiki.mobs' }}"><img src="/static/wiki/icons/zombie_spawn_egg.png" alt="">Mobs</a>
+        <a href="{{ url_for('wiki.familiars') }}" class="{{ 'active' if request.endpoint == 'wiki.familiars' }}"><img src="/static/wiki/icons/allay_spawn_egg.png" alt="">Familiares</a>
+        <a href="{{ url_for('wiki.enchantments') }}" class="{{ 'active' if request.endpoint == 'wiki.enchantments' }}"><img src="/static/wiki/icons/enchanted_book.png" alt="">Encantamentos</a>
+        <a href="{{ url_for('wiki.villagers_and_recipes') }}" class="{{ 'active' if request.endpoint == 'wiki.villagers_and_recipes' }}"><img src="/static/wiki/icons/emerald.png" alt="">Villagers e receitas</a>
+        <a href="{{ url_for('wiki.achievements') }}" class="{{ 'active' if request.endpoint == 'wiki.achievements' }}"><img src="/static/wiki/icons/diamond.png" alt="">Conquistas</a>
+        <a href="{{ url_for('wiki.commands') }}" class="{{ 'active' if request.endpoint == 'wiki.commands' }}"><img src="/static/wiki/icons/book.png" alt="">Comandos</a>
+
+        <div class="wiki-sidebar-group">Guias</div>
+        {% for guide in wiki.guides %}
+        <a href="{{ url_for('wiki.guide', slug=guide.slug) }}" class="{{ 'active' if request.view_args and request.view_args.get('slug') == guide.slug and request.endpoint == 'wiki.guide' }}">
+          <img src="/static/wiki/icons/paper.png" alt="">{{ guide.title }}
+        </a>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <div class="col-lg-9">
+      {% block wiki_content %}{% endblock %}
+      <p class="small text-mc-muted mt-5 mb-0">
+        Gerado do plugin SurvivalServerPlus {{ wiki.plugin_version }} em {{ wiki.generated_at }} (Minecraft {{ wiki.minecraft_version }}).
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/wiki-tooltip.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/wiki-model-viewer.js') }}"></script>
+{% endblock %}

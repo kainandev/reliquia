@@ -1,0 +1,10 @@
+{% extends "wiki/layout.html" %}
+{% block title %}{{ title }} | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">{{ title }}</li>{% endblock %}
+
+{% block wiki_content %}
+<article class="mc-card mc-card-dark p-4 wiki-article">
+  <h1 class="mc-title fs-3 mb-3">{{ title }}</h1>
+  {{ article_html|safe }}
+</article>
+{% endblock %}

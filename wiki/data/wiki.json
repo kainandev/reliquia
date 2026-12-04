@@ -1,5 +1,5 @@
 {
- "generated_at": "04/12/2026 19:50",
+ "generated_at": "04/12/2026 19:57",
  "plugin_version": "0.2.0",
  "minecraft_version": "26.3",
  "bosses": [
@@ -150,7 +150,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/bee.json"
+   "model": "/static/wiki/models/bee.json",
+   "icon": "/static/wiki/icons/bee_spawn_egg.png"
   },
   {
    "id": "black_widow",
@@ -305,7 +306,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/cave_spider.json"
+   "model": "/static/wiki/models/cave_spider.json",
+   "icon": "/static/wiki/icons/cave_spider_spawn_egg.png"
   },
   {
    "id": "valkyrie",
@@ -465,7 +467,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/vex.json"
+   "model": "/static/wiki/models/vex.json",
+   "icon": "/static/wiki/icons/vex_spawn_egg.png"
   },
   {
    "id": "bestial_guardian",
@@ -623,7 +626,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/piglin_brute.json"
+   "model": "/static/wiki/models/piglin_brute.json",
+   "icon": "/static/wiki/icons/piglin_brute_spawn_egg.png"
   },
   {
    "id": "urghast",
@@ -777,7 +781,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/ghast.json"
+   "model": "/static/wiki/models/ghast.json",
+   "icon": "/static/wiki/icons/ghast_spawn_egg.png"
   },
   {
    "id": "black_knight",
@@ -968,7 +973,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/wither_skeleton.json"
+   "model": "/static/wiki/models/wither_skeleton.json",
+   "icon": "/static/wiki/icons/wither_skeleton_spawn_egg.png"
   },
   {
    "id": "void_creature",
@@ -1121,7 +1127,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/warden.json"
+   "model": "/static/wiki/models/warden.json",
+   "icon": "/static/wiki/icons/warden_spawn_egg.png"
   },
   {
    "id": "panda_master",
@@ -1184,7 +1191,8 @@
      "glint": false
     }
    ],
-   "model": "/static/wiki/models/panda.json"
+   "model": "/static/wiki/models/panda.json",
+   "icon": "/static/wiki/icons/panda_spawn_egg.png"
   }
  ],
  "black_knight_horse_model": "/static/wiki/models/skeleton_horse.json",
@@ -1195,7 +1203,8 @@
    "command": "bruxa",
    "egg_icon": "/static/wiki/icons/witch_spawn_egg.png",
    "model": "/static/wiki/models/witch.json",
-   "entity_name": "Bruxa"
+   "entity_name": "Bruxa",
+   "icon": "/static/wiki/icons/witch_spawn_egg.png"
   },
   {
    "id": "evoker",
@@ -1203,7 +1212,8 @@
    "command": "invocador",
    "egg_icon": "/static/wiki/icons/evoker_spawn_egg.png",
    "model": "/static/wiki/models/evoker.json",
-   "entity_name": "Invocador"
+   "entity_name": "Invocador",
+   "icon": "/static/wiki/icons/evoker_spawn_egg.png"
   },
   {
    "id": "illusioner",
@@ -1211,7 +1221,8 @@
    "command": "ilusionista",
    "egg_icon": "/static/wiki/icons/evoker_spawn_egg.png",
    "model": "/static/wiki/models/illusioner.json",
-   "entity_name": "Ilusionista"
+   "entity_name": "Ilusionista",
+   "icon": "/static/wiki/icons/evoker_spawn_egg.png"
   }
  ],
  "illusionist": {
@@ -5755,6 +5766,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/bee_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5783,6 +5795,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/drowned_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5811,6 +5824,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/villager_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5848,6 +5862,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zombie_villager_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5876,6 +5891,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/spider_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5904,6 +5920,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/cave_spider_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5932,6 +5949,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/axolotl_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5969,6 +5987,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/cod_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -5997,6 +6016,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/pufferfish_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6025,6 +6045,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/blaze_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6053,6 +6074,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/donkey_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6081,6 +6103,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/goat_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6109,6 +6132,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/camel_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6137,6 +6161,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/camel_husk_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6165,6 +6190,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/husk_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6193,6 +6219,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/horse_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6221,6 +6248,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/skeleton_horse_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6258,6 +6286,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zombie_horse_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6295,6 +6324,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/rabbit_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6323,6 +6353,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/creeper_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6351,6 +6382,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/sulfur_cube_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6388,6 +6420,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/magma_cube_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6416,6 +6449,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/ravager_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6453,6 +6487,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/enderman_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6481,6 +6516,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/endermite_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6509,6 +6545,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/stray_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6537,6 +6574,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/phantom_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6565,6 +6603,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/skeleton_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6593,6 +6632,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/wither_skeleton_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6630,6 +6670,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/sniffer_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6667,6 +6708,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/chicken_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6695,6 +6737,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/cat_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6723,6 +6766,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/ghast_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6760,6 +6804,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/happy_ghast_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6797,6 +6842,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/tadpole_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6825,6 +6871,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/copper_golem_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6862,6 +6909,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/iron_golem_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6899,6 +6947,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/snow_golem_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6927,6 +6976,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/dolphin_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6955,6 +7005,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/guardian_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -6983,6 +7034,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/hoglin_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7020,6 +7072,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/ocelot_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7048,6 +7101,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/llama_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7076,6 +7130,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/trader_llama_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7104,6 +7159,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/wolf_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7132,6 +7188,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/squid_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7160,6 +7217,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/glow_squid_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7188,6 +7246,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/strider_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7216,6 +7275,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/wandering_trader_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7253,6 +7313,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/mooshroom_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7290,6 +7351,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/bat_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7318,6 +7380,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/mule_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7346,6 +7409,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/nautilus_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7383,6 +7447,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zombie_nautilus_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7420,6 +7485,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/vex_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7457,6 +7523,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/sheep_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7485,6 +7552,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/panda_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7522,6 +7590,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/bogged_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7550,6 +7619,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/parrot_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7578,6 +7648,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/tropical_fish_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7606,6 +7677,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/piglin_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7634,6 +7706,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/piglin_brute_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7671,6 +7744,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zombified_piglin_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7699,6 +7773,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/pig_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7727,6 +7802,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/creaking_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7764,6 +7840,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/fox_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7792,6 +7869,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/parched_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7820,6 +7898,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/salmon_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7848,6 +7927,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/frog_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7876,6 +7956,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/pillager_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7904,6 +7985,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/allay_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7941,6 +8023,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/shulker_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -7978,6 +8061,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/slime_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8006,6 +8090,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/turtle_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8034,6 +8119,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/armadillo_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8062,6 +8148,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/silverfish_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8090,6 +8177,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/polar_bear_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8118,6 +8206,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/cow_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8146,6 +8235,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/vindicator_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8183,6 +8273,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/breeze_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8220,6 +8311,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zoglin_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",
@@ -8257,6 +8349,7 @@
     "amount": 1,
     "glint": false
    },
+   "icon": "/static/wiki/icons/zombie_spawn_egg.png",
    "price": [
     {
      "material": "sunflower",

@@ -1,0 +1,33 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot %}
+{% block title %}Mobs | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Mobs</li>{% endblock %}
+
+{% block wiki_content %}
+<h1 class="mc-title fs-3 mb-2">Mobs</h1>
+<p>Todos os ovos que o <a href="{{ url_for('wiki.mage', slug='invocador') }}">Invocador</a> vende. Clique num mob para ver em 3D.</p>
+
+<div class="row g-4">
+  <div class="col-md-5 order-md-2">
+    <div class="mc-card mc-card-teal mc-infobox position-sticky" style="top: 80px">
+      <div class="mc-infobox-header"><h2 class="mc-infobox-title" id="mob-viewer-title">{{ wiki.mobs[0].name }}</h2></div>
+      <div class="mc-model-viewer" id="mob-viewer" data-model="{{ wiki.mobs[0].model }}"><span class="mc-model-hint">Arraste para girar</span></div>
+    </div>
+  </div>
+  <div class="col-md-7 order-md-1">
+    <input type="search" class="form-control mb-3" placeholder="Buscar mob..." data-filter-list="#mob-list">
+    <div class="list-group" id="mob-list">
+      {% for mob in wiki.mobs %}
+      <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-3 bg-transparent text-light border-secondary {{ 'active' if loop.first }}"
+              data-filter-text="{{ mob.name|lower }}" {% if mob.model %}data-show-model="{{ mob.model }}" data-viewer="#mob-viewer" data-mob-name="{{ mob.name }}"{% endif %}>
+        {{ slot(mob.egg) }}
+        <span class="flex-grow-1 mc-font">{{ mob.name }}</span>
+        <span class="d-flex gap-1">{% for price in mob.price %}{{ slot(price) }}{% endfor %}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}{{ super() }}<script src="{{ url_for('static', filename='js/wiki-filter.js') }}"></script>{% endblock %}

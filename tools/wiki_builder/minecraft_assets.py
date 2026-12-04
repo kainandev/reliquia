@@ -26,6 +26,8 @@ BLOCK_FACE_NAMES = {
     'spawner': ('spawner', 'spawner', 'spawner'),
     'trial_spawner': ('trial_spawner_top_inactive', 'trial_spawner_side_inactive', 'trial_spawner_side_inactive'),
     'vault': ('vault_top', 'vault_side_off', 'vault_front_off'),
+    'suspicious_gravel': ('suspicious_gravel_0', 'suspicious_gravel_0', 'suspicious_gravel_0'),
+    'suspicious_sand': ('suspicious_sand_0', 'suspicious_sand_0', 'suspicious_sand_0'),
 }
 
 
@@ -100,6 +102,9 @@ class MinecraftAssets:
         if material_id in SPECIAL_ICONS:
             texture_path, crop_box = SPECIAL_ICONS[material_id]
             return self.scaled_flat_icon(self.read_image(texture_path).crop(crop_box))
+        if material_id.endswith('_stained_glass_pane'):
+            glass_texture = f"assets/minecraft/textures/block/{material_id.replace('_pane', '')}.png"
+            return self.scaled_flat_icon(self.read_image(glass_texture))
         if material_id.endswith('_banner_pattern'):
             return self.scaled_flat_icon(self.read_image('assets/minecraft/textures/item/flower_banner_pattern.png'))
         block_faces = self.block_faces(material_id)

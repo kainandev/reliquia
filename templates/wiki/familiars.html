@@ -1,0 +1,33 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot %}
+{% block title %}Familiares | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Familiares</li>{% endblock %}
+
+{% block wiki_content %}
+{% set movement_names = {'fly': 'Voa', 'walk': 'Anda', 'glide': 'Plana', 'teleport': 'Teletransporta'} %}
+{% set attack_names = {'melee': 'Corpo a corpo', 'spark': 'Faísca', 'sting': 'Ferroada', 'tongue': 'Língua', 'slam': 'Pancada', 'snowball': 'Bola de neve', 'none': 'Não ataca', 'natural': 'Do próprio mob', 'bullet': 'Projétil', 'arrow': 'Flecha'} %}
+<h1 class="mc-title fs-3 mb-2">Familiares</h1>
+<p>Mobs domados com o Domador de Feras do <a href="{{ url_for('wiki.mage', slug='ilusionista') }}">Ilusionista</a>. Clique para ver em 3D.</p>
+
+<div class="row g-4">
+  <div class="col-md-5 order-md-2">
+    <div class="mc-card mc-card-teal mc-infobox position-sticky" style="top: 80px">
+      <div class="mc-infobox-header"><h2 class="mc-infobox-title" id="mob-viewer-title">{{ wiki.familiars[0].name_html|striptags }}</h2></div>
+      <div class="mc-model-viewer" id="mob-viewer" data-model="{{ wiki.familiars[0].model }}"><span class="mc-model-hint">Arraste para girar</span></div>
+    </div>
+  </div>
+  <div class="col-md-7 order-md-1">
+    <div class="list-group">
+      {% for familiar in wiki.familiars %}
+      <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-3 bg-transparent text-light border-secondary {{ 'active' if loop.first }}"
+              {% if familiar.model %}data-show-model="{{ familiar.model }}" data-viewer="#mob-viewer" data-mob-name="{{ familiar.name_html|striptags }}"{% endif %}>
+        {{ slot(familiar.egg) }}
+        <span class="flex-grow-1 mc-font">{{ familiar.name_html|safe }}</span>
+        <span class="badge text-bg-dark">{{ movement_names.get(familiar.movement, familiar.movement) }}</span>
+        <span class="badge text-bg-secondary">{{ attack_names.get(familiar.attack, familiar.attack) }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

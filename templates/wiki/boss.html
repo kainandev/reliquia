@@ -1,0 +1,93 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot, stat %}
+{% block title %}{{ boss.name }} | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">{{ boss.name }}</li>{% endblock %}
+
+{% block wiki_content %}
+<div class="row g-4">
+  <div class="col-xl-4 order-xl-2">
+    <div class="mc-card {{ 'mc-card-purple' if boss.is_secret else 'mc-card-red' }} mc-infobox position-sticky" style="top: 80px">
+      <div class="mc-infobox-header">
+        <h1 class="mc-infobox-title">{{ boss.name_html|safe }}</h1>
+        {% if boss.subtitle_html %}<span class="mc-infobox-subtitle">{{ boss.subtitle_html|safe }}</span>{% endif %}
+      </div>
+      {% if boss.model %}
+      <div class="mc-model-viewer mb-3" data-model="{{ boss.model }}">
+        <span class="mc-model-hint">Arraste para girar</span>
+      </div>
+      {% endif %}
+      {{ stat('Vida', boss.health ~ ' ❤') }}
+      {{ stat('Mob', boss.entity_name) }}
+      {{ stat('Tamanho', boss.mob_text.split(',', 1)[1].strip() if ',' in boss.mob_text else '-') }}
+      {{ stat('Onde', boss.where) }}
+      {{ stat('Nasce com', boss.spawns_with) }}
+      {{ stat('Cristais voltam em', (boss.crystals_return_at|join('%, ') ~ '%') if boss.crystals_return_at else 'Sem cristais') }}
+      {{ stat('Experiência', boss.experience) }}
+      <div class="mc-stat-row align-items-center">
+        <span class="mc-stat-label">Música</span>
+        <span class="mc-stat-value d-flex align-items-center gap-2">
+          <img src="{{ boss.music_icon }}" width="20" height="20" class="pixelated" alt="">{{ boss.music_name }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <article class="col-xl-8 order-xl-1">
+    <p class="lead mb-1">
+      {% if boss.is_secret %}Mini boss secreto, fora da sequência das chaves.
+      {% else %}Boss {{ boss.order }} de {{ wiki.bosses|rejectattr('is_secret')|list|length }} na história do servidor.{% endif %}
+    </p>
+    {% if boss.start_message_html %}<p class="mc-font small mb-0">{{ boss.start_message_html|safe }}</p>{% endif %}
+
+    <h2 class="mc-section-title fs-5">Como enfrentar</h2>
+    {% if boss.spawns_with == 'proximidade' %}
+    <p>Nasce sozinho quando alguém chega perto do spawner da arena.</p>
+    {% else %}
+    <p>Use a <strong>{{ boss.spawns_with }}</strong> no cofre da arena. As chaves caem do boss anterior.</p>
+    {% endif %}
+    <ul>
+      <li>A arena fica fechada por um campo de força até a luta acabar.</li>
+      <li>Nenhum golpe tira mais que 3% da vida do boss.</li>
+      {% if boss.crystals_return_at %}<li>Cristais do End curam o boss. Exploda-os perto dele para tirar 5% da vida.</li>{% endif %}
+    </ul>
+
+    {% if boss.attacks %}
+    <h2 class="mc-section-title fs-5">Golpes</h2>
+    <ul>{% for attack in boss.attacks %}<li>{{ attack }}.</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if boss.phase_messages_html %}
+    <h2 class="mc-section-title fs-5">Fases</h2>
+    <div class="mc-card mc-card-dark p-3 mc-font small">
+      <div class="mb-2"><strong>Abaixo de 66% da vida:</strong> {{ boss.phase_messages_html[0]|safe }}</div>
+      {% if boss.phase_messages_html|length > 1 %}<div><strong>Abaixo de 33%:</strong> {{ boss.phase_messages_html[1]|safe }}</div>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if boss.id == 'black_knight' and wiki.black_knight_horse_model %}
+    <h2 class="mc-section-title fs-5">Cavalo esqueleto</h2>
+    <div class="row g-3 align-items-center">
+      <div class="col-5 col-md-4"><div class="mc-model-viewer mc-card mc-card-dark" data-model="{{ wiki.black_knight_horse_model }}"></div></div>
+      <div class="col"><p class="mb-0">O Cavaleiro luta montado. Se o cavalo morre, ele fica muito mais rápido e com Força.</p></div>
+    </div>
+    {% endif %}
+
+    <h2 class="mc-section-title fs-5">Prêmios</h2>
+    <div class="mc-card mc-card-green p-3">
+      {% for item in boss.drops %}
+      <div class="mc-loot-row">
+        {{ slot(item) }}
+        <span class="flex-grow-1">{{ item.name_html|safe }}</span>
+        <span>x{{ item.amount }}</span>
+      </div>
+      {% endfor %}
+      <div class="mc-loot-row">
+        {{ slot(None) }}
+        <span class="flex-grow-1">Runas sorteadas (cacos de cerâmica e moldes)</span>
+        <span>x{{ boss.runes_dropped }}</span>
+      </div>
+    </div>
+    <p class="small text-mc-muted mt-2">Passe o mouse (ou toque) nos itens para ver os atributos.</p>
+  </article>
+</div>
+{% endblock %}
