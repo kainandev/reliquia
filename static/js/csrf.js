@@ -16,9 +16,27 @@
     form.appendChild(hiddenInput);
   }
 
+  // 1) Todo formulário que já está na página recebe o token assim que ela carrega.
+  function addTokenToEveryForm() {
+    document.querySelectorAll('form').forEach(addTokenToForm);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addTokenToEveryForm);
+  } else {
+    addTokenToEveryForm();
+  }
+
+  // 2) Formulário criado depois e enviado pelo botão.
   document.addEventListener('submit', function (event) {
     addTokenToForm(event.target);
   }, true);
+
+  // 3) Formulário enviado por código (ex.: onchange="this.form.submit()"), que não dispara o evento submit.
+  const originalSubmit = HTMLFormElement.prototype.submit;
+  HTMLFormElement.prototype.submit = function () {
+    addTokenToForm(this);
+    return originalSubmit.call(this);
+  };
 
   const originalFetch = window.fetch;
   window.fetch = function (resource, options) {
