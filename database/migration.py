@@ -59,6 +59,19 @@ def set_aside_legacy_tables(connection):
         'users': 'nickname',
         'posts': 'user_id',
     }
+    # Sem isto, o SQLite muda as chaves estrangeiras das outras tabelas (comentários, linha do tempo...)
+    # para apontar para "legacy_users" e "legacy_posts", e nada novo consegue ser gravado nelas.
+    # Com foreign_keys ligado o SQLite atualiza as referências mesmo no modo legacy, então desliga durante a troca.
+    connection.execute("PRAGMA foreign_keys = OFF")
+    connection.execute("PRAGMA legacy_alter_table = ON")
+    try:
+        rename_legacy_tables(connection, legacy_tables)
+    finally:
+        connection.execute("PRAGMA legacy_alter_table = OFF")
+        connection.execute("PRAGMA foreign_keys = ON")
+
+
+def rename_legacy_tables(connection, legacy_tables):
     for table_name, column_only_in_old_format in legacy_tables.items():
         if not table_exists(connection, table_name):
             continue

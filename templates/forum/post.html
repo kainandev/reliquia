@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_post_gallery.html" import post_gallery %}
 {% block title %}{{ post.title }} — {{ site.server_name or 'Reliquia' }}{% endblock %}
 {% block extra_css %}
 <style>
@@ -18,9 +19,6 @@
 .activity-bubble:hover{border-color:#4a5568;}
 .activity-bubble-header{background:var(--mc-surface-2);border-bottom:1px solid var(--mc-border);padding:.4rem .75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.8rem;}
 .activity-bubble-body{padding:.75rem;}
-.review-approve{border-left:3px solid var(--mc-green)!important;}
-.review-changes{border-left:3px solid var(--mc-red)!important;}
-.review-comment{border-left:3px solid var(--mc-teal)!important;}
 </style>
 {% endblock %}
 {% block content %}
@@ -64,11 +62,7 @@
         </div>
         <div class="p-4">
           <div class="md-content">{{ post.content|md|safe }}</div>
-          {% if post.parsed_images %}
-          <div class="post-images-grid mt-3">
-            {% for img in post.parsed_images %}<img src="{{ img }}" loading="lazy" onclick="openLightbox('{{ img }}')">{% endfor %}
-          </div>
-          {% endif %}
+          {{ post_gallery(post.parsed_images) }}
         </div>
         <div class="px-4 pb-3 pt-2 border-top border-mc">
           <div class="d-flex flex-wrap gap-2 align-items-center">
@@ -83,65 +77,50 @@
         </div>
       </div>
 
-      <!-- ACTIVITY -->
-      <div id="activitySection">
+      <!-- COMENTÁRIOS -->
+      <section id="comments">
         <div class="d-flex align-items-center gap-2 mb-3">
-          <i class="bi bi-activity text-mc-teal"></i>
-          <h2 class="fs-5 mb-0 fw-bold">Atividade</h2>
-          <span class="badge" style="background:rgba(88,200,192,.15);color:var(--mc-teal);border-radius:2px;font-size:.65rem;" id="activityCount">{{ reviews|length }}</span>
+          <i class="bi bi-chat-fill text-mc-teal"></i>
+          <h2 class="fs-5 mb-0 fw-bold">Comentários</h2>
+          <span class="badge text-bg-secondary">{{ reviews|length }}</span>
         </div>
-        <div class="activity-thread" id="activityFeed">
-          {% for r in reviews %}
+        <div class="activity-thread">
+          {% for comment in reviews %}
           <div class="activity-item">
             <div style="flex-shrink:0;width:36px;">
-              {% if r.minecraft_nick %}
-              <a href="{{ url_for('profile',username=r.username) }}"><img src="https://mc-heads.net/avatar/{{ r.minecraft_nick }}/36" class="mc-avatar" style="width:36px;height:36px;border-radius:2px;" alt="" onerror="this.style.display='none'"></a>
+              {% if comment.minecraft_nick %}
+              <a href="{{ url_for('profile',username=comment.username) }}"><img src="https://mc-heads.net/avatar/{{ comment.minecraft_nick }}/36" class="mc-avatar" style="width:36px;height:36px;border-radius:2px;" alt="" onerror="this.style.display='none'"></a>
               {% else %}<div style="width:36px;height:36px;border-radius:2px;background:var(--mc-surface-2);border:1px solid var(--mc-border);display:flex;align-items:center;justify-content:center;"><i class="bi bi-person-fill text-mc-muted"></i></div>{% endif %}
             </div>
-            <div class="activity-bubble review-{{ r.review_type }} flex-grow-1">
+            <div class="activity-bubble flex-grow-1">
               <div class="activity-bubble-header">
-                <a href="{{ url_for('profile',username=r.username) }}" class="text-mc-teal text-decoration-none fw-bold">{{ r.username }}</a>
-                <span class="mc-role mc-role-{{ r.role|lower }}">{{ r.role }}</span>
-                {% if r.review_type=='approve' %}<span class="text-mc-green fw-bold" style="font-size:.78rem;"><i class="bi bi-check-circle-fill me-1"></i>aprovou</span>
-                {% elif r.review_type=='changes' %}<span class="text-mc-red fw-bold" style="font-size:.78rem;"><i class="bi bi-x-circle-fill me-1"></i>pediu mudanças</span>
-                {% else %}<span class="text-mc-teal fw-bold" style="font-size:.78rem;"><i class="bi bi-chat-fill me-1"></i>comentou</span>{% endif %}
-                <span class="text-mc-muted ms-auto" style="font-size:.75rem;">{{ r.created_at|fmtdate }}</span>
-                {% if current_user and (current_user.id==r.user_id or has_perm('soft_delete_comments')) %}
-                <form method="POST" action="{{ url_for('delete_review',rid=r.id) }}" class="ms-1"><button type="submit" class="btn p-0 text-mc-muted" style="background:none;border:none;line-height:1;" title="Remover"><i class="bi bi-trash3" style="font-size:.72rem;"></i></button></form>
+                <a href="{{ url_for('profile',username=comment.username) }}" class="text-mc-teal text-decoration-none fw-bold">{{ comment.username }}</a>
+                <span class="mc-role mc-role-{{ comment.role|lower }}">{{ comment.role }}</span>
+                <span class="text-mc-muted ms-auto" style="font-size:.75rem;">{{ comment.created_at|fmtdate }}</span>
+                {% if current_user and (current_user.id==comment.user_id or has_perm('soft_delete_comments')) %}
+                <form method="POST" action="{{ url_for('delete_review',rid=comment.id) }}" class="ms-1"><button type="submit" class="btn p-0 text-mc-muted" style="background:none;border:none;line-height:1;" title="Apagar comentário"><i class="bi bi-trash3" style="font-size:.72rem;"></i></button></form>
                 {% endif %}
               </div>
-              {% if r.body %}<div class="activity-bubble-body"><div class="md-content" style="font-size:.9rem;">{{ r.body|md|safe }}</div></div>{% endif %}
+              {% if comment.body %}<div class="activity-bubble-body"><div class="md-content" style="font-size:.9rem;">{{ comment.body|md|safe }}</div></div>{% endif %}
             </div>
           </div>
+          {% else %}
+          <p class="text-mc-muted small">Ninguém comentou ainda.</p>
           {% endfor %}
         </div>
+
         {% if current_user and has_perm('comment') %}
-        <div class="activity-item mt-2">
-          <div style="flex-shrink:0;width:36px;">
-            {% if current_user.minecraft_nick %}<img src="https://mc-heads.net/avatar/{{ current_user.minecraft_nick }}/36" class="mc-avatar" style="width:36px;height:36px;border-radius:2px;" alt="" onerror="this.style.display='none'">
-            {% else %}<div style="width:36px;height:36px;border-radius:2px;background:var(--mc-surface-2);border:1px solid var(--mc-border);display:flex;align-items:center;justify-content:center;"><i class="bi bi-person-fill text-mc-muted"></i></div>{% endif %}
-          </div>
-          <div class="flex-grow-1 mc-card">
-            <div class="p-3" style="background:var(--mc-surface-2);border-bottom:1px solid var(--mc-border);"><span class="text-mc-muted" style="font-size:.82rem;"><i class="bi bi-pencil me-1"></i>Deixar review — Markdown suportado</span></div>
-            <div class="p-3">
-              <textarea id="reviewBody" class="form-control mc-input mb-3" rows="3" placeholder="Comentário opcional (Markdown)…"></textarea>
-              <div class="d-flex flex-wrap gap-2">
-                <button class="btn btn-mc-primary btn-sm" onclick="submitReview('approve')"><i class="bi bi-check-circle-fill me-1"></i>Aprovar</button>
-                <button class="btn btn-mc-secondary btn-sm" onclick="submitReview('changes')"><i class="bi bi-x-circle-fill me-1 text-mc-red"></i>Mudanças necessárias</button>
-                <button class="btn btn-mc-secondary btn-sm" onclick="submitReview('comment')"><i class="bi bi-chat-fill me-1 text-mc-teal"></i>Comentar</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <form method="POST" action="{{ url_for('forum_comment', pid=post.id) }}" class="mc-card p-3 mt-2">
+          <textarea name="body" class="form-control mc-input mb-2" rows="3" maxlength="5000" required placeholder="Escreva um comentário..."></textarea>
+          <button type="submit" class="btn btn-mc-primary btn-sm"><i class="bi bi-chat-fill me-1"></i>Comentar</button>
+        </form>
         {% elif not current_user %}
         <div class="mc-card p-3 text-center mt-2">
-          <a href="{{ url_for('login') }}" class="btn btn-mc-primary btn-sm me-2"><i class="bi bi-box-arrow-in-right me-1"></i>Entrar para interagir</a>
-          <a href="{{ url_for('register') }}" class="btn btn-mc-secondary btn-sm">Registrar</a>
+          <a href="{{ url_for('login', next=request.path) }}" class="btn btn-mc-primary btn-sm me-2"><i class="bi bi-box-arrow-in-right me-1"></i>Entrar para comentar</a>
+          <a href="{{ url_for('register') }}" class="btn btn-mc-secondary btn-sm">Criar conta</a>
         </div>
-        {% else %}
-        <div class="mc-card p-3 text-center mt-2 text-mc-muted" style="font-size:.85rem;"><i class="bi bi-lock-fill me-1"></i>Você precisa ser <strong>Jogador</strong> ou superior para interagir.</div>
         {% endif %}
-      </div>
+      </section>
     </div>
 
     <!-- RIGHT sidebar -->
@@ -163,7 +142,7 @@
           <div class="author-stat"><span class="author-stat-label"><i class="bi bi-hash me-1"></i>Post</span><span class="author-stat-value">#{{ post.id }}</span></div>
           <div class="author-stat"><span class="author-stat-label"><i class="bi bi-calendar3 me-1"></i>Aberto</span><span class="author-stat-value" style="font-size:.72rem;">{{ post.created_at|fmtdate }}</span></div>
           {% if post.version_tag %}<div class="author-stat"><span class="author-stat-label"><i class="bi bi-layers me-1"></i>Versão</span><span class="version-badge">v{{ post.version_tag }}</span></div>{% endif %}
-          <div class="author-stat"><span class="author-stat-label"><i class="bi bi-activity me-1"></i>Reviews</span><span class="author-stat-value">{{ reviews|length }}</span></div>
+          <div class="author-stat"><span class="author-stat-label"><i class="bi bi-chat me-1"></i>Comentários</span><span class="author-stat-value">{{ reviews|length }}</span></div>
           {% set total_reacts=reactions.values()|sum %}{% if total_reacts>0 %}<div class="author-stat"><span class="author-stat-label"><i class="bi bi-heart me-1"></i>Reações</span><span class="author-stat-value">{{ total_reacts }}</span></div>{% endif %}
           <a href="{{ url_for('profile',username=post.author) }}" class="btn btn-mc-secondary btn-sm w-100 mt-3"><i class="bi bi-person-fill me-1"></i>Ver Perfil</a>
         </div>
@@ -171,7 +150,6 @@
     </div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 const POST_ID={{post.id}};
 function reactPost(key,btn){
@@ -181,28 +159,6 @@ function reactPost(key,btn){
     btn.classList.toggle('reacted',data.added);
     btn.querySelector('.reaction-count').textContent=data.count>0?data.count:'';
   });
-}
-const RMETA={approve:{label:'aprovou',cls:'text-mc-green',icon:'bi-check-circle-fill',bc:'review-approve'},changes:{label:'pediu mudanças',cls:'text-mc-red',icon:'bi-x-circle-fill',bc:'review-changes'},comment:{label:'comentou',cls:'text-mc-teal',icon:'bi-chat-fill',bc:'review-comment'}};
-function buildReviewEl(r){
-  const m=RMETA[r.review_type]||RMETA.comment;
-  const av=r.nick?`<img src="https://mc-heads.net/avatar/${r.nick}/36" style="width:36px;height:36px;border-radius:2px;image-rendering:pixelated;" onerror="this.style.display='none'">`:`<div style="width:36px;height:36px;border-radius:2px;background:var(--mc-surface-2);border:1px solid var(--mc-border);display:flex;align-items:center;justify-content:center;"><i class="bi bi-person-fill text-mc-muted"></i></div>`;
-  const body=r.body?`<div class="activity-bubble-body"><div class="md-content" style="font-size:.9rem;">${marked.parse(r.body)}</div></div>`:'';
-  const d=document.createElement('div');d.className='activity-item';
-  d.innerHTML=`<div style="flex-shrink:0;width:36px;">${av}</div><div class="activity-bubble ${m.bc} flex-grow-1"><div class="activity-bubble-header"><span class="fw-bold" style="color:var(--mc-teal);font-size:.85rem;">${r.username}</span><span class="mc-role mc-role-${(r.role||'').toLowerCase()}">${r.role}</span><span class="${m.cls} fw-bold" style="font-size:.78rem;"><i class="bi ${m.icon} me-1"></i>${m.label}</span><span class="text-mc-muted ms-auto" style="font-size:.75rem;">${r.created_at}</span></div>${body}</div>`;
-  return d;
-}
-function submitReview(type){
-  const body=document.getElementById('reviewBody').value;
-  fetch(`/forum/${POST_ID}/review`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,body})})
-  .then(r=>r.json()).then(data=>{
-    if(data.error){showToast(data.error,'danger');return;}
-    document.getElementById('reviewBody').value='';
-    const feed=document.getElementById('activityFeed');
-    feed.appendChild(buildReviewEl(data));
-    const cnt=document.getElementById('activityCount');
-    if(cnt)cnt.textContent=parseInt(cnt.textContent||0)+1;
-    showToast('Review enviada! ✅','success');
-  }).catch(()=>showToast('Erro ao enviar.','danger'));
 }
 </script>
 {% endblock %}

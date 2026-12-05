@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_post_gallery.html" import post_gallery %}
 {% block title %}{{ post.title }} — História — {{ site.server_name or 'Reliquia' }}{% endblock %}
 {% block content %}
 <div class="container py-4" style="max-width:860px;">
@@ -46,14 +47,7 @@
     <div class="p-4">
       <div class="md-content">{{ post.content | md | safe }}</div>
 
-      {% if post.parsed_images %}
-      <div class="post-images-grid mt-4">
-        {% for img in post.parsed_images %}
-        <img src="{{ img }}" loading="lazy" onclick="openLightbox('{{ img }}')"
-             style="height:160px;object-fit:cover;border-radius:3px;border:1px solid var(--mc-border);cursor:pointer;">
-        {% endfor %}
-      </div>
-      {% endif %}
+      {{ post_gallery(post.parsed_images) }}
     </div>
 
     <!-- Reactions -->

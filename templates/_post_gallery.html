@@ -1,0 +1,15 @@
+{#
+  Imagens de um post, distribuídas pela quantidade:
+  1 ocupa a largura toda, 2 e 3 ficam lado a lado, 4 em mosaico 2x2 e 5 ou mais em 3 colunas.
+  O clique usa this.src (nunca o endereço escrito dentro do JavaScript).
+#}
+{% macro post_gallery(images) -%}
+{%- if images -%}
+{%- set count = images|length -%}
+<div class="post-gallery post-gallery-{{ count if count <= 4 else 'many' }} mt-3">
+  {%- for image in images %}
+  <img src="{{ image }}" loading="lazy" alt="Imagem {{ loop.index }} do post" onclick="openLightbox(this.src)">
+  {%- endfor %}
+</div>
+{%- endif -%}
+{%- endmacro %}

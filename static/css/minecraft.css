@@ -860,3 +860,24 @@ a.mc-card:hover { transform: translateY(-3px); color: inherit; }
   margin-top: 3rem;
 }
 .mc-footer-brand { font-family: var(--mc-font); font-weight: 700; color: #fff; }
+
+/* ── Galeria de imagens do post (templates/_post_gallery.html) ── */
+.post-gallery { display: grid; gap: .5rem; }
+.post-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 2px solid #000;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: filter .15s;
+}
+.post-gallery img:hover { filter: brightness(1.1); }
+.post-gallery-1 img { aspect-ratio: auto; height: auto; max-height: 80vh; object-fit: contain; background: #11151f; }
+.post-gallery-2 { grid-template-columns: repeat(2, 1fr); }
+.post-gallery-3 { grid-template-columns: repeat(3, 1fr); }
+.post-gallery-4 { grid-template-columns: repeat(2, 1fr); }
+.post-gallery-many { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 576px) {
+  .post-gallery-3, .post-gallery-many { grid-template-columns: repeat(2, 1fr); }
+}

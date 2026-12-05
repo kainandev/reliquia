@@ -21,6 +21,7 @@ IS_LOCAL_ENVIRONMENT = os.environ.get('RELIQUIA_AMBIENTE', '') == 'local'
 PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
 INSTANCE_FOLDER = os.path.join(PROJECT_FOLDER, 'instance')
 MAX_UPLOAD_MEGABYTES = 8
+MAX_COMMENT_LENGTH = 5000
 
 
 def load_secret_key():
@@ -163,9 +164,21 @@ def fmt_date(s):
         except ValueError: pass
     return s
 
+def is_safe_image_address(address):
+    """Imagem só pode ser deste site ("/static/...") ou de endereço https (o R2), nunca javascript: ou outro esquema."""
+    if not isinstance(address, str):
+        return False
+    is_internal = address.startswith('/') and not address.startswith('//')
+    return is_internal or address.startswith('https://')
+
 def parse_images(raw):
-    try: return json.loads(raw or '[]') if raw else []
-    except Exception: return []
+    try:
+        addresses = json.loads(raw or '[]') if raw else []
+    except ValueError:
+        return []
+    if not isinstance(addresses, list):
+        return []
+    return [address for address in addresses if is_safe_image_address(address)]
 
 def get_post_reactions(post_id):
     rows = db_q("SELECT reaction,COUNT(*) as c FROM reactions WHERE post_id=? GROUP BY reaction", (post_id,))
@@ -282,7 +295,7 @@ def index():
     """)
     recent = db_q("""
         SELECT p.*,u.username as author,u.minecraft_nick,
-               COUNT(DISTINCT r.id) as review_count
+               COUNT(DISTINCT r.id) as comment_count
         FROM posts p JOIN users u ON p.author_id=u.id
         LEFT JOIN post_reviews r ON r.post_id=p.id
         WHERE p.status='open' AND p.post_type='forum'
@@ -291,7 +304,7 @@ def index():
     stats = {
         'users':    (db_one("SELECT COUNT(*) as c FROM users") or {'c':0})['c'],
         'posts':    (db_one("SELECT COUNT(*) as c FROM posts WHERE status!='archived' AND post_type='forum'") or {'c':0})['c'],
-        'reviews':  (db_one("SELECT COUNT(*) as c FROM post_reviews") or {'c':0})['c'],
+        'comments': (db_one("SELECT COUNT(*) as c FROM post_reviews") or {'c':0})['c'],
     }
     current_ver = db_one("SELECT * FROM server_versions WHERE is_current=1 ORDER BY id DESC")
     return render_template('index.html', featured=featured, recent=recent,
@@ -324,7 +337,7 @@ def forum():
 
     posts = db_q(f"""
         SELECT p.*,u.username as author,u.minecraft_nick,
-               COUNT(DISTINCT r.id) as review_count
+               COUNT(DISTINCT r.id) as comment_count
         FROM posts p JOIN users u ON p.author_id=u.id
         LEFT JOIN post_reviews r ON r.post_id=p.id
         WHERE {where} GROUP BY p.id
@@ -430,38 +443,26 @@ def forum_react(pid):
     return jsonify({'added':added, 'count':count, 'reaction':reaction})
 
 
-@app.route('/forum/<int:pid>/review', methods=['POST'])
+@app.route('/forum/<int:pid>/comment', methods=['POST'])
 @login_required
-def forum_review(pid):
+def forum_comment(pid):
+    """Comentário no post. Fica na tabela post_reviews (nome antigo), sempre com review_type 'comment'."""
+    post_page = url_for('forum_post', pid=pid) + '#comments'
     if not has_permission('comment'):
-        return jsonify({'error':'Sem permissão'}), 403
-    post = db_one("SELECT id FROM posts WHERE id=? AND post_type='forum'", (pid,))
-    if not post: return jsonify({'error':'Post não encontrado'}), 404
-    rtype = (request.json or {}).get('type')
-    body  = (request.json or {}).get('body','').strip()
-    if rtype not in ('approve','changes','comment'):
-        return jsonify({'error':'Tipo inválido'}), 400
-    rid = db_insert(
-        "INSERT INTO post_reviews (post_id,user_id,review_type,body) VALUES (?,?,?,?)",
-        (pid, session['user_id'], rtype, body))
-    user = db_one("SELECT username,minecraft_nick,role FROM users WHERE id=?",
-                  (session['user_id'],))
-    return jsonify({
-        'id': rid, 'type': rtype, 'body': body,
-        'author': user['username'], 'nick': user['minecraft_nick'] or '',
-        'role': user['role'],
-        'created_at': datetime.now().strftime('%d/%m/%Y às %H:%M')
-    })
-
-
-@app.route('/forum/<int:pid>/reviews')
-def forum_reviews(pid):
-    reviews = db_q("""
-        SELECT pr.*,u.username,u.minecraft_nick,u.role
-        FROM post_reviews pr JOIN users u ON pr.user_id=u.id
-        WHERE pr.post_id=? ORDER BY pr.created_at ASC
-    """, (pid,))
-    return jsonify(reviews)
+        flash('Você não tem permissão para comentar.', 'danger')
+        return redirect(post_page)
+    if not db_one("SELECT id FROM posts WHERE id=? AND post_type='forum'", (pid,)):
+        abort(404)
+    body = request.form.get('body', '').strip()
+    if not body:
+        flash('Escreva algo antes de comentar.', 'warning')
+        return redirect(post_page)
+    if len(body) > MAX_COMMENT_LENGTH:
+        flash(f'O comentário pode ter até {MAX_COMMENT_LENGTH} caracteres.', 'warning')
+        return redirect(post_page)
+    db_insert("INSERT INTO post_reviews (post_id,user_id,review_type,body) VALUES (?,?,'comment',?)",
+              (pid, session['user_id'], body))
+    return redirect(post_page)
 
 
 @app.route('/forum/<int:pid>/status', methods=['POST'])
@@ -716,7 +717,7 @@ def admin_dashboard():
     stats = {
         'users':   (db_one("SELECT COUNT(*) as c FROM users") or {'c':0})['c'],
         'posts':   (db_one("SELECT COUNT(*) as c FROM posts WHERE post_type='forum'") or {'c':0})['c'],
-        'reviews': (db_one("SELECT COUNT(*) as c FROM post_reviews") or {'c':0})['c'],
+        'comments': (db_one("SELECT COUNT(*) as c FROM post_reviews") or {'c':0})['c'],
         'banned':  (db_one("SELECT COUNT(*) as c FROM users WHERE banned=1") or {'c':0})['c'],
     }
     recent_users = db_q("SELECT * FROM users ORDER BY created_at DESC LIMIT 8")
