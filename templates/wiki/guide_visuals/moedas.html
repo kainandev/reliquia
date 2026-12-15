@@ -1,0 +1,19 @@
+{% from "wiki/_macros.html" import slot, window %}
+<div class="row g-4 align-items-start">
+  <div class="col-md-5">
+    <div class="mc-card mc-card-green p-3 h-100">
+      <h2 class="mc-section-title fs-6 mt-0">A moeda</h2>
+      <div class="d-flex align-items-center gap-3 mb-2">
+        {{ slot(visuals.coin, large=True) }}
+        <div><div class="mc-font">{{ visuals.coin.name_html|safe }}</div><small class="text-mc-muted">Um girassol com nome. Passe o mouse para ver.</small></div>
+      </div>
+      <p class="small mb-2">Ela é um item de verdade: cai no chão, vai no baú e empilha até 64.</p>
+      <div class="d-flex align-items-center gap-2">{{ slot(visuals.coin_stack) }}<small class="text-mc-muted">Pilha de 64 moedas</small></div>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <h2 class="mc-section-title fs-6 mt-0">Banco (clique no villager Banco)</h2>
+    {{ window(visuals.bank_menu.title_html, visuals.bank_menu.slots) }}
+    <p class="small text-mc-muted mt-2 mb-0">Guarde as moedas no banco para não perder quando morrer. Os girassóis com número sacam 1, 10 ou 64 de uma vez.</p>
+  </div>
+</div>

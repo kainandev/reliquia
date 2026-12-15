@@ -257,7 +257,8 @@ class ItemIcons:
             return None
         box = self.box_faces(0, 0, 8, 8, 8, 64)
         # A cabeça é desenhada espelhada pelo jogo: o rosto ("north" no recorte) fica virado para o sul.
-        faces = dict(box, north=box['south'], south=box['north'], east=box['west'], west=box['east'])
+        # Como ela é virada de cabeça para baixo no desenho do jogo, o recorte de cima e o de baixo também trocam.
+        faces = dict(box, north=box['south'], south=box['north'], east=box['west'], west=box['east'], up=box['down'], down=box['up'])
         return self.entity_block_icon(texture_id, [{'from': [4, 0, 4], 'to': [12, 8, 12], 'faces': faces}], display)
 
     @staticmethod

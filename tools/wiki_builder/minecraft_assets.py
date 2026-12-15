@@ -115,6 +115,35 @@ class MinecraftAssets:
         self.icons_without_model.append(material_id)
         return self.item_icons.icon('barrier')
 
+    def head_icon(self, icon_name, skin_texture_id):
+        """Cabeça de jogador com uma skin do jar (ex.: Steve e Alex no menu do /skin), desenhada como no inventário."""
+        if icon_name not in self.generated_icons:
+            display = self.item_icons.inventory_display('item/template_skull')
+            self.item_icons.head_icon(skin_texture_id, display).save(os.path.join(self.icons_output_folder, f'{icon_name}.png'))
+            self.generated_icons[icon_name] = f'{self.icons_public_url}/{icon_name}.png'
+        return self.generated_icons[icon_name]
+
+    def grass_tile(self, icon_name):
+        """Grama vista de cima (textura do jar com a cor da grama), usada no desenho dos chunks do guia de terrenos."""
+        if icon_name not in self.generated_icons:
+            grass = self.item_icons.texture('block/grass_block_top')
+            color = self.item_icons.tint_color({'type': 'grass', 'temperature': 0.8, 'downfall': 0.4})
+            self.item_icons.apply_color(grass, color).resize((32, 32), Image.NEAREST).save(
+                os.path.join(self.icons_output_folder, f'{icon_name}.png'))
+            self.generated_icons[icon_name] = f'{self.icons_public_url}/{icon_name}.png'
+        return self.generated_icons[icon_name]
+
+    def texture_piece(self, icon_name, texture_id, uv, scale=8):
+        """Pedaço de uma textura do jar pelo "uv" de um modelo (0 a 16), ampliado (ex.: a frente da placa)."""
+        if icon_name not in self.generated_icons:
+            texture = self.item_icons.texture(texture_id)
+            pixels_per_unit = texture.width / 16
+            piece = texture.crop(tuple(round(value * pixels_per_unit) for value in uv))
+            piece.resize((piece.width * scale, piece.height * scale), Image.NEAREST).save(
+                os.path.join(self.icons_output_folder, f'{icon_name}.png'))
+            self.generated_icons[icon_name] = f'{self.icons_public_url}/{icon_name}.png'
+        return self.generated_icons[icon_name]
+
     def read_image(self, path_in_jar):
         return Image.open(io.BytesIO(self.jar.read(path_in_jar))).convert('RGBA')
 

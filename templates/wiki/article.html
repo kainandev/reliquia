@@ -3,8 +3,14 @@
 {% block breadcrumb %}<li class="breadcrumb-item active">{{ title }}</li>{% endblock %}
 
 {% block wiki_content %}
+<h1 class="mc-title fs-3 mb-3">{{ title }}</h1>
+{% if visuals %}
+<section class="mb-4" aria-label="Como fica no jogo">
+  {% include 'wiki/guide_visuals/' ~ guide.slug ~ '.html' ignore missing with context %}
+</section>
+{% endif %}
 <article class="mc-card mc-card-dark p-4 wiki-article">
-  <h1 class="mc-title fs-3 mb-3">{{ title }}</h1>
+  {% if visuals %}<h2 class="mc-section-title fs-5 mt-0">Tudo sobre {{ title|lower }}</h2>{% endif %}
   {{ article_html|safe }}
 </article>
 {% endblock %}

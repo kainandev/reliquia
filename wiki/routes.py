@@ -1,8 +1,14 @@
 """
 Páginas da Wiki do SurvivalServerPlus. Só leitura: todo o conteúdo vem de wiki/data/wiki.json.
 """
+import json
+from urllib.parse import quote
+
 import markdown2
 from flask import Blueprint, render_template, abort
+from markupsafe import escape
+
+from database.connection import db_q
 
 from wiki.data_loader import wiki_data, find_by_id
 
@@ -18,6 +24,40 @@ MAGE_PAGES = {
 
 def guide_html(markdown_text):
     return markdown2.markdown(markdown_text, safe_mode='escape', extras=['tables', 'fenced-code-blocks', 'header-ids'])
+
+
+# Quantos jogadores de exemplo os menus dos guias usam (__PLAYER1__ até __PLAYER20__, ver tools/wiki_builder/plugin_menus.py).
+EXAMPLE_PLAYER_SLOTS = 20
+# Só quando o site ainda não tem nenhum jogador com nick, os exemplos usam estes nomes.
+FALLBACK_PLAYER_NICKS = ['Steve', 'Alex', 'Notch', 'Jeb_', 'Dinnerbone']
+NO_PLAYER = '__NO_PLAYER__'
+
+
+def site_player_nicks():
+    """Nicks de quem joga no servidor: contas do site com nick e jogadores antigos, sem repetir."""
+    rows = db_q("""SELECT minecraft_nick FROM users WHERE banned=0 AND minecraft_nick != ''
+                   UNION SELECT minecraft_nick FROM former_players ORDER BY 1 COLLATE NOCASE""")
+    return list(dict.fromkeys(row['minecraft_nick'] for row in rows))[:EXAMPLE_PLAYER_SLOTS]
+
+
+def visuals_with_site_players(visuals):
+    """
+    Troca os jogadores de exemplo dos menus pelos jogadores do site.
+    O nick entra escapado para HTML (texto) e para endereço (cabeça do jogador), nunca cru.
+    """
+    if not visuals:
+        return visuals
+    nicks = site_player_nicks() or FALLBACK_PLAYER_NICKS
+    text = json.dumps(visuals)
+    for number in range(EXAMPLE_PLAYER_SLOTS, 0, -1):
+        nick = nicks[number - 1] if number <= len(nicks) else NO_PLAYER
+        text = text.replace(f'__PLAYER{number}_URL__', quote(nick, safe=''))
+        text = text.replace(f'__PLAYER{number}__', json.dumps(str(escape(nick)))[1:-1])
+    visuals = json.loads(text)
+    for value in visuals.values():
+        if isinstance(value, dict) and 'slots' in value:
+            value['slots'] = [None if slot and NO_PLAYER in slot.get('name_html', '') else slot for slot in value['slots']]
+    return visuals
 
 
 def mage_by_slug(slug):
@@ -92,4 +132,6 @@ def guide(slug):
     found = find_by_id(wiki_data()['guides'], slug, key='slug')
     if not found:
         abort(404)
-    return render_template('wiki/article.html', title=found['title'], article_html=guide_html(found['markdown']), guide=found)
+    visuals = visuals_with_site_players(wiki_data().get('guide_visuals', {}).get(slug))
+    return render_template('wiki/article.html', title=found['title'], article_html=guide_html(found['markdown']),
+                           guide=found, visuals=visuals)

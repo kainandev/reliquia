@@ -1,0 +1,26 @@
+{% from "wiki/_macros.html" import slot %}
+{% set sign = visuals.sign %}
+<div class="row g-4 align-items-start">
+  <div class="col-md-6">
+    <h2 class="mc-section-title fs-6 mt-0">1. O que você escreve</h2>
+    <div class="wiki-sign" style="--board:url('{{ sign.sign_board }}')">
+      {% for line in sign.typed_lines %}<div class="wiki-sign-line">{{ line or ' ' }}</div>{% endfor %}
+    </div>
+    <ol class="small mt-2 mb-0">
+      <li>Linha 1 em branco: vira o seu nome.</li>
+      <li>Linha 2: quantos itens por compra.</li>
+      <li>Linha 3: <code>B</code> preço que você vende, <code>S</code> preço que você compra.</li>
+      <li>Linha 4: o item, em inglês.</li>
+    </ol>
+  </div>
+  <div class="col-md-6">
+    <h2 class="mc-section-title fs-6 mt-0">2. Como a placa fica</h2>
+    <div class="wiki-sign" style="--board:url('{{ sign.sign_board }}')">
+      {% for line in sign.shown_lines_html %}<div class="wiki-sign-line">{{ line|safe }}</div>{% endfor %}
+    </div>
+    <div class="d-flex align-items-center gap-2 mt-3">
+      {{ slot(sign.chest) }}<span class="small">A placa fica presa num baú (ou barril). Ponha o estoque dentro:</span>{{ slot(sign.stone) }}
+    </div>
+    <p class="small text-mc-muted mt-2 mb-0">Botão direito na placa compra 16 pedras por 10 moedas. Botão esquerdo vende 16 por 5.</p>
+  </div>
+</div>

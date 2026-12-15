@@ -275,3 +275,17 @@
 .boss-music.is-playing .boss-music-disc { animation: boss-music-spin 3s linear infinite; }
 @keyframes boss-music-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .boss-music.is-playing .boss-music-disc { animation: none; } }
+
+/* Guia de terrenos: mapa de chunks com a grama do jogo */
+.wiki-chunk-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; max-width: 360px; background: #2b2b2b; padding: 2px; }
+.wiki-chunk { aspect-ratio: 1; background: var(--grass) center / 50% repeat; image-rendering: pixelated; filter: brightness(.7); }
+.wiki-chunk.is-owned { filter: none; outline: 3px solid #55ff55; outline-offset: -3px; }
+.wiki-chunk.can-take { filter: brightness(.9); outline: 2px dashed #ffff55; outline-offset: -2px; }
+.wiki-chunk-legend { display: inline-block; width: 14px; height: 14px; vertical-align: middle; background: #5b8c32; }
+.wiki-chunk-legend.is-owned { outline: 2px solid #55ff55; }
+.wiki-chunk-legend.can-take { outline: 2px dashed #ffff55; }
+
+/* Guia de lojas: placa com a textura de madeira do jogo */
+.wiki-sign { width: 288px; max-width: 100%; aspect-ratio: 2 / 1; background: var(--board) center / 100% 100%; image-rendering: pixelated;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; font-family: var(--mc-font, monospace); color: #000; }
+.wiki-sign-line { min-height: 1.3em; line-height: 1.3em; font-size: 1.05rem; white-space: pre; }

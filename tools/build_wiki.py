@@ -28,6 +28,7 @@ sys.path.insert(0, TOOLS_FOLDER)
 from wiki_builder.entity_models import EntityModels  # noqa: E402
 from wiki_builder.item_values import ItemValues  # noqa: E402
 from wiki_builder.minecraft_assets import MinecraftAssets  # noqa: E402
+from wiki_builder.plugin_menus import PluginMenus  # noqa: E402
 from wiki_builder.plugin_reader import PluginReader  # noqa: E402
 
 ICONS_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'icons')
@@ -126,6 +127,7 @@ def main():
         ],
         'achievements': plugin.achievement_rewards(),
         'guides': plugin.readme_guides(),
+        'guide_visuals': PluginMenus(plugin, assets).guide_visuals(),
         'commands_markdown': plugin.commands_markdown(),
     }
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)

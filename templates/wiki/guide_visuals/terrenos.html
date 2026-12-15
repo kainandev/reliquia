@@ -1,0 +1,41 @@
+{% from "wiki/_macros.html" import slot, window %}
+{% set land = visuals.land %}
+<div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <h2 class="mc-section-title fs-6 mt-0">Como pegar um terreno</h2>
+    <ol class="mb-2">
+      <li>Fique no chunk que você quer e digite <code>/claim</code>. O primeiro é de graça.</li>
+      <li>Para crescer, pegue o chunk do lado{% if land.must_touch %} (tem que encostar no seu){% endif %}.</li>
+      <li>Abra o menu do terreno com <code>/t</code> para escolher quem pode mexer.</li>
+    </ol>
+    <div class="d-flex align-items-center gap-2 mb-3">
+      {{ slot(land.tool) }}<small>Sem digitar: <code>/t ferramenta</code> dá o Demarcador. Botão direito no chão compra o chunk.</small>
+    </div>
+    <div class="wiki-chunk-map mb-2" style="--grass:url('{{ land.grass_tile }}')" aria-label="Mapa de chunks de exemplo">
+      {% set owned = [(2,2),(2,3),(3,2),(3,3)] %}
+      {% set can_take = [(1,2),(1,3),(2,1),(3,1),(4,2),(4,3),(2,4),(3,4)] %}
+      {% for row in range(6) %}{% for column in range(6) %}
+        {% if (column,row) in owned %}<div class="wiki-chunk is-owned" title="Seu terreno"></div>
+        {% elif (column,row) in can_take %}<div class="wiki-chunk can-take" title="Dá para pegar: encosta no seu"></div>
+        {% else %}<div class="wiki-chunk" title="Chunk livre"></div>{% endif %}
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-3 small">
+      <span><span class="wiki-chunk-legend is-owned"></span> Seu terreno (4 chunks)</span>
+      <span><span class="wiki-chunk-legend can-take"></span> Dá para pegar</span>
+      <span><span class="wiki-chunk-legend"></span> Cada quadrado é 1 chunk (16 x 16 blocos)</span>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="mc-section-title fs-6 mt-0">Quanto custa</h2>
+    <table class="table table-sm table-dark mb-1">
+      <thead><tr><th>Chunk</th><th>Preço</th></tr></thead>
+      <tbody>
+        {% for price in land.prices %}<tr><td>{{ price.chunk_number }}º</td><td>{% if price.cost %}{{ price.cost }} {{ land.currency }}{% else %}Grátis{% endif %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <p class="small text-mc-muted">O preço sobe a cada chunk que você já tem. Um terreno por mundo, com até {{ land.max_chunks }} chunks.</p>
+    <h2 class="mc-section-title fs-6">Menu do terreno (/t)</h2>
+    {{ window(visuals.land_menu.title_html, visuals.land_menu.slots) }}
+  </div>
+</div>
