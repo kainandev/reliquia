@@ -269,3 +269,9 @@
 .wiki-trade-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .wiki-trade-columns .mc-trade + .mc-trade { border-top: none; }
 .wiki-trade-columns .mc-trade { border-bottom: 1px solid #a5a5a5; }
+
+/* Player da música do boss, fixo no canto de baixo à direita */
+.boss-music { position: fixed; right: 1rem; bottom: 1rem; z-index: 1050; max-width: calc(100vw - 2rem); }
+.boss-music.is-playing .boss-music-disc { animation: boss-music-spin 3s linear infinite; }
+@keyframes boss-music-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .boss-music.is-playing .boss-music-disc { animation: none; } }

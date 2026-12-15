@@ -90,4 +90,19 @@
     <p class="small text-mc-muted mt-2">Passe o mouse (ou toque) nos itens para ver os atributos.</p>
   </article>
 </div>
+
+{% if boss.music_url %}
+<div id="bossMusic" class="boss-music mc-card mc-card-dark d-flex align-items-center gap-2 p-2" data-music="{{ boss.music_url }}"
+     role="region" aria-label="Música da luta">
+  <img src="{{ boss.music_icon }}" width="32" height="32" class="pixelated boss-music-disc" alt="">
+  <div class="small lh-sm me-1">
+    <div class="mc-font">Música da luta</div>
+    <div class="text-mc-muted">{{ boss.music_name }}</div>
+  </div>
+  <button type="button" id="bossMusicPlay" class="btn btn-mc-secondary btn-sm" aria-label="Tocar ou pausar"></button>
+  <button type="button" id="bossMusicMute" class="btn btn-mc-secondary btn-sm" aria-label="Ligar ou tirar o som"></button>
+</div>
+{% endif %}
 {% endblock %}
+
+{% block extra_js %}{{ super() }}<script src="{{ url_for('static', filename='js/boss-music.js') }}?v=1"></script>{% endblock %}

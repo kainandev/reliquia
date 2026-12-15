@@ -16,4 +16,4 @@ tools/cache/
 
 # Configuração e dados do Docker em produção
 .env
-data/
+/data/
