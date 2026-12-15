@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir -r requirements-server.txt
 
 COPY . .
 
+# A imagem não é montada se uma rota ler um campo que não existe no formulário da tela (tests/).
+RUN python -m unittest discover tests
+
 # Usuário sem privilégio para rodar o site
 RUN useradd --create-home reliquia \
     && mkdir -p /app/data /app/instance /app/static/uploads \
