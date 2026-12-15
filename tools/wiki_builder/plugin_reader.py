@@ -530,10 +530,12 @@ class PluginReader:
 
     def custom_villagers(self, item_values):
         """
-        Vendedores prontos (villager/ready_templates.yml) e modelos do servidor (villager/templates.yml).
-        Modelo com o mesmo nome nos dois arquivos: vale o do templates.yml, como no plugin.
+        Vendedores prontos (villager/ready/<nome>.yml, um arquivo por vendedor) e modelos do servidor (villager/templates.yml).
+        Modelo com o mesmo nome nos dois lugares: vale o do templates.yml, como no plugin.
         """
-        templates = dict(self.read_yaml('villager/ready_templates.yml'))
+        ready_folder = os.path.join(self.plugin_folder, RESOURCES, 'villager', 'ready')
+        templates = {file_name[:-4]: self.read_yaml(f'villager/ready/{file_name}')
+                     for file_name in sorted(os.listdir(ready_folder)) if file_name.endswith('.yml')}
         templates.update(self.read_yaml('villager/templates.yml'))
         villagers = []
         for template_id, template in templates.items():

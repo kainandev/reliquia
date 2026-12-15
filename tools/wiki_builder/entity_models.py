@@ -9,6 +9,7 @@ Os arquivos baixados ficam em tools/cache/ para não baixar de novo a cada execu
 """
 import io
 import json
+import math
 import os
 import re
 import urllib.request
@@ -22,6 +23,16 @@ REPOSITORY_TREE_URL = 'https://api.github.com/repos/Mojang/bedrock-samples/git/t
 JAVA_ONLY_MOBS = {
     'illusioner': ('evocation_illager', 'assets/minecraft/textures/entity/illager/illusioner.png'),
 }
+# Mobs cujo corpo o jogo deita por código (o arquivo de geometria tem o tronco em pé e nenhuma rotação).
+# Para eles o corpo recebe a mesma "pose de origem" de 90° que a ovelha e o panda já trazem no arquivo.
+BODY_LYING_DOWN_BY_GAME_CODE = {'cat', 'ocelot', 'polar_bear'}
+# Mobs que só têm a inclinação parada do rabo na animação de andar (ex.: rabo do gato).
+# Dessa animação entram só os valores fixos; o balanço, que depende do movimento, fica de fora.
+FIXED_VALUES_FROM_WALK_ANIMATION = {'cat', 'ocelot'}
+# Peças que o jogo só mostra quando o jogador coloca (baú, alforjes, sela, rédeas): ficam escondidas no modelo.
+EQUIPMENT_BONE = re.compile(r'^(bag[lr]?|chest\d*|saddle|reins[lr]?|bridle|bit[lr]?)$', re.IGNORECASE)
+# Burro e mula usam as orelhas compridas; os outros cavalos, as curtas.
+LONG_EAR_MOBS = {'donkey', 'mule'}
 # Mobs com nome diferente no Java e no Bedrock (Java: Bedrock).
 BEDROCK_NAMES = {
     'evoker': 'evocation_illager',
@@ -97,7 +108,12 @@ class EntityModels:
         bedrock_entity_id, java_texture = JAVA_ONLY_MOBS.get(entity_id, (BEDROCK_NAMES.get(entity_id, entity_id), None))
         geometry_id, texture_path, pose_animation_ids = self.entity_definition(bedrock_entity_id)
         geometry = self.find_geometry(geometry_id)
+        if entity_id in BODY_LYING_DOWN_BY_GAME_CODE:
+            for bone in geometry['bones']:
+                if bone['name'] == 'body':
+                    self.turn_own_cubes(bone, [90.0, 0.0, 0.0])
         self.apply_pose_animations(geometry['bones'], pose_animation_ids)
+        self.hide_parts_the_game_does_not_show(entity_id, geometry['bones'])
 
         texture_file = os.path.join(self.output_folder, f'{entity_id}.png')
         if java_texture:
@@ -126,7 +142,8 @@ class EntityModels:
         geometry_id = geometries.get('default') or next(iter(geometries.values()))
         texture_path = textures.get('default') or next(iter(textures.values()))
         pose_animation_ids = [animation_id for short_name, animation_id in description.get('animations', {}).items()
-                              if isinstance(animation_id, str) and is_pose_animation(short_name)]
+                              if isinstance(animation_id, str) and (is_pose_animation(short_name) or (
+                                  entity_id in FIXED_VALUES_FROM_WALK_ANIMATION and short_name == 'walk'))]
         return geometry_id, texture_path, pose_animation_ids
 
     def index_entity_files(self):
@@ -142,7 +159,10 @@ class EntityModels:
             if 'geometry' not in description or 'textures' not in description:
                 continue
             entity_id = description['identifier'].replace('minecraft:', '')
-            index.setdefault(entity_id, description)
+            # O repositório guarda versões antigas do mesmo mob (horse_v1, horse_v2...): vale a do motor mais novo.
+            current = index.get(entity_id)
+            if current is None or engine_version(description) > engine_version(current):
+                index[entity_id] = description
         return index
 
     def texture_image(self, texture_path):
@@ -248,18 +268,52 @@ class EntityModels:
                 'bones': list(bones_by_name.values())}
 
     @staticmethod
-    def simplify_bone(bone):
+    def hide_parts_the_game_does_not_show(entity_id, bones):
+        for bone in bones:
+            name = bone['name'] or ''
+            is_long_ear = name.lower().startswith('muleear')
+            is_short_ear = name.lower() in ('earl', 'earr')
+            if EQUIPMENT_BONE.match(name):
+                bone['hidden'] = True
+            elif is_long_ear and entity_id not in LONG_EAR_MOBS:
+                bone['hidden'] = True
+            elif is_short_ear and entity_id in LONG_EAR_MOBS:
+                bone['hidden'] = True
+
+    @staticmethod
+    def turn_own_cubes(bone, rotation):
+        """
+        Gira só os cubos do próprio osso em volta do pivô dele, sem girar os ossos filhos.
+        É assim que a "bind_pose_rotation" funciona: a cabeça e as pernas da tartaruga, filhas do corpo,
+        continuam no lugar enquanto o casco deita.
+        """
+        for cube in bone['cubes']:
+            if 'rotation' not in cube:
+                cube['rotation'] = list(rotation)
+                cube['pivot'] = list(bone['pivot'])
+
+    @classmethod
+    def simplify_bone(cls, bone):
         """Só o que o visualizador usa (ossos invisíveis e de efeito ficam de fora)."""
         kept_cube_keys = ('origin', 'size', 'uv', 'inflate', 'mirror', 'rotation', 'pivot')
-        return {
+        simplified = {
             'name': bone.get('name'),
             'parent': bone.get('parent'),
             'pivot': bone.get('pivot', [0, 0, 0]),
-            'rotation': bone.get('rotation') or bone.get('bind_pose_rotation') or [0, 0, 0],
+            'rotation': bone.get('rotation') or [0, 0, 0],
             'mirror': bone.get('mirror', False),
             'hidden': bool(bone.get('neverRender')),
             'cubes': [{key: cube[key] for key in kept_cube_keys if key in cube} for cube in bone.get('cubes', [])],
         }
+        if bone.get('bind_pose_rotation'):
+            cls.turn_own_cubes(simplified, bone['bind_pose_rotation'])
+        return simplified
+
+
+def engine_version(description):
+    """ "1.17.10" vira (1, 17, 10) para comparar; definição sem versão é a mais antiga."""
+    text = description.get('min_engine_version') or '0'
+    return tuple(int(part) for part in re.findall(r'\d+', text))
 
 
 def is_pose_animation(short_name):
@@ -268,17 +322,46 @@ def is_pose_animation(short_name):
         word in name for word in ('look', 'walk', 'move', 'attack'))
 
 
+MOLANG_MATH = {
+    'math.cos': lambda degrees: math.cos(math.radians(degrees)),
+    'math.sin': lambda degrees: math.sin(math.radians(degrees)),
+    'math.abs': abs, 'math.min': min, 'math.max': max,
+}
+SAFE_EXPRESSION = re.compile(r'^[\d\s.+\-*/(),_a-z]*$')
+
+
+def value_with_mob_standing_still(expression):
+    """
+    Conta do Molang (a linguagem das animações do Bedrock) com o mob parado: toda "query.*" e "variable.*" vale 0.
+    Ex.: "62.0 + math.cos(query.modified_distance_moved * 57.3) * 45.0 * query.modified_move_speed" vale 62.
+    Só aceita números, + - * / e as funções de MOLANG_MATH; qualquer outra coisa (como "a ? b : c") devolve None.
+    """
+    text = expression.lower()
+    text = re.sub(r'\b(query|q|variable|v|temp|t|context|c)\.[a-z_0-9.]+', '0', text)
+    if not SAFE_EXPRESSION.match(text):
+        return None
+    names_used = set(re.findall(r'[a-z_][a-z_.]*', text))
+    if not names_used <= set(MOLANG_MATH):
+        return None
+    try:
+        return float(eval(text.replace('math.', 'math_'), {'__builtins__': {}},
+                          {name.replace('math.', 'math_'): function for name, function in MOLANG_MATH.items()}))
+    except (SyntaxError, ZeroDivisionError, TypeError, ValueError):
+        return None
+
+
 def fixed_rotation_value(value):
-    """Devolve (substitui_a_rotação_atual, número) ou (False, None) se o valor não for fixo."""
+    """
+    Devolve (substitui_a_rotação_atual, número) ou (False, None) se o valor não dá para calcular parado.
+    "X - this" quer dizer que a rotação passa a ser X; sem o "- this", X soma à rotação do osso.
+    """
     if isinstance(value, (int, float)):
         return False, float(value)
     if not isinstance(value, str):
         return False, None
-    text = value.replace(' ', '')
-    replaces_current = text.endswith('-this')
+    text = value.strip()
+    replaces_current = bool(re.search(r'-\s*this\s*$', text))
     if replaces_current:
-        text = text[:-len('-this')]
-    try:
-        return replaces_current, float(text)
-    except ValueError:
-        return False, None
+        text = re.sub(r'-\s*this\s*$', '', text).strip() or '0'
+    number = value_with_mob_standing_still(text)
+    return (replaces_current, number) if number is not None else (False, None)

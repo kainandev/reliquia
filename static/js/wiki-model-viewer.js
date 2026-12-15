@@ -83,8 +83,10 @@ function buildCube(cube, bone, model, material) {
     mesh.position.copy(center);
     return mesh;
   }
+  /* Cubo girado sem "pivot" gira em volta do próprio centro (regra do formato do Bedrock). */
+  const cubeCenter = [cube.origin[0] + width / 2, cube.origin[1] + height / 2, cube.origin[2] + depth / 2];
   const cubePivot = new THREE.Group();
-  cubePivot.position.copy(bedrockPoint(cube.pivot || [0, 0, 0]));
+  cubePivot.position.copy(bedrockPoint(cube.pivot || cubeCenter));
   cubePivot.rotation.copy(rotationFromBedrock(cube.rotation));
   mesh.position.copy(center.sub(cubePivot.position));
   cubePivot.add(mesh);
@@ -101,8 +103,9 @@ function buildModel(model, texture) {
     group.userData.pivot = bedrockPoint(bone.pivot || [0, 0, 0]);
     group.rotation.copy(rotationFromBedrock(bone.rotation));
     groupsByBoneName[bone.name] = group;
-    if (bone.hidden) group.visible = false;
-    (bone.cubes || []).forEach((cube) => {
+    /* "Nunca desenhar" esconde só os cubos do próprio osso; os ossos filhos (ex.: tronco do zumbi, filho da cintura) aparecem. */
+    const cubesToDraw = bone.hidden ? [] : (bone.cubes || []);
+    cubesToDraw.forEach((cube) => {
       const cubeObject = buildCube(cube, bone, model, material);
       cubeObject.position.sub(group.userData.pivot);
       group.add(cubeObject);
