@@ -127,7 +127,7 @@ def main():
         ],
         'achievements': plugin.achievement_rewards(),
         'guides': plugin.readme_guides(),
-        'guide_visuals': PluginMenus(plugin, assets).guide_visuals(),
+        'guide_visuals': PluginMenus(plugin, assets, os.path.join(CACHE_FOLDER, 'skins')).guide_visuals(),
         'commands_markdown': plugin.commands_markdown(),
     }
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)

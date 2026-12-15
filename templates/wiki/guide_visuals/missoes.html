@@ -1,0 +1,8 @@
+{% from "wiki/_macros.html" import window %}
+<h2 class="mc-section-title fs-6 mt-0">Missões de cada personagem</h2>
+<div class="row g-4">
+  {% for missions_menu in visuals.missions_menus %}
+  <div class="col-xl-6">{{ window(missions_menu.title_html, missions_menu.slots) }}</div>
+  {% endfor %}
+</div>
+<p class="small text-mc-muted mt-2 mb-0">As missões seguem um caminho: a primeira brilha quando está concluída, a próxima está em andamento e as outras ficam trancadas (vidro preto) até chegar a vez delas.</p>

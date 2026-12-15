@@ -76,7 +76,10 @@ class PluginReader:
     @staticmethod
     def java_int_array(java_source, constant_name):
         found = re.search(rf'{constant_name}\s*=\s*\{{([^}}]*)\}}', java_source)
-        return [int(number) for number in re.findall(r'\d+', found.group(1))] if found else []
+        if not found:
+            return []
+        without_comments = re.sub(r'//[^\n]*', '', found.group(1))  # ex.: "0, 9, 18,  // coluna 0, descendo"
+        return [int(number) for number in re.findall(r'\d+', without_comments)]
 
     @staticmethod
     def java_int(java_source, constant_name):

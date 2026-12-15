@@ -6,7 +6,9 @@ Gera os ícones dos itens em static/wiki/icons/ seguindo os modelos do próprio 
 import io
 import json
 import os
+import re
 import shutil
+import urllib.request
 import zipfile
 
 from PIL import Image
@@ -121,6 +123,28 @@ class MinecraftAssets:
             display = self.item_icons.inventory_display('item/template_skull')
             self.item_icons.head_icon(skin_texture_id, display).save(os.path.join(self.icons_output_folder, f'{icon_name}.png'))
             self.generated_icons[icon_name] = f'{self.icons_public_url}/{icon_name}.png'
+        return self.generated_icons[icon_name]
+
+    def custom_head_icon(self, texture_hash, cache_folder):
+        """
+        Cabeça da loja do /cabeca: a skin vem do servidor oficial de texturas da Mojang pelo código do heads.yml
+        (só letras de a até f e números, conferido antes de ir no endereço). Fica guardada em cache_folder.
+        """
+        if not re.fullmatch(r'[0-9a-f]{32,80}', texture_hash or ''):
+            return self.icon('player_head')
+        icon_name = f'head_{texture_hash[:16]}'
+        if icon_name not in self.generated_icons:
+            cached_file = os.path.join(cache_folder, f'skin_{texture_hash}.png')
+            if not os.path.exists(cached_file):
+                os.makedirs(cache_folder, exist_ok=True)
+                request = urllib.request.Request(f'https://textures.minecraft.net/texture/{texture_hash}',
+                                                 headers={'User-Agent': 'reliquia-wiki-builder'})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    skin_bytes = response.read()
+                with open(cached_file, 'wb') as cached:
+                    cached.write(skin_bytes)
+            self.item_icons.register_texture(f'custom_heads/{texture_hash}', Image.open(cached_file))
+            return self.head_icon(icon_name, f'custom_heads/{texture_hash}')
         return self.generated_icons[icon_name]
 
     def grass_tile(self, icon_name):

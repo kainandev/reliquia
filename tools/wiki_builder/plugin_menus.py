@@ -7,6 +7,8 @@ Só os dados são de exemplo (nome do teleportador, saldo, tamanho do terreno).
 Jogadores de exemplo: o texto __PLAYER1__, __PLAYER2__... é trocado pelo site por jogadores de verdade
 (wiki/routes.py), e __PLAYER1_URL__ pelo nick pronto para ir num endereço (cabeça do jogador).
 """
+import os
+
 from wiki_builder.minimessage import to_html, to_plain_text
 
 MENU_COLUMNS = 9
@@ -23,9 +25,10 @@ def player_head_url(number):
 
 class PluginMenus:
 
-    def __init__(self, reader, assets):
+    def __init__(self, reader, assets, skin_cache_folder):
         self.reader = reader
         self.assets = assets
+        self.skin_cache_folder = skin_cache_folder
         self.config = reader.config
         self.currency = to_plain_text(reader.message('economy.coin.name', 'Coin'))
 
@@ -208,6 +211,129 @@ class PluginMenus:
         return self.menu('skins.menu.title', 6, slots, {'page': 1}, fill_with_glass=False)
 
     # ─────────────────────────────────────────
+    #  Cabeças (/cabeca)
+    # ─────────────────────────────────────────
+
+    def head_shop_menu(self):
+        java_file = 'modules/heads/HeadShopMenu.java'
+        catalog = self.reader.read_yaml('heads.yml')
+        default_price = catalog.get('price', 20)
+        slots = self.empty_slots(6)
+        heads = list((catalog.get('heads') or {}).values())[:self.java_slot(java_file, 'HEADS_PER_PAGE')]
+        for slot, head in enumerate(heads):
+            item = self.button('player_head', 'heads.menu.head-name', 'heads.menu.head-lore',
+                               {'name': head.get('name', ''), 'price': head.get('price', default_price), 'currency': self.currency})
+            item['icon'] = self.assets.custom_head_icon(str(head.get('texture', '')), self.skin_cache_folder)
+            slots[slot] = item
+        slots[self.java_slot(java_file, 'BALANCE_SLOT')] = self.button('sunflower', 'heads.menu.balance', None,
+                                                                         {'balance': 1250, 'currency': self.currency})
+        return self.menu('heads.menu.title', 6, slots, {'page': 1}, fill_with_glass=False)
+
+    # ─────────────────────────────────────────
+    #  Familiares (/familiares)
+    # ─────────────────────────────────────────
+
+    def familiars_menu(self):
+        """Exemplo: quatro tipos de familiar, o primeiro fora com o dono e aberto mostrando cada um."""
+        java_file = 'modules/familiars/FamiliarsMenu.java'
+        source = self.reader.read_java(java_file)
+        group_slots = self.reader.java_int_array(source, 'GROUP_SLOTS')
+        first_member_slot = self.java_slot(java_file, 'FIRST_MEMBER_SLOT')
+        group_hint = self.reader.message('familiars.menu.group-hint', [])
+        slots = self.empty_slots(6)
+        for position, familiar in enumerate(self.reader.familiars()[:4]):
+            is_out = position == 0
+            kind_name = self.reader.message(f"familiars.kinds.{familiar['id']}", familiar['id'])
+            lore = self.reader.message('familiars.menu.active' if is_out else 'familiars.menu.stored', []) + group_hint
+            counts = {'count': 2 if is_out else 1, 'limit': 3, 'resting': 1 if is_out else 0}
+            group = self.reader.item(familiar['egg']['material'], name=kind_name, lore=lore, placeholders=counts,
+                                     show_attributes=False)
+            group['glint'] = is_out  # no jogo o grupo que está fora com o dono brilha
+            slots[group_slots[position]] = group
+            if is_out:
+                member_hint = self.reader.message('familiars.menu.member-hint', [])
+                ready = self.reader.message('familiars.menu.member-ready', []) + member_hint
+                resting = self.reader.message('familiars.menu.member-resting', []) + member_hint
+                member_name = self.reader.message('familiars.menu.member-name', '<kind> #<number>').replace('<kind>', kind_name)
+                slots[first_member_slot] = self.reader.item(familiar['egg']['material'], name=member_name, lore=ready,
+                                                            placeholders={'number': 1}, show_attributes=False)
+                slots[first_member_slot + 1] = self.reader.item(familiar['egg']['material'], name=member_name, lore=resting,
+                                                                placeholders={'number': 2, 'minutes': 4, 'seconds': 30},
+                                                                show_attributes=False)
+        return self.menu('familiars.menu.title', 6, slots)
+
+    # ─────────────────────────────────────────
+    #  Missões (cada personagem em missions/*.yml)
+    # ─────────────────────────────────────────
+
+    def mission_reward_text(self, reward):
+        parts = []
+        if reward.get('coins'):
+            parts.append(f"{reward['coins']} {self.currency}")
+        for text in reward.get('items') or []:
+            item = self.reader.item_from_text(text)
+            parts.append(f"{item['amount']} {item['name_text']}")
+        return ', '.join(parts)
+
+    def mission_objective_text(self, objective):
+        if str(objective.get('type', '')).upper() == 'DELIVER':
+            names = []
+            for text in objective.get('items') or []:
+                material, _, amount = text.partition(':')
+                if material.upper().startswith('BOSS_KEY_'):
+                    boss_file = self.reader.boss_files().get(material[len('BOSS_KEY_'):].lower(), {})
+                    names.append(f"{amount or 1} Chave: {to_plain_text(boss_file.get('name', material))}")
+                else:
+                    names.append(f"{amount or 1} {self.assets.item_name(material.lower())}")
+            return ', '.join(names)
+        mob = str(objective.get('mob', '')).lower()
+        return f"{objective.get('amount', 1)} {self.assets.entity_name(mob)}"
+
+    def mission_icon(self, mission, state):
+        """Uma missão no caminho: concluída, em andamento ou trancada (vidro preto), como no MissionsMenu.java."""
+        title = mission.get('title', '')
+        if state == 'locked':
+            return self.reader.item('black_stained_glass_pane', name=title, lore=self.reader.message('missions.menu.locked', []),
+                                    show_attributes=False)
+        lore = list(mission.get('description') or [])
+        lore += self.reader.message('missions.menu.reward', [])
+        objective = mission.get('objective', {})
+        is_kill_mission = str(objective.get('type', '')).upper() != 'DELIVER'
+        state_lore = {'done': 'missions.menu.done', 'available': 'missions.menu.available',
+                      'active': 'missions.menu.active-kill' if is_kill_mission else 'missions.menu.active-deliver'}[state]
+        lore += self.reader.message(state_lore, [])
+        icon = self.reader.item(str(mission.get('icon', 'paper')).lower(), name=title, lore=lore, show_attributes=False,
+                                placeholders={'reward': self.mission_reward_text(mission.get('reward', {})),
+                                              'objective': self.mission_objective_text(objective),
+                                              'kills': 0, 'amount': objective.get('amount', 1),
+                                              'mob': self.assets.entity_name(str(objective.get('mob', '')).lower())})
+        icon['glint'] = state == 'done'
+        return icon
+
+    def missions_menus(self):
+        java_file = 'modules/missions/menu/MissionsMenu.java'
+        source = self.reader.read_java(java_file)
+        path_slots = self.reader.java_int_array(source, 'PATH_SLOTS')
+        link_slots = self.reader.java_int_array(source, 'LINK_SLOTS')
+        per_column = self.java_slot(java_file, 'MISSIONS_PER_COLUMN')
+        folder = os.path.join(self.reader.plugin_folder, 'src', 'main', 'resources', 'missions')
+        menus = []
+        for file_name in sorted(os.listdir(folder)):
+            character = self.reader.read_yaml(f'missions/{file_name}')
+            missions = list((character.get('missions') or {}).values())[:len(path_slots)]
+            slots = self.empty_slots(6)
+            for position, mission in enumerate(missions):
+                state = 'done' if position == 0 else 'active' if position == 1 else 'locked'
+                slots[path_slots[position]] = self.mission_icon(mission, state)
+                ends_a_column = (position + 1) % per_column == 0
+                if ends_a_column and position < len(missions) - 1:
+                    link = 'lime_stained_glass_pane' if state == 'done' else 'gray_stained_glass_pane'
+                    slots[link_slots[position // per_column]] = self.reader.item(link, name='<white> ', show_attributes=False)
+            slots[self.java_slot(java_file, 'CLOSE_SLOT')] = self.button('barrier', 'missions.menu.close')
+            menus.append(self.menu('missions.menu.title', 6, slots, {'name': to_plain_text(character.get('name', file_name))}))
+        return menus
+
+    # ─────────────────────────────────────────
     #  Tudo junto, por guia
     # ─────────────────────────────────────────
 
@@ -218,4 +344,7 @@ class PluginMenus:
             'lojas-de-placa': {'sign': self.shop_sign()},
             'teleportadores': self.teleporter_menus(),
             'skins': {'skin_menu': self.skin_menu()},
+            'cabecas': {'head_shop_menu': self.head_shop_menu()},
+            'familiares': {'familiars_menu': self.familiars_menu()},
+            'missoes': {'missions_menus': self.missions_menus()},
         }

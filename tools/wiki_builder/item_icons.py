@@ -107,6 +107,10 @@ class ItemIcons:
     def read_json(self, path):
         return json.loads(self.jar.read(path))
 
+    def register_texture(self, texture_id, image):
+        """Textura que não está no jar (ex.: skin de uma cabeça baixada da Mojang), para ser usada como as outras."""
+        self.textures[f'assets/minecraft/textures/{texture_id}.png'] = image.convert('RGBA')
+
     def texture(self, texture_id):
         """Textura do jar (só o primeiro quadro das animadas)."""
         path = f'assets/minecraft/textures/{without_namespace(texture_id)}.png'
