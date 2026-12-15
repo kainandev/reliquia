@@ -28,8 +28,10 @@ def guide_html(markdown_text):
 
 # Quantos jogadores de exemplo os menus dos guias usam (__PLAYER1__ até __PLAYER20__, ver tools/wiki_builder/plugin_menus.py).
 EXAMPLE_PLAYER_SLOTS = 20
-# Só quando o site ainda não tem nenhum jogador com nick, os exemplos usam estes nomes.
-FALLBACK_PLAYER_NICKS = ['Steve', 'Alex', 'Notch', 'Jeb_', 'Dinnerbone']
+# Os menus de exemplo precisam de pelo menos 5 jogadores (spawn e bases do teleportador, permissões do terreno).
+# Se o site tiver menos, completa com estes nomes, sem repetir.
+MINIMUM_EXAMPLE_PLAYERS = 5
+FALLBACK_PLAYER_NICKS = ['Notch', 'Jeb_', 'Dinnerbone', 'Grumm', 'Herobrine']
 NO_PLAYER = '__NO_PLAYER__'
 
 
@@ -47,17 +49,32 @@ def visuals_with_site_players(visuals):
     """
     if not visuals:
         return visuals
-    nicks = site_player_nicks() or FALLBACK_PLAYER_NICKS
+    nicks = site_player_nicks()
+    for fallback_nick in FALLBACK_PLAYER_NICKS:
+        if len(nicks) >= MINIMUM_EXAMPLE_PLAYERS:
+            break
+        if fallback_nick.lower() not in (nick.lower() for nick in nicks):
+            nicks.append(fallback_nick)
     text = json.dumps(visuals)
     for number in range(EXAMPLE_PLAYER_SLOTS, 0, -1):
         nick = nicks[number - 1] if number <= len(nicks) else NO_PLAYER
         text = text.replace(f'__PLAYER{number}_URL__', quote(nick, safe=''))
         text = text.replace(f'__PLAYER{number}__', json.dumps(str(escape(nick)))[1:-1])
     visuals = json.loads(text)
-    for value in visuals.values():
-        if isinstance(value, dict) and 'slots' in value:
-            value['slots'] = [None if slot and NO_PLAYER in slot.get('name_html', '') else slot for slot in value['slots']]
+    remove_slots_without_player(visuals)
     return visuals
+
+
+def remove_slots_without_player(value):
+    """Esvazia os slots de jogadores de exemplo que sobraram (ex.: cabeças a mais no /skin), em qualquer menu."""
+    if isinstance(value, list):
+        for item in value:
+            remove_slots_without_player(item)
+    elif isinstance(value, dict):
+        if 'slots' in value:
+            value['slots'] = [None if slot and NO_PLAYER in slot.get('name_html', '') else slot for slot in value['slots']]
+        for item in value.values():
+            remove_slots_without_player(item)
 
 
 def mage_by_slug(slug):

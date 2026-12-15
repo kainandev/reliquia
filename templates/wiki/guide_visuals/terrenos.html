@@ -39,3 +39,16 @@
     {{ window(visuals.land_menu.title_html, visuals.land_menu.slots) }}
   </div>
 </div>
+<h2 class="mc-section-title fs-6 mt-4">Botões do menu do terreno</h2>
+<div class="row g-4">
+  {% set captions = ['Permissões por jogador: o que cada um pode fazer (verde = pode).',
+                     'Permissão global: o que quem você não liberou pode fazer.',
+                     'Mobs e explosões: o que pode quebrar blocos do seu terreno.',
+                     'Deletar terreno: lã azul cancela, lã vermelha apaga.'] %}
+  {% for submenu in visuals.land_submenus %}
+  <div class="col-xl-6">
+    {{ window(submenu.title_html, submenu.slots) }}
+    <p class="small text-mc-muted mt-2 mb-0">{{ captions[loop.index0] }}</p>
+  </div>
+  {% endfor %}
+</div>

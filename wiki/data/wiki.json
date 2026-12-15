@@ -1,5 +1,5 @@
 {
- "generated_at": "15/12/2026 16:11",
+ "generated_at": "15/12/2026 16:12",
  "plugin_version": "0.2.0",
  "minecraft_version": "26.3",
  "bosses": [
@@ -31061,7 +31061,1278 @@
      "amount": 1,
      "glint": false
     }
-   }
+   },
+   "land_submenus": [
+    {
+     "title_html": "<span class=\"mc-color-dark_gray\">__PLAYER2__</span>",
+     "rows": 4,
+     "slots": [
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "player_head",
+       "icon": "https://mc-heads.net/avatar/__PLAYER2_URL__/64",
+       "name_html": "<span class=\"mc-color-white\">__PLAYER2__</span>",
+       "name_text": "__PLAYER2__",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "bricks",
+       "icon": "/static/wiki/icons/bricks.png",
+       "name_html": "<span class=\"mc-color-white\">Construir</span>",
+       "name_text": "Construir",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Colocar blocos, baldes, molduras e suportes.</span>",
+        "",
+        "<span class=\"mc-color-green\">Permitido</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "iron_pickaxe",
+       "icon": "/static/wiki/icons/iron_pickaxe.png",
+       "name_html": "<span class=\"mc-color-white\">Quebrar</span>",
+       "name_text": "Quebrar",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Quebrar blocos e veículos, encher balde.</span>",
+        "",
+        "<span class=\"mc-color-red\">Negado</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "chest",
+       "icon": "/static/wiki/icons/chest.png",
+       "name_html": "<span class=\"mc-color-white\">Baús</span>",
+       "name_text": "Baús",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Abrir baús, barris, fornalhas, funis e afins.</span>",
+        "",
+        "<span class=\"mc-color-green\">Permitido</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "oak_door",
+       "icon": "/static/wiki/icons/oak_door.png",
+       "name_html": "<span class=\"mc-color-white\">Interagir</span>",
+       "name_text": "Interagir",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Portas, botões, alavancas, bancadas, camas e villagers.</span>",
+        "",
+        "<span class=\"mc-color-red\">Negado</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "wheat",
+       "icon": "/static/wiki/icons/wheat.png",
+       "name_html": "<span class=\"mc-color-white\">Animais</span>",
+       "name_text": "Animais",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Bater, alimentar, laçar e tosquiar animais.</span>",
+        "",
+        "<span class=\"mc-color-red\">Negado</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "nether_star",
+       "icon": "/static/wiki/icons/nether_star.png",
+       "name_html": "<span class=\"mc-color-white\">Acesso total</span>",
+       "name_text": "Acesso total",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Pode fazer tudo no terreno.</span>",
+        "",
+        "<span class=\"mc-color-red\">Negado</span>",
+        "<span class=\"mc-color-yellow\">Clique para alternar</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "lime_stained_glass_pane",
+       "icon": "/static/wiki/icons/lime_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-green\">Sim</span>",
+       "name_text": "Sim",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "red_stained_glass_pane",
+       "icon": "/static/wiki/icons/red_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-red\">Não</span>",
+       "name_text": "Não",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "lime_stained_glass_pane",
+       "icon": "/static/wiki/icons/lime_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-green\">Sim</span>",
+       "name_text": "Sim",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "red_stained_glass_pane",
+       "icon": "/static/wiki/icons/red_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-red\">Não</span>",
+       "name_text": "Não",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "red_stained_glass_pane",
+       "icon": "/static/wiki/icons/red_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-red\">Não</span>",
+       "name_text": "Não",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "red_stained_glass_pane",
+       "icon": "/static/wiki/icons/red_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-red\">Não</span>",
+       "name_text": "Não",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "arrow",
+       "icon": "/static/wiki/icons/arrow.png",
+       "name_html": "<span class=\"mc-color-gray\">Voltar à lista de jogadores</span>",
+       "name_text": "Voltar à lista de jogadores",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      }
+     ]
+    },
+    {
+     "title_html": "<span class=\"mc-color-dark_gray\">Permissão global</span>",
+     "rows": 3,
+     "slots": [
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "iron_door",
+       "icon": "/static/wiki/icons/iron_door.png",
+       "name_html": "<span class=\"mc-color-white\">Privado</span>",
+       "name_text": "Privado",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Só você e quem você liberar.</span>",
+        "",
+        "<span class=\"mc-color-green\">Modo atual</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "oak_door",
+       "icon": "/static/wiki/icons/oak_door.png",
+       "name_html": "<span class=\"mc-color-white\">Público</span>",
+       "name_text": "Público",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Qualquer jogador pode fazer tudo.</span>",
+        "",
+        "<span class=\"mc-color-yellow\">Clique para escolher</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "lever",
+       "icon": "/static/wiki/icons/lever.png",
+       "name_html": "<span class=\"mc-color-white\">Interação Permitida</span>",
+       "name_text": "Interação Permitida",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Todos usam portas, botões, bancadas e afins.</span>",
+        "<span class=\"mc-color-gray\">Ninguém abre baús, constrói ou quebra.</span>",
+        "",
+        "<span class=\"mc-color-yellow\">Clique para escolher</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "chest",
+       "icon": "/static/wiki/icons/chest.png",
+       "name_html": "<span class=\"mc-color-white\">Interações (com baús)</span>",
+       "name_text": "Interações (com baús)",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Todos usam portas, bancadas e também baús.</span>",
+        "<span class=\"mc-color-gray\">Ninguém constrói ou quebra.</span>",
+        "",
+        "<span class=\"mc-color-yellow\">Clique para escolher</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "arrow",
+       "icon": "/static/wiki/icons/arrow.png",
+       "name_html": "<span class=\"mc-color-gray\">Voltar</span>",
+       "name_text": "Voltar",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      }
+     ]
+    },
+    {
+     "title_html": "<span class=\"mc-color-dark_gray\">Mobs e explosões</span>",
+     "rows": 4,
+     "slots": [
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "tnt",
+       "icon": "/static/wiki/icons/tnt.png",
+       "name_html": "<span class=\"mc-color-red mc-bold\">TNT</span>",
+       "name_text": "TNT",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">TNT e carrinho com TNT quebram blocos.</span>",
+        "<span class=\"mc-color-gray\">Libere se usa TNT em farm de pedra.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "creeper_head",
+       "icon": "/static/wiki/icons/creeper_head.png",
+       "name_html": "<span class=\"mc-color-green mc-bold\">Creeper</span>",
+       "name_text": "Creeper",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">A explosão do creeper abre buraco.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "fire_charge",
+       "icon": "/static/wiki/icons/fire_charge.png",
+       "name_html": "<span class=\"mc-color-gold mc-bold\">Outras explosões</span>",
+       "name_text": "Outras explosões",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Bola de fogo do ghast, cama e âncora</span>",
+        "<span class=\"mc-color-gray\">explodindo e cristal do End.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "enderman_spawn_egg",
+       "icon": "/static/wiki/icons/enderman_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-dark_purple mc-bold\">Enderman</span>",
+       "name_text": "Enderman",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Pega blocos e leva embora.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "wither_skeleton_skull",
+       "icon": "/static/wiki/icons/wither_skeleton_skull.png",
+       "name_html": "<span class=\"mc-color-dark_gray mc-bold\">Wither</span>",
+       "name_text": "Wither",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">O wither e os crânios dele</span>",
+        "<span class=\"mc-color-gray\">quebram tudo por onde passam.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "ravager_spawn_egg",
+       "icon": "/static/wiki/icons/ravager_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-gray mc-bold\">Devastador</span>",
+       "name_text": "Devastador",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Quebra folhas e plantas ao correr.</span>",
+        "",
+        "<span class=\"mc-color-red\">Bloqueado </span><span class=\"mc-color-gray\">(clique para liberar)</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "zombie_head",
+       "icon": "/static/wiki/icons/zombie_head.png",
+       "name_html": "<span class=\"mc-color-dark_green mc-bold\">Zumbi na porta</span>",
+       "name_text": "Zumbi na porta",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Zumbi quebra porta de madeira</span>",
+        "<span class=\"mc-color-gray\">(só no modo difícil).</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "farmland",
+       "icon": "/static/wiki/icons/farmland.png",
+       "name_html": "<span class=\"mc-color-yellow mc-bold\">Pisoteio</span>",
+       "name_text": "Pisoteio",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Mob pulando na plantação vira terra</span>",
+        "<span class=\"mc-color-gray\">e pisando no ovo de tartaruga quebra.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "villager_spawn_egg",
+       "icon": "/static/wiki/icons/villager_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-gold mc-bold\">Villager fazendeiro</span>",
+       "name_text": "Villager fazendeiro",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Colhe e replanta a plantação.</span>",
+        "<span class=\"mc-color-gray\">É assim que funciona a farm de villager.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "sheep_spawn_egg",
+       "icon": "/static/wiki/icons/sheep_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-white mc-bold\">Ovelha</span>",
+       "name_text": "Ovelha",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Come a grama (vira terra).</span>",
+        "<span class=\"mc-color-gray\">É assim que a lã volta a crescer.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "rabbit_spawn_egg",
+       "icon": "/static/wiki/icons/rabbit_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-gold mc-bold\">Coelho</span>",
+       "name_text": "Coelho",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Come a cenoura plantada.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "fox_spawn_egg",
+       "icon": "/static/wiki/icons/fox_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-red mc-bold\">Raposa</span>",
+       "name_text": "Raposa",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Come as bagas do arbusto.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "silverfish_spawn_egg",
+       "icon": "/static/wiki/icons/silverfish_spawn_egg.png",
+       "name_html": "<span class=\"mc-color-gray mc-bold\">Traça</span>",
+       "name_text": "Traça",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Entra e sai de blocos de pedra.</span>",
+        "",
+        "<span class=\"mc-color-green\">Liberado </span><span class=\"mc-color-gray\">(clique para bloquear)</span>"
+       ],
+       "amount": 1,
+       "glint": true
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "arrow",
+       "icon": "/static/wiki/icons/arrow.png",
+       "name_html": "<span class=\"mc-color-gray\">Voltar</span>",
+       "name_text": "Voltar",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      }
+     ]
+    },
+    {
+     "title_html": "<span class=\"mc-color-dark_red\">Apagar terreno?</span>",
+     "rows": 3,
+     "slots": [
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "paper",
+       "icon": "/static/wiki/icons/paper.png",
+       "name_html": "<span class=\"mc-color-yellow\">Apagar </span><span class=\"mc-color-yellow\">4</span><span class=\"mc-color-yellow\"> chunk(s) de uma vez?</span>",
+       "name_text": "Apagar 4 chunk(s) de uma vez?",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "blue_wool",
+       "icon": "/static/wiki/icons/blue_wool.png",
+       "name_html": "<span class=\"mc-color-aqua mc-bold\">Cancelar</span>",
+       "name_text": "Cancelar",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Volta sem mudar nada.</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "red_wool",
+       "icon": "/static/wiki/icons/red_wool.png",
+       "name_html": "<span class=\"mc-color-red mc-bold\">Confirmar</span>",
+       "name_text": "Confirmar",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Não dá para desfazer.</span>"
+       ],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      },
+      {
+       "material": "gray_stained_glass_pane",
+       "icon": "/static/wiki/icons/gray_stained_glass_pane.png",
+       "name_html": "<span class=\"mc-color-white\"> </span>",
+       "name_text": " ",
+       "lines_html": [],
+       "amount": 1,
+       "glint": false
+      }
+     ]
+    }
+   ]
   },
   "lojas-de-placa": {
    "sign": {

@@ -8,6 +8,7 @@ Jogadores de exemplo: o texto __PLAYER1__, __PLAYER2__... é trocado pelo site p
 (wiki/routes.py), e __PLAYER1_URL__ pelo nick pronto para ir num endereço (cabeça do jogador).
 """
 import os
+import re
 
 from wiki_builder.minimessage import to_html, to_plain_text
 
@@ -95,6 +96,83 @@ class PluginMenus:
         slots[self.java_slot(java_file, 'PVP_SLOT')] = self.button('iron_sword', 'claims.menu.pvp-name', 'claims.menu.pvp-lore', land)
         slots[self.java_slot(java_file, 'DELETE_SLOT')] = self.button('tnt', 'claims.menu.delete-name', 'claims.menu.delete-lore')
         return self.menu('claims.menu.title', 3, slots)
+
+    def java_enum_icons(self, java_file):
+        """Enum do tipo NOME(Material.ICONE, ...): [(nome em minúsculas, ícone)], na ordem do código."""
+        source = self.reader.read_java(java_file)
+        return [(name.lower(), icon.lower()) for name, icon in re.findall(r'^\s+([A-Z_]+)\(Material\.([A-Z_]+)', source, re.MULTILINE)]
+
+    def player_permissions_menu(self):
+        """Permissões de um jogador no terreno: ele pode construir e abrir baús; o resto negado (exemplo)."""
+        java_file = 'modules/claims/menu/PlayerPermsMenu.java'
+        allowed_in_example = {'construir', 'baus'}
+        slots = self.empty_slots(4)
+        head = self.reader.item('player_head', name=f'<white>{player_token(2)}', show_attributes=False)
+        head['icon'] = player_head_url(2)
+        slots[self.java_slot(java_file, 'HEAD_SLOT')] = head
+        first_icon, first_status = self.java_slot(java_file, 'FIRST_ICON_SLOT'), self.java_slot(java_file, 'FIRST_STATUS_SLOT')
+        for column, (flag, icon) in enumerate(self.java_enum_icons('modules/claims/model/ClaimFlag.java')):
+            allowed = flag in allowed_in_example
+            lore = self.reader.message(f'claims.flags.{flag}.description', []) + self.reader.message(
+                'claims.menu.flag-allowed' if allowed else 'claims.menu.flag-denied', [])
+            flag_item = self.reader.item(icon, name=self.reader.message(f'claims.flags.{flag}.name', flag), lore=lore, show_attributes=False)
+            flag_item['glint'] = allowed
+            slots[first_icon + column] = flag_item
+            slots[first_status + column] = self.button('lime_stained_glass_pane' if allowed else 'red_stained_glass_pane',
+                                                       'claims.menu.yes' if allowed else 'claims.menu.no')
+        slots[self.java_slot(java_file, 'BACK_SLOT')] = self.button('arrow', 'claims.menu.back-to-players')
+        menu = self.menu('claims.menu.title', 4, slots)
+        menu['title_html'] = to_html(f'<dark_gray>{player_token(2)}')
+        return menu
+
+    def mob_rules_menu(self):
+        """Mobs e explosões com o padrão do config.yml: explosões e mobs que quebram bloco vêm bloqueados."""
+        java_file = 'modules/claims/menu/MobRulesMenu.java'
+        source = self.reader.read_java(java_file)
+        protection = self.config.get('claims', {}).get('protection', {})
+        default_by_rule = dict(re.findall(r'^\s+([A-Z_]+)\(Material\.[A-Z_]+,\s*DefaultSource\.([A-Z_]+)', 
+                                          self.reader.read_java('modules/claims/model/MobRule.java'), re.MULTILINE))
+        slots = self.empty_slots(4)
+        rule_slots = self.reader.java_int_array(source, 'RULE_SLOTS')
+        for slot, (rule, icon) in zip(rule_slots, self.java_enum_icons('modules/claims/model/MobRule.java')):
+            source_of_default = default_by_rule.get(rule.upper(), 'ALWAYS_ALLOWED')
+            allowed = (source_of_default == 'ALWAYS_ALLOWED'
+                       or (source_of_default == 'EXPLOSIONS_CONFIG' and not protection.get('explosions', True))
+                       or (source_of_default == 'MOB_GRIEFING_CONFIG' and not protection.get('mob-griefing', True)))
+            lore = self.reader.message(f'claims.mobs.rules.{rule}.description', []) + self.reader.message(
+                'claims.mobs.state-allowed' if allowed else 'claims.mobs.state-blocked', [])
+            rule_item = self.reader.item(icon, name=self.reader.message(f'claims.mobs.rules.{rule}.name', rule), lore=lore,
+                                         show_attributes=False)
+            rule_item['glint'] = allowed
+            slots[slot] = rule_item
+        slots[self.java_slot(java_file, 'BACK_SLOT')] = self.button('arrow', 'claims.menu.back')
+        return self.menu('claims.mobs.title', 4, slots)
+
+    def global_mode_menu(self):
+        java_file = 'modules/claims/menu/GlobalModeMenu.java'
+        source = self.reader.read_java(java_file)
+        slots = self.empty_slots(3)
+        for slot, (mode, icon) in zip(self.reader.java_int_array(source, 'MODE_SLOTS'),
+                                      self.java_enum_icons('modules/claims/model/GlobalMode.java')):
+            is_current = mode == 'privado'
+            lore = self.reader.message(f'claims.modes.{mode}.description', []) + self.reader.message(
+                'claims.menu.mode-current' if is_current else 'claims.menu.mode-choose', [])
+            mode_item = self.reader.item(icon, name=self.reader.message(f'claims.modes.{mode}.name', mode), lore=lore,
+                                         show_attributes=False)
+            mode_item['glint'] = is_current
+            slots[slot] = mode_item
+        slots[self.java_slot(java_file, 'BACK_SLOT')] = self.button('arrow', 'claims.menu.back')
+        return self.menu('claims.menu.mode-title', 3, slots)
+
+    def delete_land_menu(self):
+        """Confirmação de apagar o terreno (ConfirmMenu.java): lã azul cancela, lã vermelha apaga."""
+        java_file = 'core/gui/ConfirmMenu.java'
+        source = self.reader.read_java(java_file)
+        slots = self.empty_slots(3)
+        slots[self.reader.java_int(source, 'QUESTION_SLOT')] = self.button('paper', 'claims.menu.delete-confirm-question', None, {'size': 4})
+        slots[self.reader.java_int(source, 'CANCEL_SLOT')] = self.button('blue_wool', 'general.confirm.cancel-name', 'general.confirm.cancel-lore')
+        slots[self.reader.java_int(source, 'CONFIRM_SLOT')] = self.button('red_wool', 'general.confirm.confirm-name', 'general.confirm.confirm-lore')
+        return self.menu('claims.menu.delete-confirm-title', 3, slots)
 
     def land_prices(self):
         """Quanto custa cada chunk: o primeiro grátis e os outros pela quantidade que a pessoa já tem (config.yml)."""
@@ -340,7 +418,9 @@ class PluginMenus:
     def guide_visuals(self):
         return {
             'moedas': {'coin': self.coin(), 'coin_stack': self.coin(64), 'bank_menu': self.bank_menu()},
-            'terrenos': {'land_menu': self.land_menu(), 'land': self.land_prices()},
+            'terrenos': {'land_menu': self.land_menu(), 'land': self.land_prices(),
+                         'land_submenus': [self.player_permissions_menu(), self.global_mode_menu(),
+                                           self.mob_rules_menu(), self.delete_land_menu()]},
             'lojas-de-placa': {'sign': self.shop_sign()},
             'teleportadores': self.teleporter_menus(),
             'skins': {'skin_menu': self.skin_menu()},
