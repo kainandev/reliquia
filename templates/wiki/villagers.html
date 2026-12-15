@@ -5,14 +5,34 @@
 
 {% block wiki_content %}
 <h1 class="mc-title fs-3 mb-2">Villagers e receitas</h1>
+<p class="mb-3">Vendedores do servidor. Eles vendem pelo valor do item e compram de você por um quarto dele.</p>
 
-<h2 class="mc-section-title fs-5">Villagers do servidor</h2>
-<div class="d-flex flex-column gap-3">
+<h2 class="mc-section-title fs-5">Vendedores</h2>
+<input type="search" class="form-control mc-input mb-3" placeholder="Buscar vendedor ou item…" data-filter-list="#villagerList" aria-label="Buscar vendedor ou item">
+<div id="villagerList" class="d-flex flex-column gap-2">
   {% for villager in wiki.custom_villagers %}
-  <div class="mc-window">
-    <div class="mc-window-title">{{ villager.name_html|safe }}</div>
-    {% for trade in villager.trades %}{{ trade_row(trade.ingredients, trade.result) }}{% endfor %}
-  </div>
+  {% set sold = villager.trades|rejectattr('is_purchase')|list %}
+  {% set bought = villager.trades|selectattr('is_purchase')|list %}
+  <details class="mc-window wiki-villager"
+           data-filter-text="{{ (villager.name ~ ' ' ~ (villager.trades|map(attribute='result.name_text')|join(' ')) ~ ' ' ~ (bought|map(attribute='ingredients')|map('first')|map(attribute='name_text')|join(' ')))|lower }}">
+    <summary class="mc-window-title d-flex align-items-center gap-2">
+      <span class="flex-grow-1">{{ villager.name_html|safe }}</span>
+      <small class="mc-font text-dark">
+        {% if villager.is_bank %}depositar e sacar moedas{% else %}{{ sold|length }} à venda{% if bought %} · compra {{ bought|length }}{% endif %}{% endif %}
+      </small>
+    </summary>
+    {% if villager.is_bank %}
+    <p class="mc-font small text-dark px-2 mb-2">Clique nele para guardar ou sacar moedas. O saldo aparece em cima da barra de itens.</p>
+    {% endif %}
+    {% if sold %}
+    <div class="mc-font small text-dark px-2 mt-2">Vende</div>
+    <div class="wiki-trade-columns">{% for trade in sold %}{{ trade_row(trade.ingredients, trade.result) }}{% endfor %}</div>
+    {% endif %}
+    {% if bought %}
+    <div class="mc-font small text-dark px-2 mt-2">Compra de você</div>
+    <div class="wiki-trade-columns">{% for trade in bought %}{{ trade_row(trade.ingredients, trade.result, trade.ingredients[0].name_text) }}{% endfor %}</div>
+    {% endif %}
+  </details>
   {% endfor %}
 </div>
 
@@ -21,3 +41,5 @@
   {% for recipe in wiki.recipes %}{{ crafting(recipe) }}{% endfor %}
 </div>
 {% endblock %}
+
+{% block extra_js %}{{ super() }}<script src="{{ url_for('static', filename='js/wiki-filter.js') }}"></script>{% endblock %}

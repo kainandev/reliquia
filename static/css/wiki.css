@@ -260,3 +260,12 @@
 .wiki-article th, .wiki-article td { border: 1px solid var(--mc-border); padding: 6px 10px; }
 .wiki-article th { background: var(--mc-surface-2); font-family: var(--mc-font); }
 .wiki-article code { background: #11151f; color: var(--mc-green-light); padding: 1px 5px; border-radius: 3px; }
+
+/* Vendedores: lista recolhida, trocas em colunas quando a tela é larga */
+.wiki-villager > summary { cursor: pointer; list-style: none; }
+.wiki-villager > summary::-webkit-details-marker { display: none; }
+.wiki-villager > summary::before { content: '▸'; color: #3f3f3f; }
+.wiki-villager[open] > summary::before { content: '▾'; }
+.wiki-trade-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.wiki-trade-columns .mc-trade + .mc-trade { border-top: none; }
+.wiki-trade-columns .mc-trade { border-bottom: 1px solid #a5a5a5; }

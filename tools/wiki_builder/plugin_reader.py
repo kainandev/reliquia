@@ -205,21 +205,29 @@ class PluginReader:
     #  Bosses
     # ─────────────────────────────────────────
 
-    def boss_type_rows(self):
-        """Enum BossType: id, vida padrão, música e chave, na ordem da história."""
-        java_source = self.read_java('modules/bosses/BossType.java')
-        pattern = r'^\s+([A-Z_]+)\((\d+),\s*BossBar\.Color\.([A-Z]+),\s*Sound\.([A-Z_0-9]+),\s*(\d+),\s*(null|Material\.[A-Z_]+),\s*new double\[\]\{([^}]*)\}\)'
-        rows = []
-        for name, health, bar_color, music, _, key, crystals in re.findall(pattern, java_source, re.MULTILINE):
-            rows.append({
-                'id': name.lower(),
-                'default_health': int(health),
-                'bar_color': bar_color.lower(),
-                'music_disc': music.lower().replace('music_disc_', ''),
-                'key_material': None if key == 'null' else key.replace('Material.', '').lower(),
-                'crystals_return_at': [int(float(value) * 100) for value in re.findall(r'[\d.]+', crystals)],
-            })
-        return rows
+    def boss_files(self):
+        """Um arquivo por boss em bosses/<id>.yml (o nome do arquivo é o id)."""
+        folder = os.path.join(self.plugin_folder, RESOURCES, 'bosses')
+        return {file_name[:-4]: self.read_yaml(f'bosses/{file_name}')
+                for file_name in sorted(os.listdir(folder)) if file_name.endswith('.yml')}
+
+    @staticmethod
+    def bosses_in_story_order(boss_files):
+        """
+        A história segue o "next-boss" de cada arquivo: começa no boss que ninguém aponta e que aponta para outro.
+        Boss fora dessa corrente (ex.: o Mestre Panda) é secreto e vai para o fim.
+        """
+        pointed_by_someone = {boss['next-boss'] for boss in boss_files.values() if boss.get('next-boss')}
+        story = []
+        for boss_id, boss in boss_files.items():
+            if boss_id in pointed_by_someone or not boss.get('next-boss'):
+                continue
+            current_id = boss_id
+            while current_id and current_id in boss_files and current_id not in story:
+                story.append(current_id)
+                current_id = boss_files[current_id].get('next-boss')
+        secrets = [boss_id for boss_id in boss_files if boss_id not in story]
+        return story, secrets
 
     def boss_item_definitions(self):
         """
@@ -322,54 +330,69 @@ class PluginReader:
                 return [part.strip().rstrip('.') for part in re.split(r'(?<=\.)\s+', description) if part.strip()]
         return []
 
+    @staticmethod
+    def key_material(boss_file):
+        return 'ominous_trial_key' if boss_file.get('spawn', {}).get('ominous') else 'trial_key'
+
     def bosses(self):
-        health_config = self.config.get('bosses', {}).get('health', {})
         behavior_files = self.boss_behavior_files()
         item_definitions = self.boss_item_definitions()
         spec_table = self.boss_table_from_spec()
-        boss_rows = self.boss_type_rows()
+        boss_files = self.boss_files()
+        story, secrets = self.bosses_in_story_order(boss_files)
         result = []
-        for order, row in enumerate(boss_rows):
-            boss_id = row['id']
-            texts = self.message(f'bosses.{boss_id}', {})
-            behavior_source = self.read_java(behavior_files[boss_id])
+        for boss_id in story + secrets:
+            boss_file = boss_files[boss_id]
+            behavior_id = boss_file.get('behavior', boss_id)
+            behavior_source = self.read_java(behavior_files[behavior_id])
             entity_class = re.search(r'\b([A-Z][a-zA-Z]+)\.class', behavior_source).group(1)
-            name_plain = to_plain_text(texts.get('name', boss_id))
-            next_boss = boss_rows[order + 1] if row['key_material'] is not None or order == 0 else None
-            if boss_id in ('void_creature', 'panda_master'):
-                next_boss = None
+            name_plain = to_plain_text(boss_file.get('name', boss_id))
+            messages = boss_file.get('messages', {})
+            rewards = boss_file.get('rewards', {})
+            spawn = boss_file.get('spawn', {})
+            next_boss_id = boss_file.get('next-boss') or None
+
             drops = []
-            if next_boss and next_boss['key_material']:
-                next_name = to_plain_text(self.message(f"bosses.{next_boss['id']}.name", next_boss['id']))
+            if next_boss_id in boss_files and boss_file.get('keys-dropped', 0):
+                next_boss_file = boss_files[next_boss_id]
                 key_texts = self.message('bosses.key', {})
-                drops.append(self.item(next_boss['key_material'], name=key_texts.get('name'), lore=key_texts.get('lore'),
-                                       placeholders={'boss': next_name}, amount=self.config.get('bosses', {}).get('keys-dropped', 3),
-                                       enchantments=[]))
-            drops.extend(self.boss_rewards(boss_id, behavior_source, item_definitions))
-            spec_row = spec_table.get(boss_id, {})
+                drops.append(self.item(self.key_material(next_boss_file), name=key_texts.get('name'), lore=key_texts.get('lore'),
+                                       placeholders={'boss': to_plain_text(next_boss_file.get('name', next_boss_id))},
+                                       amount=boss_file.get('keys-dropped'), enchantments=[]))
+            if rewards.get('unique-items', True):
+                drops.extend(self.boss_rewards(behavior_id, behavior_source, item_definitions))
+            drops.extend(self.item_from_text(text) for text in rewards.get('items') or [])
+
+            music_disc = str(boss_file.get('music', '')).lower().replace('music_disc_', '')
+            spec_row = spec_table.get(boss_id, spec_table.get(behavior_id, {}))
+            is_secret = boss_id in secrets
+            starts_with_key = str(spawn.get('trigger', '')).upper() == 'KEY'
             result.append({
                 'id': boss_id,
-                'order': order + 1 if boss_id != 'panda_master' else None,
-                'is_secret': boss_id == 'panda_master',
-                'name_html': to_html(texts.get('name', boss_id)),
+                'order': None if is_secret else story.index(boss_id) + 1,
+                'is_secret': is_secret,
+                'name_html': to_html(boss_file.get('name', boss_id)),
                 'name': name_plain,
-                'subtitle_html': to_html(texts.get('subtitle', '')),
+                'subtitle_html': to_html(boss_file.get('subtitle', '')),
                 'entity': camel_to_snake(entity_class),
                 'entity_name': self.assets.entity_name(camel_to_snake(entity_class)),
                 'mob_text': spec_row.get('mob_text', ''),
                 'where': spec_row.get('where', ''),
-                'spawns_with': spec_row.get('spawns_with', ''),
-                'health': health_config.get(boss_id, row['default_health']),
-                'bar_color': row['bar_color'],
-                'music_name': self.assets.translate(f"jukebox_song.minecraft.{row['music_disc']}") or row['music_disc'],
-                'music_icon': self.assets.icon(f"music_disc_{row['music_disc']}"),
-                'key_icon': self.assets.icon(row['key_material']) if row['key_material'] else None,
-                'crystals_return_at': row['crystals_return_at'],
-                'runes_dropped': 2 + order // 2,
-                'experience': 500 + order * 400,
-                'phase_messages_html': [to_html(texts[key]) for key in ('phase-2', 'phase-3') if key in texts],
-                'start_message_html': to_html(texts.get('start', '')),
-                'attacks': self.boss_attacks_from_spec(name_plain),
+                'spawns_with': ('chave sombria' if spawn.get('ominous') else 'chave') if starts_with_key else 'proximidade',
+                'key_icon': self.assets.icon(self.key_material(boss_file)) if starts_with_key else None,
+                'health': boss_file.get('health'),
+                'bar_color': str(boss_file.get('bar-color', 'purple')).lower(),
+                'music_disc': music_disc,
+                'music_name': self.assets.translate(f'jukebox_song.minecraft.{music_disc}') or music_disc,
+                'music_icon': self.assets.icon(f'music_disc_{music_disc}'),
+                'music_url': self.assets.music_disc_audio(music_disc),
+                'crystals_return_at': boss_file.get('crystals-return-at') or [],
+                'runes_dropped': rewards.get('runes', 0),
+                'experience': rewards.get('experience', 0),
+                'phase_messages_html': [to_html(messages[key].replace('<prefix>', ''))
+                                        for key in ('phase-2', 'phase-3') if messages.get(key)],
+                'start_message_html': to_html((messages.get('start') or '').replace('<prefix>', '')),
+                'attacks': self.boss_attacks_from_spec(to_plain_text(boss_files.get(behavior_id, boss_file).get('name', name_plain))),
                 'drops': drops,
             })
         return result
@@ -390,7 +413,7 @@ class PluginReader:
     def illusionist_menu(self):
         """Menu do Ilusionista com os itens nas mesmas posições do jogo (IllusionistMenu.java)."""
         menu_source = self.read_java('modules/magic/menu/IllusionistMenu.java')
-        catalog = self.read_yaml('magic/ilusionista.yml')
+        catalog = self.read_yaml('magic/illusioner.yml')
         magic_item_source = self.read_java('modules/magic/item/MagicItem.java')
         spell_source = self.read_java('modules/magic/Spell.java')
         currency = to_plain_text(self.message('economy.coin.name', 'Coin'))
@@ -439,12 +462,12 @@ class PluginReader:
                 'artifacts': artifacts, 'talismans': talismans, 'spells': spells}
 
     def rune_table_menu(self):
-        """Mesa de runas da Bruxa (RuneTableMenu.java + magic/runas.yml)."""
+        """Mesa de runas da Bruxa (RuneTableMenu.java + magic/runes.yml)."""
         menu_source = self.read_java('modules/magic/menu/RuneTableMenu.java')
         runes_texts = self.message('magic.runes', {})
         currency = to_plain_text(self.message('economy.coin.name', 'Coin'))
         recipes = []
-        for recipe in self.read_yaml('magic/runas.yml').get('recipes', {}).values():
+        for recipe in self.read_yaml('magic/runes.yml').get('recipes', {}).values():
             result = self.item_from_text(recipe['item'])
             rune_names = ', '.join(self.assets.item_name(rune) for rune in recipe['runes'])
             result['lines_html'] += [to_html(line, {'coins': recipe['coins'], 'currency': currency, 'runes': rune_names})
@@ -466,28 +489,66 @@ class PluginReader:
         return {'title_html': to_html(runes_texts.get('title', 'Mesa de runas')), 'slots': slots, 'recipes': recipes}
 
     def evoker_trades(self):
-        """Ovos que o Invocador vende (magic/invocador.yml), na tela de troca de villager."""
+        """Ovos que o Invocador vende (magic/evoker.yml), na tela de troca de villager."""
         trades = []
-        for trade in self.read_yaml('magic/invocador.yml').get('trades', []):
+        for trade in self.read_yaml('magic/evoker.yml').get('trades', []):
             result = self.item_from_text(trade['result'])
             mob_id = result['material'].replace('_spawn_egg', '')
             trades.append({'result': result, 'ingredients': [self.item_from_text(text) for text in trade['ingredients']],
                            'mob_id': mob_id})
         return {'title_html': to_html(self.message('magic.evoker.title', 'Invocador')), 'trades': trades}
 
-    def custom_villagers(self):
-        """Modelos de villager com trocas próprias (villager/trade_custom_default.yml)."""
+    def payment_items(self, payment):
+        return [self.item_from_text(f'{material}:{amount}') for material, amount in payment]
+
+    def split_in_stacks(self, material, amount):
+        first_stack = min(amount, 64)
+        stacks = [self.item(material, amount=first_stack)]
+        if amount > first_stack:
+            stacks.append(self.item(material, amount=amount - first_stack))
+        return stacks
+
+    def villager_trades(self, template, item_values):
+        """Trocas escritas à mão ("trades"), as que o villager vende ("sells") e as que ele compra ("buys")."""
+        trades = [{'result': self.item_from_text(trade['result']),
+                   'ingredients': [self.item_from_text(text) for text in trade['ingredients']]}
+                  for trade in template.get('trades') or []]
+        for text in template.get('sells') or []:
+            material, _, amount = text.partition(':')
+            material, amount = material.lower(), int(amount or 1)
+            payment = item_values.sell_price(material, amount)
+            if payment:
+                trades.append({'result': self.item(material, amount=amount), 'ingredients': self.payment_items(payment)})
+        for text in template.get('buys') or []:
+            material, _, amount = text.partition(':')
+            material, amount = material.lower(), int(amount or 1)
+            receipt = item_values.buy_receipt(material, amount)
+            if receipt:
+                trades.append({'result': self.payment_items([receipt])[0], 'ingredients': self.split_in_stacks(material, amount),
+                               'is_purchase': True})
+        return trades
+
+    def custom_villagers(self, item_values):
+        """
+        Vendedores prontos (villager/ready_templates.yml) e modelos do servidor (villager/templates.yml).
+        Modelo com o mesmo nome nos dois arquivos: vale o do templates.yml, como no plugin.
+        """
+        templates = dict(self.read_yaml('villager/ready_templates.yml'))
+        templates.update(self.read_yaml('villager/templates.yml'))
         villagers = []
-        for template_id, template in self.read_yaml('villager/trade_custom_default.yml').items():
-            if not isinstance(template, dict) or 'trades' not in template:
+        for template_id, template in templates.items():
+            if not isinstance(template, dict):
+                continue
+            trades = self.villager_trades(template, item_values)
+            if not trades and not template.get('bank'):
                 continue
             villagers.append({
                 'id': template_id,
                 'name_html': to_html(template.get('name', template_id)),
-                'profession': template.get('profession', 'NONE').lower(),
-                'trades': [{'result': self.item_from_text(trade['result']),
-                            'ingredients': [self.item_from_text(text) for text in trade['ingredients']]}
-                           for trade in template['trades']],
+                'name': to_plain_text(template.get('name', template_id)),
+                'profession': str(template.get('profession', 'NONE')).lower(),
+                'is_bank': bool(template.get('bank')),
+                'trades': trades,
             })
         return villagers
 

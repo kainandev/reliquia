@@ -30,12 +30,12 @@
 </div>
 {%- endmacro %}
 
-{% macro trade_row(ingredients, result) -%}
+{% macro trade_row(ingredients, result, label=None) -%}
 <div class="mc-trade">
   {% for ingredient in ingredients %}{{ slot(ingredient) }}{% endfor %}
   <span class="mc-arrow">→</span>
   {{ slot(result) }}
-  <span class="ms-2 small text-dark mc-font">{{ result.name_text }}</span>
+  <span class="ms-2 small text-dark mc-font">{{ label or result.name_text }}</span>
 </div>
 {%- endmacro %}
 

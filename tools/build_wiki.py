@@ -9,6 +9,7 @@ Gera:
     wiki/data/wiki.json      textos, itens, lojas e bosses (lido pelo site)
     static/wiki/icons/       ícone de cada item
     static/wiki/models/      modelo 3D e textura de cada mob
+    static/wiki/music/       música (disco) da luta de cada boss
 
 Depois de rodar, confira o site e faça commit desses arquivos: o servidor não precisa do plugin nem do Minecraft.
 Precisa de: pyyaml e pillow (requirements.txt).
@@ -25,11 +26,13 @@ SITE_FOLDER = os.path.dirname(TOOLS_FOLDER)
 sys.path.insert(0, TOOLS_FOLDER)
 
 from wiki_builder.entity_models import EntityModels  # noqa: E402
+from wiki_builder.item_values import ItemValues  # noqa: E402
 from wiki_builder.minecraft_assets import MinecraftAssets  # noqa: E402
 from wiki_builder.plugin_reader import PluginReader  # noqa: E402
 
 ICONS_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'icons')
 MODELS_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'models')
+MUSIC_FOLDER = os.path.join(SITE_FOLDER, 'static', 'wiki', 'music')
 DATA_FILE = os.path.join(SITE_FOLDER, 'wiki', 'data', 'wiki.json')
 CACHE_FOLDER = os.path.join(TOOLS_FOLDER, 'cache')
 # Ícones usados no menu e nas páginas do site, além dos itens do plugin.
@@ -66,8 +69,10 @@ def main():
     jar_path = os.path.join(arguments.minecraft, 'versions', arguments.version, f'{arguments.version}.jar')
     recreate_folder(ICONS_FOLDER)
     recreate_folder(MODELS_FOLDER)
+    recreate_folder(MUSIC_FOLDER)
 
-    assets = MinecraftAssets(jar_path, arguments.minecraft, ICONS_FOLDER, '/static/wiki/icons')
+    assets = MinecraftAssets(jar_path, arguments.minecraft, ICONS_FOLDER, '/static/wiki/icons',
+                             MUSIC_FOLDER, '/static/wiki/music')
     plugin = PluginReader(arguments.plugin, assets)
     models = EntityModels(CACHE_FOLDER, MODELS_FOLDER, '/static/wiki/models', assets)
 
@@ -113,7 +118,7 @@ def main():
         'evoker': evoker,
         'mobs': sorted(mobs, key=lambda mob: mob['name']),
         'familiars': familiars,
-        'custom_villagers': plugin.custom_villagers(),
+        'custom_villagers': plugin.custom_villagers(ItemValues(plugin.read_yaml('prices.yml'), assets.jar)),
         'enchantments': plugin.enchantments(),
         'recipes': [
             plugin.crafting_recipe('end/craft.yml', 'Olho do Ender'),
@@ -126,6 +131,8 @@ def main():
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
     with open(DATA_FILE, 'w', encoding='utf-8') as data_file:
         json.dump(data, data_file, ensure_ascii=False, indent=1)
+    if assets.icons_without_model:
+        print(f'Ícones sem modelo no jogo (ficaram como barreira): {", ".join(sorted(set(assets.icons_without_model)))}')
     model_count = len([name for name in os.listdir(MODELS_FOLDER) if name.endswith('.json')])
     print(f'Pronto: {len(bosses)} bosses, {len(mobs)} mobs, {len(assets.generated_icons)} ícones, {model_count} modelos 3D.')
     print(f'Dados em {os.path.relpath(DATA_FILE, SITE_FOLDER)}')
