@@ -193,6 +193,30 @@
   </div>
   {% endif %}
 
+  <!-- ── Jogaram no servidor sem conta no site ── -->
+  {% if former_players %}
+  <h2 class="fs-5 fw-bold mt-5 mb-1"><i class="bi bi-hourglass-split text-mc-gold me-2"></i>Também jogaram no servidor</h2>
+  <p class="small text-mc-muted mb-3">Fizeram parte da história, mas não têm conta no site.</p>
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-3">
+    {% for former_player in former_players %}
+    <div class="col">
+      <div class="player-card forasteiro-card h-100">
+        <div class="player-skin-stage">
+          <img src="https://mc-heads.net/body/{{ former_player.minecraft_nick }}/150" class="player-skin-img" loading="lazy"
+               alt="{{ former_player.minecraft_nick }}" onerror="this.outerHTML='<div class=\'player-no-skin\'>👤</div>'">
+        </div>
+        <div class="player-card-body">
+          <span class="player-username">{{ former_player.minecraft_nick }}</span>
+          <div class="d-flex flex-wrap gap-1 mt-2">
+            {% for version in former_player.versions %}<span class="version-badge">v{{ version.version_name }}</span>{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
   <!-- ── Role legend ── -->
   {% if players %}
   <div class="mt-5 mc-card p-3">

@@ -2,7 +2,7 @@ from flask import (Flask, render_template, request, redirect, url_for,
                    session, jsonify, flash, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta
-import os, json, secrets
+import os, re, json, secrets
 from functools import wraps
 
 from database.connection import db_q, db_one, db_insert, close_db
@@ -512,6 +512,13 @@ def history():
     version_players_map = {}
     for row in vp_raw:
         version_players_map.setdefault(row['version_id'], []).append(row)
+    former_players_of_versions = db_q("""
+        SELECT vfp.version_id, fp.minecraft_nick, fp.minecraft_nick AS username, 1 AS is_former_player
+        FROM version_former_players vfp JOIN former_players fp ON fp.id=vfp.former_player_id
+        ORDER BY fp.minecraft_nick COLLATE NOCASE
+    """)
+    for row in former_players_of_versions:
+        version_players_map.setdefault(row['version_id'], []).append(row)
 
     # legacy image folders
     base = os.path.join(app.root_path, 'static', 'img')
@@ -663,7 +670,8 @@ def players():
         "SELECT author_id,COUNT(*) as c FROM posts WHERE status!='archived' AND post_type='forum' GROUP BY author_id")}
     for p in players_list:
         p['post_count'] = post_counts.get(p['id'], 0)
-    return render_template('players.html', players=players_list,
+    former_players = [] if role_filter else former_players_with_versions(search)
+    return render_template('players.html', players=players_list, former_players=former_players,
                            roles=ROLES_ORDER, role_filter=role_filter, search=search)
 
 
@@ -876,9 +884,123 @@ def admin_version_players(vid):
 def admin_version_delete(vid):
     if not has_permission('manage_versions'): abort(403)
     db_q("DELETE FROM version_players WHERE version_id=?", (vid,))
+    db_q("DELETE FROM version_former_players WHERE version_id=?", (vid,))
     db_q("DELETE FROM server_versions WHERE id=?", (vid,))
     flash('Versão removida.','success')
     return redirect(url_for('admin_versions'))
+
+
+# ─────────────────────────────────────────
+#  JOGADORES ANTIGOS (passaram pelo servidor sem conta no site)
+# ─────────────────────────────────────────
+
+MINECRAFT_NICK_PATTERN = re.compile(r'^[A-Za-z0-9_]{1,16}$')
+FORMER_PLAYERS_PER_PAGE = 30
+
+
+def nicks_typed_in_the_form(typed_text):
+    """Aceita um nick por linha ou vários separados por vírgula, sem repetir."""
+    nicks = [nick.strip() for nick in re.split(r'[\n,;]+', typed_text or '') if nick.strip()]
+    return list(dict.fromkeys(nicks))
+
+
+def chosen_version_ids():
+    existing_ids = {version['id'] for version in db_q("SELECT id FROM server_versions")}
+    chosen = [int(version_id) for version_id in request.form.getlist('version_ids') if version_id.isdigit()]
+    return [version_id for version_id in chosen if version_id in existing_ids]
+
+
+def save_former_player_versions(former_player_id, version_ids):
+    db_q("DELETE FROM version_former_players WHERE former_player_id=?", (former_player_id,))
+    for version_id in version_ids:
+        db_insert("INSERT OR IGNORE INTO version_former_players (version_id,former_player_id) VALUES (?,?)",
+                  (version_id, former_player_id))
+
+
+def former_players_with_versions(search='', limit=None, offset=0):
+    """Jogadores antigos com a lista de versões de cada um (uma consulta só para as versões)."""
+    query = "SELECT id,minecraft_nick,created_at FROM former_players"
+    params = []
+    if search:
+        query += " WHERE minecraft_nick LIKE ?"
+        params.append(f'%{search}%')
+    query += " ORDER BY minecraft_nick COLLATE NOCASE"
+    if limit:
+        query += " LIMIT ? OFFSET ?"
+        params += [limit, offset]
+    former_players = db_q(query, params)
+    versions_by_player = {}
+    for row in db_q("""SELECT vfp.former_player_id, sv.id AS version_id, sv.name AS version_name
+                       FROM version_former_players vfp JOIN server_versions sv ON sv.id=vfp.version_id
+                       ORDER BY sv.id"""):
+        versions_by_player.setdefault(row['former_player_id'], []).append(row)
+    for former_player in former_players:
+        former_player['versions'] = versions_by_player.get(former_player['id'], [])
+        former_player['version_ids'] = [version['version_id'] for version in former_player['versions']]
+    return former_players
+
+
+@app.route('/admin/former-players')
+@login_required
+def admin_former_players():
+    if not has_permission('manage_versions'): abort(403)
+    search = request.args.get('q', '').strip()
+    page = max(request.args.get('page', 1, type=int), 1)
+    count_query = "SELECT COUNT(*) AS c FROM former_players" + (" WHERE minecraft_nick LIKE ?" if search else "")
+    total = db_one(count_query, [f'%{search}%'] if search else [])['c']
+    former_players = former_players_with_versions(search, FORMER_PLAYERS_PER_PAGE, (page - 1) * FORMER_PLAYERS_PER_PAGE)
+    versions = db_q("SELECT id,name,is_current FROM server_versions ORDER BY id")
+    return render_template('admin/former_players.html', former_players=former_players, versions=versions,
+                           search=search, page=page, total=total, per_page=FORMER_PLAYERS_PER_PAGE)
+
+
+@app.route('/admin/former-players/new', methods=['POST'])
+@login_required
+def admin_former_players_new():
+    if not has_permission('manage_versions'): abort(403)
+    version_ids = chosen_version_ids()
+    added, invalid, with_account, already_listed = [], [], [], []
+    for nick in nicks_typed_in_the_form(request.form.get('nicks')):
+        if not MINECRAFT_NICK_PATTERN.match(nick):
+            invalid.append(nick)
+        elif db_one("SELECT id FROM users WHERE minecraft_nick=? COLLATE NOCASE", (nick,)):
+            with_account.append(nick)
+        elif db_one("SELECT id FROM former_players WHERE minecraft_nick=?", (nick,)):
+            already_listed.append(nick)
+        else:
+            former_player_id = db_insert("INSERT INTO former_players (minecraft_nick) VALUES (?)", (nick,))
+            save_former_player_versions(former_player_id, version_ids)
+            added.append(nick)
+    if added:
+        flash(f'Adicionados: {", ".join(added)}.', 'success')
+    if already_listed:
+        flash(f'Já estavam na lista: {", ".join(already_listed)}.', 'info')
+    if with_account:
+        flash(f'Têm conta no site (marque na versão): {", ".join(with_account)}.', 'warning')
+    if invalid:
+        flash(f'Nick inválido (até 16 letras, números ou _): {", ".join(invalid)}.', 'danger')
+    return redirect(url_for('admin_former_players'))
+
+
+@app.route('/admin/former-players/<int:former_player_id>/versions', methods=['POST'])
+@login_required
+def admin_former_player_versions(former_player_id):
+    if not has_permission('manage_versions'): abort(403)
+    former_player = db_one("SELECT minecraft_nick FROM former_players WHERE id=?", (former_player_id,))
+    if not former_player: abort(404)
+    save_former_player_versions(former_player_id, chosen_version_ids())
+    flash(f'Versões de {former_player["minecraft_nick"]} salvas.', 'success')
+    return redirect(url_for('admin_former_players', q=request.form.get('q', ''), page=request.form.get('page', 1)))
+
+
+@app.route('/admin/former-players/<int:former_player_id>/delete', methods=['POST'])
+@login_required
+def admin_former_player_delete(former_player_id):
+    if not has_permission('manage_versions'): abort(403)
+    db_q("DELETE FROM version_former_players WHERE former_player_id=?", (former_player_id,))
+    db_q("DELETE FROM former_players WHERE id=?", (former_player_id,))
+    flash('Jogador removido da lista.', 'success')
+    return redirect(url_for('admin_former_players'))
 
 
 @app.route('/admin/settings', methods=['GET','POST'])

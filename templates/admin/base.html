@@ -29,6 +29,10 @@
          href="{{ url_for('admin_versions') }}">
         <i class="bi bi-layers-fill"></i> Versões
       </a>
+      <a class="nav-link {% if request.endpoint == 'admin_former_players' %}active{% endif %}"
+         href="{{ url_for('admin_former_players') }}">
+        <i class="bi bi-person-lines-fill"></i> Jogadores antigos
+      </a>
       {% endif %}
       {% if has_perm('manage_settings') %}
       <a class="nav-link {% if request.endpoint == 'admin_settings' %}active{% endif %}"
@@ -66,6 +70,7 @@
       <a class="btn btn-mc-secondary btn-sm" href="{{ url_for('admin_posts') }}"><i class="bi bi-collection-fill"></i></a>
       {% if has_perm('manage_versions') %}
       <a class="btn btn-mc-secondary btn-sm" href="{{ url_for('admin_versions') }}"><i class="bi bi-layers-fill"></i></a>
+      <a class="btn btn-mc-secondary btn-sm" href="{{ url_for('admin_former_players') }}" title="Jogadores antigos"><i class="bi bi-person-lines-fill"></i></a>
       {% endif %}
       {% if has_perm('manage_settings') %}
       <a class="btn btn-mc-secondary btn-sm" href="{{ url_for('admin_settings') }}"><i class="bi bi-gear-fill"></i></a>

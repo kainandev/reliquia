@@ -109,3 +109,18 @@ CREATE TABLE IF NOT EXISTS site_settings (
     key TEXT PRIMARY KEY,
     value TEXT DEFAULT ''
 );
+
+-- Jogadores que passaram pelo servidor e não têm conta no site (só o nick e as versões em que jogaram).
+CREATE TABLE IF NOT EXISTS former_players (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    minecraft_nick TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS version_former_players (
+    version_id INTEGER NOT NULL,
+    former_player_id INTEGER NOT NULL,
+    PRIMARY KEY (version_id, former_player_id),
+    FOREIGN KEY (version_id) REFERENCES server_versions(id),
+    FOREIGN KEY (former_player_id) REFERENCES former_players(id)
+);

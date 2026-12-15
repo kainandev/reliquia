@@ -1,0 +1,109 @@
+{% extends "admin/base.html" %}
+{% block title %}Jogadores antigos — Admin {{ site.server_name or 'Reliquia' }}{% endblock %}
+
+{% macro version_checkboxes(versions, checked_ids, form_id, prefix) -%}
+<div class="d-flex flex-wrap gap-2">
+  {% for version in versions %}
+  <input type="checkbox" class="btn-check" name="version_ids" value="{{ version.id }}" id="{{ prefix }}-{{ version.id }}"
+         form="{{ form_id }}" autocomplete="off" {% if version.id in checked_ids %}checked{% endif %}>
+  <label class="btn btn-outline-success btn-sm" for="{{ prefix }}-{{ version.id }}">v{{ version.name }}</label>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <i class="bi bi-person-lines-fill text-mc-teal fs-5"></i>
+  <h1>Jogadores antigos</h1>
+  <i class="bi bi-question-circle text-mc-muted" tabindex="0" data-bs-toggle="tooltip"
+     title="Quem jogou no servidor e não tem conta no site. Aparece na História e em Jogadores."></i>
+</div>
+<div class="p-4">
+
+  <div class="mc-card p-4 mb-4" style="border-top:2px solid var(--mc-green);">
+    <h2 class="fs-6 fw-bold mb-3"><i class="bi bi-plus-circle-fill text-mc-green me-2"></i>Adicionar</h2>
+    <form method="POST" action="{{ url_for('admin_former_players_new') }}" id="addFormerPlayersForm">
+      <label class="mc-label" for="formerNicks">Nicks <span class="text-danger">*</span>
+        <i class="bi bi-question-circle text-mc-muted ms-1" tabindex="0" data-bs-toggle="tooltip"
+           title="Um por linha ou separados por vírgula. Dá para colar a lista inteira."></i>
+      </label>
+      <textarea id="formerNicks" name="nicks" class="form-control mc-input mb-3" rows="3" required
+                placeholder="Notch&#10;Jeb_"></textarea>
+      <label class="mc-label">Versões em que jogaram</label>
+      {{ version_checkboxes(versions, [], 'addFormerPlayersForm', 'new') }}
+      <button type="submit" class="btn btn-mc-primary mt-3"><i class="bi bi-plus-lg me-1"></i>Adicionar</button>
+    </form>
+  </div>
+
+  <form method="GET" action="{{ url_for('admin_former_players') }}" class="mb-3" role="search">
+    <div class="input-group input-group-sm" style="max-width:360px;">
+      <span class="input-group-text bg-mc-surface-2 border-mc text-mc-muted"><i class="bi bi-search"></i></span>
+      <input type="search" name="q" class="form-control mc-input" placeholder="Buscar nick…" value="{{ search }}">
+      <button class="btn btn-mc-secondary" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  <p class="small text-mc-muted mb-2">{{ total }} jogador{{ 'es' if total != 1 }}</p>
+
+  {% if former_players %}
+  <div class="d-flex flex-column gap-2">
+    {% for former_player in former_players %}
+    <div class="mc-card p-3">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <img src="https://mc-heads.net/avatar/{{ former_player.minecraft_nick }}/32" width="32" height="32"
+             class="rounded-1" style="image-rendering:pixelated;" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div class="flex-grow-1">
+          <div class="fw-bold">{{ former_player.minecraft_nick }}</div>
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            {% for version in former_player.versions %}<span class="version-badge">v{{ version.version_name }}</span>
+            {% else %}<span class="small text-mc-muted">Nenhuma versão marcada</span>{% endfor %}
+          </div>
+        </div>
+        <div class="d-flex gap-2 ms-auto">
+          <button type="button" class="btn btn-mc-primary btn-sm" data-bs-toggle="collapse"
+                  data-bs-target="#editVersions-{{ former_player.id }}"><i class="bi bi-pencil-fill me-1"></i>Editar</button>
+          <form method="POST" action="{{ url_for('admin_former_player_delete', former_player_id=former_player.id) }}"
+                onsubmit="return confirm('Tirar {{ former_player.minecraft_nick }} da lista?')">
+            <button type="submit" class="btn btn-mc-danger btn-sm"><i class="bi bi-trash3 me-1"></i>Excluir</button>
+          </form>
+        </div>
+      </div>
+      <div class="collapse" id="editVersions-{{ former_player.id }}">
+        <form method="POST" id="versionsForm-{{ former_player.id }}" class="mt-3 pt-3 border-top border-mc"
+              action="{{ url_for('admin_former_player_versions', former_player_id=former_player.id) }}">
+          <input type="hidden" name="q" value="{{ search }}">
+          <input type="hidden" name="page" value="{{ page }}">
+          <label class="mc-label">Versões em que jogou</label>
+          {{ version_checkboxes(versions, former_player.version_ids, 'versionsForm-' ~ former_player.id, 'edit' ~ former_player.id) }}
+          <button type="submit" class="btn btn-mc-primary btn-sm mt-2"><i class="bi bi-check-lg me-1"></i>Salvar versões</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% set last_page = ((total - 1) // per_page) + 1 %}
+  {% if last_page > 1 %}
+  <nav class="mt-3" aria-label="Páginas">
+    <ul class="pagination mc-pagination justify-content-center flex-wrap">
+      {% for page_number in range(1, last_page + 1) %}
+      <li class="page-item {% if page_number == page %}active{% endif %}">
+        <a class="page-link" href="{{ url_for('admin_former_players', page=page_number, q=search) }}">{{ page_number }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {% else %}
+  <div class="mc-card p-4 text-center text-mc-muted">
+    {% if search %}Nenhum nick com "{{ search }}".{% else %}Nenhum jogador antigo cadastrado ainda.{% endif %}
+  </div>
+  {% endif %}
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => new bootstrap.Tooltip(element));
+});
+</script>
+{% endblock %}
