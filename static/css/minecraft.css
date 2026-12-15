@@ -521,7 +521,14 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; }
   border-color: var(--mc-border) !important;
 }
 .editor-toolbar i.separator { border-color: var(--mc-border) !important; }
-.editor-preview { background: var(--mc-surface-2) !important; color: var(--mc-text) !important; }
+.editor-preview, .editor-preview-side { background: var(--mc-surface-2) !important; color: var(--mc-text) !important; }
+.editor-toolbar button.bi { font-size: 1rem; }
+.EasyMDEContainer .CodeMirror-cursor { border-color: var(--mc-text) !important; }
+.editor-statusbar { color: var(--mc-muted) !important; }
+
+/* Imagem e vídeo colocados no meio do texto do post */
+.md-content img { cursor: zoom-in; }
+.md-content .post-video { border: 1px solid var(--mc-border); border-radius: 3px; overflow: hidden; background: #000; }
 
 /* ── Image grid in posts ── */
 .post-images-grid {

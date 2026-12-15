@@ -1,0 +1,57 @@
+{#
+  Editor de texto dos posts (Fórum e História). Imagens e vídeos do YouTube entram no meio do texto.
+  O JavaScript fica em static/js/post-editor.js.
+#}
+{% macro post_editor_styles() -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/easymde/easymde.min.css') }}?v=2.21.0">
+{%- endmacro %}
+
+{% macro post_editor(post, autosave_id, placeholder, min_height='260px') -%}
+<div id="contentError" class="alert mc-alert alert-danger d-none">
+  <i class="bi bi-exclamation-circle me-2"></i>O conteúdo não pode ficar vazio.
+</div>
+
+<label class="mc-label" for="editor">Conteúdo <span class="text-danger">*</span>
+  <i class="bi bi-question-circle text-mc-muted ms-1" tabindex="0" data-bs-toggle="tooltip"
+     title="Imagem: arraste, cole ou use o botão, ela fica onde o cursor está. Vídeo: link do YouTube numa linha sozinha."></i>
+</label>
+<textarea name="content" id="editor" rows="12"
+          data-autosave-id="{{ autosave_id }}"
+          data-can-upload="{{ '1' if has_perm('upload_photos') else '0' }}"
+          data-placeholder="{{ placeholder }}"
+          data-min-height="{{ min_height }}">{{ post.content if post else '' }}</textarea>
+
+{% if post and post.image_urls and post.image_urls != '[]' %}
+<div id="oldImagesSection" class="mt-3">
+  <label class="mc-label">Imagens fora do texto</label>
+  <div id="oldImagesGrid" class="d-grid gap-2" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));"></div>
+</div>
+{% endif %}
+<input type="hidden" name="image_urls" id="imageUrlsInput" value="{{ post.image_urls if post and post.image_urls else '[]' }}">
+
+<div class="modal fade" id="youtubeModal" tabindex="-1" aria-labelledby="youtubeModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content mc-card">
+      <div class="modal-header border-mc">
+        <h2 class="modal-title fs-6 fw-bold" id="youtubeModalTitle"><i class="bi bi-youtube text-danger me-2"></i>Vídeo do YouTube</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <label class="mc-label" for="youtubeAddress">Link do vídeo</label>
+        <input type="url" id="youtubeAddress" class="form-control mc-input" placeholder="https://www.youtube.com/watch?v=..."
+               onkeydown="if (event.key === 'Enter') { event.preventDefault(); document.getElementById('youtubeInsertButton').click(); }">
+        <div id="youtubeAddressError" class="small text-danger mt-1 d-none">Esse link não é de um vídeo do YouTube.</div>
+      </div>
+      <div class="modal-footer border-mc">
+        <button type="button" class="btn btn-mc-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-mc-primary btn-sm" id="youtubeInsertButton"><i class="bi bi-plus-lg me-1"></i>Colocar no texto</button>
+      </div>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro post_editor_scripts() -%}
+<script src="{{ url_for('static', filename='vendor/easymde/easymde.min.js') }}?v=2.21.0"></script>
+<script src="{{ url_for('static', filename='js/post-editor.js') }}?v=2"></script>
+{%- endmacro %}

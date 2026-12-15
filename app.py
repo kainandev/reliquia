@@ -2,13 +2,15 @@ from flask import (Flask, render_template, request, redirect, url_for,
                    session, jsonify, flash, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta
-import os, json, secrets, markdown2
+import os, json, secrets
 from functools import wraps
 
 from database.connection import db_q, db_one, db_insert, close_db
 from database.migration import migrate
 from security import csrf_token, check_csrf_token, safe_redirect_target, detect_image_format
 from util.upload_image import UploadImage
+from util.post_markdown import (render_post_markdown, is_safe_image_address, images_in_markdown,
+                                summary_by_whole_paragraphs)
 from wiki.routes import wiki_blueprint
 
 # ─────────────────────────────────────────
@@ -22,6 +24,9 @@ PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
 INSTANCE_FOLDER = os.path.join(PROJECT_FOLDER, 'instance')
 MAX_UPLOAD_MEGABYTES = 8
 MAX_COMMENT_LENGTH = 5000
+MAX_POST_LENGTH = 100000
+TIMELINE_MILESTONE_SUMMARY_LENGTH = 400
+TIMELINE_SUMMARY_LENGTH = 250
 
 
 def load_secret_key():
@@ -151,25 +156,12 @@ def inject_globals():
 #  HELPERS
 # ─────────────────────────────────────────
 
-def render_md(text):
-    """Markdown do post vira HTML. safe_mode='escape' transforma qualquer HTML digitado em texto (bloqueia XSS)."""
-    if not text: return ''
-    return markdown2.markdown(text, safe_mode='escape', extras=[
-        'fenced-code-blocks','tables','strike','task_list','header-ids','cuddled-lists'])
-
 def fmt_date(s):
     if not s: return ''
     for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d'):
         try: return datetime.strptime(s, fmt).strftime('%d/%m/%Y às %H:%M')
         except ValueError: pass
     return s
-
-def is_safe_image_address(address):
-    """Imagem só pode ser deste site ("/static/...") ou de endereço https (o R2), nunca javascript: ou outro esquema."""
-    if not isinstance(address, str):
-        return False
-    is_internal = address.startswith('/') and not address.startswith('//')
-    return is_internal or address.startswith('https://')
 
 def parse_images(raw):
     try:
@@ -180,6 +172,10 @@ def parse_images(raw):
         return []
     return [address for address in addresses if is_safe_image_address(address)]
 
+def images_outside_the_text(raw_image_list, content):
+    """Imagens antigas da galeria que não foram colocadas no corpo do texto (essas aparecem no fim do post)."""
+    return [address for address in parse_images(raw_image_list) if address not in (content or '')]
+
 def get_post_reactions(post_id):
     rows = db_q("SELECT reaction,COUNT(*) as c FROM reactions WHERE post_id=? GROUP BY reaction", (post_id,))
     return {r['reaction']: r['c'] for r in rows}
@@ -189,7 +185,7 @@ def get_user_reactions(post_id, user_id):
     return [r['reaction'] for r in db_q(
         "SELECT reaction FROM reactions WHERE post_id=? AND user_id=?", (post_id, user_id))]
 
-app.jinja_env.filters['md']      = render_md
+app.jinja_env.filters['md']      = render_post_markdown
 app.jinja_env.filters['fmtdate'] = fmt_date
 
 
@@ -361,7 +357,7 @@ def forum_post(pid):
         WHERE p.id=? AND p.post_type='forum'
     """, (pid,))
     if not post: abort(404)
-    post['parsed_images'] = parse_images(post.get('image_urls'))
+    post['parsed_images'] = images_outside_the_text(post.get('image_urls'), post.get('content'))
     reviews = db_q("""
         SELECT pr.*,u.username,u.minecraft_nick,u.role
         FROM post_reviews pr JOIN users u ON pr.user_id=u.id
@@ -501,7 +497,12 @@ def history():
         ORDER BY COALESCE(t.event_date, p.created_at) DESC
     """)
     for entry in timeline:
-        entry['parsed_images'] = parse_images(entry.get('image_urls'))
+        summary_limit = TIMELINE_MILESTONE_SUMMARY_LENGTH if entry['is_version_milestone'] else TIMELINE_SUMMARY_LENGTH
+        entry['summary'] = summary_by_whole_paragraphs(entry['content'], summary_limit)
+        entry['is_summary_cut'] = len(entry['summary']) < len(entry['content'] or '')
+        all_images = parse_images(entry.get('image_urls')) + [
+            address for address in images_in_markdown(entry['content']) if is_safe_image_address(address)]
+        entry['parsed_images'] = [address for address in dict.fromkeys(all_images) if address not in entry['summary']]
 
     # version players
     vp_raw = db_q("""
@@ -540,7 +541,7 @@ def history_view(hid):
         WHERE p.id=? AND p.post_type IN ('history','version')
     """, (hid,))
     if not post: abort(404)
-    post['parsed_images'] = parse_images(post.get('image_urls'))
+    post['parsed_images'] = images_outside_the_text(post.get('image_urls'), post.get('content'))
     reactions  = get_post_reactions(hid)
     user_reacs = get_user_reactions(hid, session.get('user_id'))
     return render_template('history/post.html', post=post,
@@ -704,6 +705,16 @@ def upload_image():
         app.logger.error(f"Falha ao guardar imagem: {error}")
         return jsonify({'error': 'Não foi possível guardar a imagem agora'}), 500
     return jsonify({'url': url})
+
+
+@app.route('/markdown-preview', methods=['POST'])
+@login_required
+def markdown_preview():
+    """Pré-visualização do editor: o mesmo HTML que o post vai ter depois de publicado (com imagens e vídeos)."""
+    text = (request.json or {}).get('text', '')
+    if not isinstance(text, str):
+        return jsonify({'error': 'Texto inválido'}), 400
+    return jsonify({'html': render_post_markdown(text[:MAX_POST_LENGTH])})
 
 
 # ─────────────────────────────────────────

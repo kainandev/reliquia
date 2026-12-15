@@ -50,8 +50,8 @@
           <h2 class="fs-5 fw-bold text-mc-gold mb-2">{{ entry.title }}</h2>
         </a>
         <div class="md-content" style="font-size:.9rem;">
-          {{ entry.content[:400]|md|safe }}
-          {% if entry.content|length>400 %}<a href="{{ url_for('history_view',hid=entry.id) }}" class="text-mc-teal">…ler mais</a>{% endif %}
+          {{ entry.summary|md|safe }}
+          {% if entry.is_summary_cut %}<a href="{{ url_for('history_view',hid=entry.id) }}" class="text-mc-teal">…ler mais</a>{% endif %}
         </div>
 
         <!-- Entry images -->
@@ -123,8 +123,8 @@
           <h3 class="fs-6 fw-bold mb-2 text-white post-title-link">{{ entry.title }}</h3>
         </a>
         <div class="md-content text-mc-muted" style="font-size:.88rem;">
-          {{ entry.content[:250]|md|safe }}
-          {% if entry.content|length>250 %}<a href="{{ url_for('history_view',hid=entry.id) }}" class="text-mc-teal">…ler mais</a>{% endif %}
+          {{ entry.summary|md|safe }}
+          {% if entry.is_summary_cut %}<a href="{{ url_for('history_view',hid=entry.id) }}" class="text-mc-teal">…ler mais</a>{% endif %}
         </div>
         {% if entry.parsed_images %}
         <div class="post-images-grid mt-2" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));">
