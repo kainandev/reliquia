@@ -36,7 +36,7 @@ FORMS_OF_EACH_ROUTE = {
     'admin_version_edit': ['admin/versions.html'],
     'admin_version_players': ['admin/versions.html'],
     'admin_former_players_new': ['admin/former_players.html'],
-    'admin_former_player_versions': ['admin/former_players.html'],
+    'admin_former_player_edit': ['admin/former_players.html'],
     'chosen_version_ids': ['admin/former_players.html'],  # função auxiliar das duas rotas de jogadores antigos
     'admin_settings': ['admin/settings.html'],
     'admin_permissions': ['admin/permissions.html'],

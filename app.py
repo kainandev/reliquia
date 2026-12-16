@@ -513,7 +513,8 @@ def history():
     for row in vp_raw:
         version_players_map.setdefault(row['version_id'], []).append(row)
     former_players_of_versions = db_q("""
-        SELECT vfp.version_id, fp.minecraft_nick, fp.minecraft_nick AS username, 1 AS is_former_player
+        SELECT vfp.version_id, fp.minecraft_nick AS username, 1 AS is_former_player,
+               COALESCE(NULLIF(fp.skin_nick, ''), fp.minecraft_nick) AS minecraft_nick
         FROM version_former_players vfp JOIN former_players fp ON fp.id=vfp.former_player_id
         ORDER BY fp.minecraft_nick COLLATE NOCASE
     """)
@@ -919,7 +920,9 @@ def save_former_player_versions(former_player_id, version_ids):
 
 def former_players_with_versions(search='', limit=None, offset=0):
     """Jogadores antigos com a lista de versões de cada um (uma consulta só para as versões)."""
-    query = "SELECT id,minecraft_nick,created_at FROM former_players"
+    query = """SELECT id, minecraft_nick, skin_nick, created_at,
+                      COALESCE(NULLIF(skin_nick, ''), minecraft_nick) AS skin_source
+               FROM former_players"""
     params = []
     if search:
         query += " WHERE minecraft_nick LIKE ?"
@@ -982,14 +985,20 @@ def admin_former_players_new():
     return redirect(url_for('admin_former_players'))
 
 
-@app.route('/admin/former-players/<int:former_player_id>/versions', methods=['POST'])
+@app.route('/admin/former-players/<int:former_player_id>/edit', methods=['POST'])
 @login_required
-def admin_former_player_versions(former_player_id):
+def admin_former_player_edit(former_player_id):
+    """Skin (nick de uma conta original) e versões em que o jogador antigo jogou."""
     if not has_permission('manage_versions'): abort(403)
     former_player = db_one("SELECT minecraft_nick FROM former_players WHERE id=?", (former_player_id,))
     if not former_player: abort(404)
+    skin_nick = request.form.get('skin_nick', '').strip()
+    if skin_nick and not MINECRAFT_NICK_PATTERN.match(skin_nick):
+        flash(f'Skin inválida: "{skin_nick}". Use o nick de uma conta original (até 16 letras, números ou _).', 'danger')
+        return redirect(url_for('admin_former_players', q=request.form.get('q', ''), page=request.form.get('page', 1)))
+    db_q("UPDATE former_players SET skin_nick=? WHERE id=?", (skin_nick, former_player_id))
     save_former_player_versions(former_player_id, chosen_version_ids())
-    flash(f'Versões de {former_player["minecraft_nick"]} salvas.', 'success')
+    flash(f'{former_player["minecraft_nick"]} salvo.', 'success')
     return redirect(url_for('admin_former_players', q=request.form.get('q', ''), page=request.form.get('page', 1)))
 
 

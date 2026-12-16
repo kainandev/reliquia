@@ -35,11 +35,18 @@ FALLBACK_PLAYER_NICKS = ['Notch', 'Jeb_', 'Dinnerbone', 'Grumm', 'Herobrine']
 NO_PLAYER = '__NO_PLAYER__'
 
 
-def site_player_nicks():
-    """Nicks de quem joga no servidor: contas do site com nick e jogadores antigos, sem repetir."""
-    rows = db_q("""SELECT minecraft_nick FROM users WHERE banned=0 AND minecraft_nick != ''
-                   UNION SELECT minecraft_nick FROM former_players ORDER BY 1 COLLATE NOCASE""")
-    return list(dict.fromkeys(row['minecraft_nick'] for row in rows))[:EXAMPLE_PLAYER_SLOTS]
+def site_players():
+    """
+    Quem joga no servidor: contas do site com nick e jogadores antigos, sem repetir.
+    Cada um vem com o nick (mostrado) e a skin (nick da conta original usada na cabeça; jogador antigo pode ter outra).
+    """
+    rows = db_q("""SELECT minecraft_nick AS nick, minecraft_nick AS skin FROM users WHERE banned=0 AND minecraft_nick != ''
+                   UNION SELECT minecraft_nick, COALESCE(NULLIF(skin_nick, ''), minecraft_nick) FROM former_players
+                   ORDER BY 1 COLLATE NOCASE""")
+    players_by_nick = {}
+    for row in rows:
+        players_by_nick.setdefault(row['nick'].lower(), (row['nick'], row['skin']))
+    return list(players_by_nick.values())[:EXAMPLE_PLAYER_SLOTS]
 
 
 def visuals_with_site_players(visuals):
@@ -49,16 +56,16 @@ def visuals_with_site_players(visuals):
     """
     if not visuals:
         return visuals
-    nicks = site_player_nicks()
+    players = site_players()
     for fallback_nick in FALLBACK_PLAYER_NICKS:
-        if len(nicks) >= MINIMUM_EXAMPLE_PLAYERS:
+        if len(players) >= MINIMUM_EXAMPLE_PLAYERS:
             break
-        if fallback_nick.lower() not in (nick.lower() for nick in nicks):
-            nicks.append(fallback_nick)
+        if fallback_nick.lower() not in (nick.lower() for nick, _ in players):
+            players.append((fallback_nick, fallback_nick))
     text = json.dumps(visuals)
     for number in range(EXAMPLE_PLAYER_SLOTS, 0, -1):
-        nick = nicks[number - 1] if number <= len(nicks) else NO_PLAYER
-        text = text.replace(f'__PLAYER{number}_URL__', quote(nick, safe=''))
+        nick, skin = players[number - 1] if number <= len(players) else (NO_PLAYER, NO_PLAYER)
+        text = text.replace(f'__PLAYER{number}_URL__', quote(skin, safe=''))
         text = text.replace(f'__PLAYER{number}__', json.dumps(str(escape(nick)))[1:-1])
     visuals = json.loads(text)
     remove_slots_without_player(visuals)

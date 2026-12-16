@@ -111,9 +111,11 @@ CREATE TABLE IF NOT EXISTS site_settings (
 );
 
 -- Jogadores que passaram pelo servidor e não têm conta no site (só o nick e as versões em que jogaram).
+-- skin_nick: conta original da Mojang com a skin que o jogador usava (quem jogava pirata não tem skin pelo próprio nick).
 CREATE TABLE IF NOT EXISTS former_players (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     minecraft_nick TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    skin_nick TEXT DEFAULT '',
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
