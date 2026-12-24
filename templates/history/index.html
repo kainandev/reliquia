@@ -14,6 +14,31 @@
 </div>
 {%- endif %}
 {%- endmacro %}
+
+{% macro version_players_grid(players) -%}
+{%- if players %}
+<div class="mt-3 pt-3 border-top border-mc">
+  <small class="text-mc-muted d-block mb-2" style="font-size:.75rem;letter-spacing:.05em;"><i class="bi bi-people-fill me-1"></i>JOGADORES DA VERSÃO</small>
+  <div class="row row-cols-3 row-cols-sm-4 row-cols-md-6 row-cols-lg-8 g-2">
+    {% for player in players %}
+    <div class="col">
+      {% set title = player.username ~ (' (jogou sem conta no site)' if player.is_former_player else '') %}
+      {% if player.is_former_player %}<div class="d-block text-center" title="{{ title }}">
+      {% else %}<a href="{{ url_for('profile', username=player.username) }}" class="d-block text-center text-decoration-none" title="{{ title }}">{% endif %}
+        <div class="player-skin-stage player-skin-stage-small rounded">
+          {% if player.minecraft_nick %}
+          <img src="https://mc-heads.net/body/{{ player.minecraft_nick }}/100" class="player-skin-img" loading="lazy" alt="{{ player.username }}"
+               onerror="this.outerHTML='<div class=\'player-no-skin\'>👤</div>'">
+          {% else %}<div class="player-no-skin">👤</div>{% endif %}
+        </div>
+        <small class="d-block text-truncate mt-1 {{ 'text-mc-muted' if player.is_former_player else 'text-mc-teal' }}" style="font-size:.72rem;">{{ player.username }}</small>
+      {% if player.is_former_player %}</div>{% else %}</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{%- endif %}
+{%- endmacro %}
 {% block title %}História — {{ site.server_name or 'Reliquia' }}{% endblock %}
 {% block content %}
 <div class="container py-4">
@@ -37,7 +62,7 @@
     {% endfor %}
   </div>
 
-  {% if timeline or galleries_of_versions_without_events %}
+  {% if timeline or versions_without_events %}
   {% if timeline %}
   <div class="timeline-wrapper">
     {% for entry in timeline %}
@@ -75,32 +100,17 @@
 
         {{ version_gallery(entry.version_name, entry.version_gallery) }}
 
-        <!-- Version players grid -->
-        {% set vplayers=version_players_map.get(entry.version_id,[]) %}
-        {% if vplayers %}
-        <div class="mt-3 pt-3 border-top" style="border-color:rgba(210,153,34,.2)!important;">
-          <small class="text-mc-muted d-block mb-2" style="font-size:.75rem;letter-spacing:.05em;"><i class="bi bi-people-fill me-1"></i>JOGADORES DA VERSÃO</small>
-          <div class="d-flex flex-wrap gap-2 align-items-end">
-            {% for p in vplayers[:15] %}
-            {% set player_link = '#' if p.is_former_player else url_for('profile',username=p.username) %}
-            <a href="{{ player_link }}" title="{{ p.username }}{{ ' (jogou sem conta no site)' if p.is_former_player }}" style="display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;{{ 'pointer-events:none;' if p.is_former_player }}">
-              {% if p.minecraft_nick %}
-              <img src="https://mc-heads.net/body/{{ p.minecraft_nick }}/50" style="height:56px;image-rendering:pixelated;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));" loading="lazy" alt="">
-              {% else %}<div style="width:32px;height:56px;display:flex;align-items:center;justify-content:center;opacity:.4;">👤</div>{% endif %}
-              <small style="font-size:.62rem;color:var(--mc-muted);max-width:52px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ p.username }}</small>
-            </a>
-            {% endfor %}
-            {% if vplayers|length>15 %}<a href="{{ url_for('players') }}" class="btn btn-mc-secondary btn-sm align-self-center ms-1">+{{ vplayers|length-15 }} mais</a>{% endif %}
-          </div>
-        </div>
-        {% endif %}
+        {{ version_players_grid(entry.version_players) }}
 
         <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top" style="border-color:rgba(210,153,34,.2)!important;">
           <div class="d-flex align-items-center gap-2 text-mc-muted" style="font-size:.8rem;">
             {% if entry.minecraft_nick %}<img src="https://mc-heads.net/avatar/{{ entry.minecraft_nick }}/20" class="mc-avatar" style="width:20px;height:20px;" alt="" onerror="this.style.display='none'">{% endif %}
             <span>por <a href="{{ url_for('profile',username=entry.author) }}" class="text-mc-gold text-decoration-none">{{ entry.author }}</a></span>
           </div>
-          <a href="{{ url_for('history_view',hid=entry.id) }}" class="btn btn-mc-secondary btn-sm"><i class="bi bi-arrow-right me-1"></i>Ver completo</a>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('history_view',hid=entry.id) }}#comments" class="btn btn-mc-secondary btn-sm"><i class="bi bi-chat-fill me-1"></i>{{ entry.comment_count or 'Comentar' }}{{ ' comentário' if entry.comment_count == 1 else (' comentários' if entry.comment_count else '') }}</a>
+            <a href="{{ url_for('history_view',hid=entry.id) }}" class="btn btn-mc-secondary btn-sm"><i class="bi bi-arrow-right me-1"></i>Ver completo</a>
+          </div>
         </div>
       </div>
 
@@ -135,8 +145,10 @@
         </div>
         {% endif %}
         {{ version_gallery(entry.version_name, entry.version_gallery) }}
-        <div class="d-flex align-items-center gap-3 mt-2" style="font-size:.78rem;">
-          <a href="{{ url_for('history_view',hid=entry.id) }}" class="text-mc-muted text-decoration-none"><i class="bi bi-arrow-right me-1"></i>Ver mais</a>
+        {{ version_players_grid(entry.version_players) }}
+        <div class="d-flex align-items-center gap-2 mt-3" style="font-size:.78rem;">
+          <a href="{{ url_for('history_view',hid=entry.id) }}" class="btn btn-mc-secondary btn-sm"><i class="bi bi-arrow-right me-1"></i>Ver mais</a>
+          <a href="{{ url_for('history_view',hid=entry.id) }}#comments" class="btn btn-mc-secondary btn-sm"><i class="bi bi-chat-fill me-1"></i>{{ entry.comment_count or 'Comentar' }}{{ ' comentário' if entry.comment_count == 1 else (' comentários' if entry.comment_count else '') }}</a>
         </div>
       </div>
       {% endif %}
@@ -146,13 +158,12 @@
 
   {% endif %}
 
-  {% for gallery in galleries_of_versions_without_events %}
-  <section class="mb-5">
-    <div class="d-flex align-items-center gap-3 mb-3"><span style="font-size:1.4rem;">📸</span><h2 class="fs-5 fw-bold mb-0">Versão {{ gallery.name }}</h2></div>
-    <div class="post-images-grid">{% for img in gallery.images[:11] %}<img src="{{ img }}" loading="lazy" onclick="openLightbox(this.src)" alt="Foto da versão {{ gallery.name }}">{% endfor %}</div>
-    {% if gallery.images|length > 11 %}<button class="btn btn-mc-secondary btn-sm mt-2 w-100" onclick="loadMoreImgs(this,{{ gallery.images[11:]|tojson }})">Ver mais {{ gallery.images|length - 11 }} fotos</button>{% endif %}
+  {% for version in versions_without_events %}
+  <section class="mc-card p-4 mb-4">
+    <div class="d-flex align-items-center gap-3"><span style="font-size:1.4rem;">📸</span><h2 class="fs-5 fw-bold mb-0">Versão {{ version.name }}</h2></div>
+    {{ version_gallery(version.name, version.images) }}
+    {{ version_players_grid(version.players) }}
   </section>
-  {% if not loop.last %}<hr class="border-mc">{% endif %}
   {% endfor %}
   {% else %}
   <div class="mc-empty mc-card p-5 text-center">

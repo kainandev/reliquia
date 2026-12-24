@@ -26,7 +26,7 @@ FORMS_OF_EACH_ROUTE = {
     'register': ['auth/register.html'],
     'forum_new': ['forum/create.html', '_post_editor.html'],
     'forum_edit': ['forum/create.html', '_post_editor.html'],
-    'forum_comment': ['forum/post.html'],
+    'save_comment': ['_comments.html'],  # função auxiliar dos comentários do fórum e da timeline
     'forum_status': ['forum/post.html'],
     'history_new': ['history/create.html', '_post_editor.html'],
     'history_edit': ['history/create.html', '_post_editor.html'],

@@ -97,7 +97,30 @@
               </label>
               {% endfor %}
             </div>
+
+            {% if all_former_players %}
+            {% set former_ids = former_players_of_each_version.get(v.id, []) %}
+            <label class="mc-label mt-3 mb-2"><i class="bi bi-hourglass-split me-1 text-mc-gold"></i>Jogadores antigos (sem conta no site)
+              <i class="bi bi-question-circle text-mc-muted" tabindex="0" data-bs-toggle="tooltip" title="Quem jogou esta versão sem ter conta no site. Cadastre novos em Jogadores antigos."></i>
+            </label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.35rem;max-height:220px;overflow-y:auto;padding:.5rem;" class="mc-card bg-mc-surface-2">
+              {% for former_player in all_former_players %}
+              <label style="display:flex;align-items:center;gap:.5rem;padding:.35rem .5rem;border-radius:2px;cursor:pointer;font-size:.82rem;border:1px solid transparent;transition:border-color .15s;"
+                     class="{% if former_player.id in former_ids %}border-start-green{% endif %} perm-check-item">
+                <input type="checkbox" name="former_player_ids" value="{{ former_player.id }}"
+                       form="playersForm-{{ v.id }}"
+                       {% if former_player.id in former_ids %}checked{% endif %}
+                       style="accent-color:var(--mc-green);">
+                <img src="https://mc-heads.net/avatar/{{ former_player.skin_source }}/20"
+                     style="width:20px;height:20px;image-rendering:pixelated;border-radius:2px;flex-shrink:0;" alt="" onerror="this.style.display='none'">
+                <span class="text-truncate">{{ former_player.minecraft_nick }}</span>
+              </label>
+              {% endfor %}
+            </div>
+            {% endif %}
+
             <form id="playersForm-{{ v.id }}" method="POST" action="{{ url_for('admin_version_players',vid=v.id) }}" class="mt-2">
+              <input type="hidden" name="player_lists_sent" value="1">
               <button type="submit" class="btn btn-mc-secondary btn-sm"><i class="bi bi-person-check me-1"></i>Salvar Jogadores</button>
             </form>
           </div>
@@ -119,5 +142,6 @@
 </div>
 <script>
 function toggleEditForm(id){const el=document.getElementById('editForm-'+id);el.style.display=el.style.display==='none'?'block':'none';}
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => new bootstrap.Tooltip(element));
 </script>
 {% endblock %}

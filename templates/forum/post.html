@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_comments.html" import comments_section with context %}
 {% from "_post_gallery.html" import post_gallery %}
 {% block title %}{{ post.title }} — {{ site.server_name or 'Reliquia' }}{% endblock %}
 {% block extra_css %}
@@ -12,13 +13,6 @@
 .author-stat:last-child{border-bottom:none;}
 .author-stat-label{color:var(--mc-muted);}
 .author-stat-value{color:var(--mc-text);font-weight:600;}
-.activity-thread{position:relative;}
-.activity-thread::before{content:'';position:absolute;left:17px;top:0;bottom:40px;width:2px;background:linear-gradient(180deg,var(--mc-border) 0%,transparent 100%);z-index:0;}
-.activity-item{position:relative;z-index:1;display:flex;gap:.75rem;margin-bottom:.75rem;}
-.activity-bubble{flex:1;background:var(--mc-surface);border:1px solid var(--mc-border);border-radius:3px;overflow:hidden;transition:border-color .2s;}
-.activity-bubble:hover{border-color:#4a5568;}
-.activity-bubble-header{background:var(--mc-surface-2);border-bottom:1px solid var(--mc-border);padding:.4rem .75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.8rem;}
-.activity-bubble-body{padding:.75rem;}
 </style>
 {% endblock %}
 {% block content %}
@@ -77,50 +71,7 @@
         </div>
       </div>
 
-      <!-- COMENTÁRIOS -->
-      <section id="comments">
-        <div class="d-flex align-items-center gap-2 mb-3">
-          <i class="bi bi-chat-fill text-mc-teal"></i>
-          <h2 class="fs-5 mb-0 fw-bold">Comentários</h2>
-          <span class="badge text-bg-secondary">{{ reviews|length }}</span>
-        </div>
-        <div class="activity-thread">
-          {% for comment in reviews %}
-          <div class="activity-item">
-            <div style="flex-shrink:0;width:36px;">
-              {% if comment.minecraft_nick %}
-              <a href="{{ url_for('profile',username=comment.username) }}"><img src="https://mc-heads.net/avatar/{{ comment.minecraft_nick }}/36" class="mc-avatar" style="width:36px;height:36px;border-radius:2px;" alt="" onerror="this.style.display='none'"></a>
-              {% else %}<div style="width:36px;height:36px;border-radius:2px;background:var(--mc-surface-2);border:1px solid var(--mc-border);display:flex;align-items:center;justify-content:center;"><i class="bi bi-person-fill text-mc-muted"></i></div>{% endif %}
-            </div>
-            <div class="activity-bubble flex-grow-1">
-              <div class="activity-bubble-header">
-                <a href="{{ url_for('profile',username=comment.username) }}" class="text-mc-teal text-decoration-none fw-bold">{{ comment.username }}</a>
-                <span class="mc-role mc-role-{{ comment.role|lower }}">{{ comment.role }}</span>
-                <span class="text-mc-muted ms-auto" style="font-size:.75rem;">{{ comment.created_at|fmtdate }}</span>
-                {% if current_user and (current_user.id==comment.user_id or has_perm('soft_delete_comments')) %}
-                <form method="POST" action="{{ url_for('delete_review',rid=comment.id) }}" class="ms-1"><button type="submit" class="btn p-0 text-mc-muted" style="background:none;border:none;line-height:1;" title="Apagar comentário"><i class="bi bi-trash3" style="font-size:.72rem;"></i></button></form>
-                {% endif %}
-              </div>
-              {% if comment.body %}<div class="activity-bubble-body"><div class="md-content" style="font-size:.9rem;">{{ comment.body|md|safe }}</div></div>{% endif %}
-            </div>
-          </div>
-          {% else %}
-          <p class="text-mc-muted small">Ninguém comentou ainda.</p>
-          {% endfor %}
-        </div>
-
-        {% if current_user and has_perm('comment') %}
-        <form method="POST" action="{{ url_for('forum_comment', pid=post.id) }}" class="mc-card p-3 mt-2">
-          <textarea name="body" class="form-control mc-input mb-2" rows="3" maxlength="5000" required placeholder="Escreva um comentário..."></textarea>
-          <button type="submit" class="btn btn-mc-primary btn-sm"><i class="bi bi-chat-fill me-1"></i>Comentar</button>
-        </form>
-        {% elif not current_user %}
-        <div class="mc-card p-3 text-center mt-2">
-          <a href="{{ url_for('login', next=request.path) }}" class="btn btn-mc-primary btn-sm me-2"><i class="bi bi-box-arrow-in-right me-1"></i>Entrar para comentar</a>
-          <a href="{{ url_for('register') }}" class="btn btn-mc-secondary btn-sm">Criar conta</a>
-        </div>
-        {% endif %}
-      </section>
+      {{ comments_section(reviews, url_for('forum_comment', pid=post.id)) }}
     </div>
 
     <!-- RIGHT sidebar -->

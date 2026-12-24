@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_post_gallery.html" import post_gallery %}
+{% from "_comments.html" import comments_section with context %}
 {% block title %}{{ post.title }} — História — {{ site.server_name or 'Reliquia' }}{% endblock %}
 {% block content %}
 <div class="container py-4" style="max-width:860px;">
@@ -69,6 +70,10 @@
         {% endif %}
       </div>
     </div>
+  </div>
+
+  <div class="mb-4">
+    {{ comments_section(reviews, url_for('history_comment', hid=post.id)) }}
   </div>
 
   <a href="{{ url_for('history') }}" class="btn btn-mc-secondary btn-sm">

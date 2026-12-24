@@ -358,11 +358,7 @@ def forum_post(pid):
     """, (pid,))
     if not post: abort(404)
     post['parsed_images'] = images_outside_the_text(post.get('image_urls'), post.get('content'))
-    reviews = db_q("""
-        SELECT pr.*,u.username,u.minecraft_nick,u.role
-        FROM post_reviews pr JOIN users u ON pr.user_id=u.id
-        WHERE pr.post_id=? ORDER BY pr.created_at ASC
-    """, (pid,))
+    reviews = comments_of_post(pid)
     reactions  = get_post_reactions(pid)
     user_reacs = get_user_reactions(pid, session.get('user_id'))
     return render_template('forum/post.html', post=post, reviews=reviews,
@@ -439,26 +435,39 @@ def forum_react(pid):
     return jsonify({'added':added, 'count':count, 'reaction':reaction})
 
 
-@app.route('/forum/<int:pid>/comment', methods=['POST'])
-@login_required
-def forum_comment(pid):
-    """Comentário no post. Fica na tabela post_reviews (nome antigo), sempre com review_type 'comment'."""
-    post_page = url_for('forum_post', pid=pid) + '#comments'
+def comments_of_post(post_id):
+    return db_q("""
+        SELECT pr.*,u.username,u.minecraft_nick,u.role
+        FROM post_reviews pr JOIN users u ON pr.user_id=u.id
+        WHERE pr.post_id=? ORDER BY pr.created_at ASC
+    """, (post_id,))
+
+
+def save_comment(post_id, accepted_post_types, page_of_the_post):
+    """Comentário de post do fórum ou de evento da timeline. Fica na tabela post_reviews (nome antigo), sempre com review_type 'comment'."""
+    page_after_saving = page_of_the_post + '#comments'
     if not has_permission('comment'):
         flash('Você não tem permissão para comentar.', 'danger')
-        return redirect(post_page)
-    if not db_one("SELECT id FROM posts WHERE id=? AND post_type='forum'", (pid,)):
+        return redirect(page_after_saving)
+    type_placeholders = ','.join('?' for _ in accepted_post_types)
+    if not db_one(f"SELECT id FROM posts WHERE id=? AND post_type IN ({type_placeholders})", (post_id, *accepted_post_types)):
         abort(404)
     body = request.form.get('body', '').strip()
     if not body:
         flash('Escreva algo antes de comentar.', 'warning')
-        return redirect(post_page)
+        return redirect(page_after_saving)
     if len(body) > MAX_COMMENT_LENGTH:
         flash(f'O comentário pode ter até {MAX_COMMENT_LENGTH} caracteres.', 'warning')
-        return redirect(post_page)
+        return redirect(page_after_saving)
     db_insert("INSERT INTO post_reviews (post_id,user_id,review_type,body) VALUES (?,?,'comment',?)",
-              (pid, session['user_id'], body))
-    return redirect(post_page)
+              (post_id, session['user_id'], body))
+    return redirect(page_after_saving)
+
+
+@app.route('/forum/<int:pid>/comment', methods=['POST'])
+@login_required
+def forum_comment(pid):
+    return save_comment(pid, ('forum',), url_for('forum_post', pid=pid))
 
 
 @app.route('/forum/<int:pid>/status', methods=['POST'])
@@ -498,27 +507,41 @@ def image_folder_of_version(version_name):
     return (version_name or '').split('.')[0]
 
 
-def put_version_gallery_in_one_entry(timeline, version_images):
+def choose_entry_that_shows_each_version(timeline):
     """
-    A galeria de cada versão aparece uma vez só: no Marco Principal da versão
+    A galeria e os jogadores de cada versão aparecem uma vez só: no Marco Principal da versão
     ou, se a versão não tiver marco, no evento mais antigo dela (o começo da história).
-    Devolve os ids das versões que ganharam galeria dentro de algum evento.
+    Devolve {id da versão: evento escolhido}.
     """
-    entry_that_shows_gallery = {}
+    entry_that_shows_version = {}
     oldest_first = reversed(timeline)
     for entry in oldest_first:
         version_id = entry['version_id']
         if not version_id:
             continue
-        already_chosen = entry_that_shows_gallery.get(version_id)
+        already_chosen = entry_that_shows_version.get(version_id)
         if already_chosen is None or (entry['is_version_milestone'] and not already_chosen['is_version_milestone']):
-            entry_that_shows_gallery[version_id] = entry
+            entry_that_shows_version[version_id] = entry
+    return entry_that_shows_version
 
-    for entry in timeline:
-        entry['version_gallery'] = []
-    for entry in entry_that_shows_gallery.values():
-        entry['version_gallery'] = version_images.get(image_folder_of_version(entry['version_name']), [])
-    return set(entry_that_shows_gallery)
+
+def players_of_each_version():
+    """{id da versão: jogadores}. Junta quem tem conta no site com os jogadores antigos (sem conta)."""
+    players_by_version = {}
+    players_with_account = db_q("""
+        SELECT vp.version_id,u.username,u.minecraft_nick
+        FROM version_players vp JOIN users u ON vp.user_id=u.id
+        ORDER BY u.username COLLATE NOCASE
+    """)
+    former_players = db_q("""
+        SELECT vfp.version_id, fp.minecraft_nick AS username, 1 AS is_former_player,
+               COALESCE(NULLIF(fp.skin_nick, ''), fp.minecraft_nick) AS minecraft_nick
+        FROM version_former_players vfp JOIN former_players fp ON fp.id=vfp.former_player_id
+        ORDER BY fp.minecraft_nick COLLATE NOCASE
+    """)
+    for player in players_with_account + former_players:
+        players_by_version.setdefault(player['version_id'], []).append(player)
+    return players_by_version
 
 
 @app.route('/history')
@@ -528,11 +551,13 @@ def history():
         SELECT p.*,u.username as author,u.minecraft_nick,u.role as author_role,
                t.id as timeline_id, t.event_date,t.is_version_milestone,t.version_id,
                sv.name as version_name,
-               COUNT(DISTINCT r.id) as reaction_count
+               COUNT(DISTINCT r.id) as reaction_count,
+               COUNT(DISTINCT c.id) as comment_count
         FROM posts p JOIN users u ON p.author_id=u.id
         LEFT JOIN timeline t ON t.post_id=p.id
         LEFT JOIN server_versions sv ON sv.id=t.version_id
         LEFT JOIN reactions r ON r.post_id=p.id
+        LEFT JOIN post_reviews c ON c.post_id=p.id
         WHERE p.post_type IN ('history','version') AND p.status!='archived'
           AND (? IS NULL OR t.version_id=?)
         GROUP BY p.id
@@ -546,38 +571,29 @@ def history():
             address for address in images_in_markdown(entry['content']) if is_safe_image_address(address)]
         entry['parsed_images'] = [address for address in dict.fromkeys(all_images) if address not in entry['summary']]
 
-    # version players
-    vp_raw = db_q("""
-        SELECT vp.version_id,u.username,u.minecraft_nick
-        FROM version_players vp JOIN users u ON vp.user_id=u.id
-    """)
-    version_players_map = {}
-    for row in vp_raw:
-        version_players_map.setdefault(row['version_id'], []).append(row)
-    former_players_of_versions = db_q("""
-        SELECT vfp.version_id, fp.minecraft_nick AS username, 1 AS is_former_player,
-               COALESCE(NULLIF(fp.skin_nick, ''), fp.minecraft_nick) AS minecraft_nick
-        FROM version_former_players vfp JOIN former_players fp ON fp.id=vfp.former_player_id
-        ORDER BY fp.minecraft_nick COLLATE NOCASE
-    """)
-    for row in former_players_of_versions:
-        version_players_map.setdefault(row['version_id'], []).append(row)
-
     version_images = images_of_each_version_folder()
-    versions_with_gallery_in_an_entry = put_version_gallery_in_one_entry(timeline, version_images)
+    players_by_version = players_of_each_version()
+    entry_that_shows_version = choose_entry_that_shows_each_version(timeline)
+    for entry in timeline:
+        entry['version_gallery'] = []
+        entry['version_players'] = []
+    for version_id, entry in entry_that_shows_version.items():
+        entry['version_gallery'] = version_images.get(image_folder_of_version(entry['version_name']), [])
+        entry['version_players'] = players_by_version.get(version_id, [])
 
     versions = db_q("SELECT * FROM server_versions ORDER BY id DESC")
-    galleries_of_versions_without_events = []
+    versions_without_events = []
     for version in versions:
         is_hidden_by_filter = chosen_version_id is not None and version['id'] != chosen_version_id
         images = version_images.get(image_folder_of_version(version['name']), [])
-        if images and not is_hidden_by_filter and version['id'] not in versions_with_gallery_in_an_entry:
-            galleries_of_versions_without_events.append({'name': version['name'], 'images': images})
+        players = players_by_version.get(version['id'], [])
+        has_something_to_show = images or players
+        if has_something_to_show and not is_hidden_by_filter and version['id'] not in entry_that_shows_version:
+            versions_without_events.append({'name': version['name'], 'images': images, 'players': players})
 
     return render_template('history/index.html', timeline=timeline, versions=versions,
                            chosen_version_id=chosen_version_id,
-                           galleries_of_versions_without_events=galleries_of_versions_without_events,
-                           version_players_map=version_players_map)
+                           versions_without_events=versions_without_events)
 
 
 @app.route('/history/<int:hid>')
@@ -594,9 +610,15 @@ def history_view(hid):
     post['parsed_images'] = images_outside_the_text(post.get('image_urls'), post.get('content'))
     reactions  = get_post_reactions(hid)
     user_reacs = get_user_reactions(hid, session.get('user_id'))
-    return render_template('history/post.html', post=post,
+    return render_template('history/post.html', post=post, reviews=comments_of_post(hid),
                            reactions=reactions, user_reacs=user_reacs,
                            reaction_emojis=REACTION_EMOJIS)
+
+
+@app.route('/history/<int:hid>/comment', methods=['POST'])
+@login_required
+def history_comment(hid):
+    return save_comment(hid, ('history', 'version'), url_for('history_view', hid=hid))
 
 
 @app.route('/history/new', methods=['GET','POST'])
@@ -860,8 +882,15 @@ def admin_versions():
     version_player_map = {}
     for row in vp_rows:
         version_player_map.setdefault(row['version_id'], []).append(row['user_id'])
+    all_former_players = db_q("""SELECT id, minecraft_nick, COALESCE(NULLIF(skin_nick, ''), minecraft_nick) AS skin_source
+                                 FROM former_players ORDER BY minecraft_nick COLLATE NOCASE""")
+    former_players_of_each_version = {}
+    for row in db_q("SELECT version_id, former_player_id FROM version_former_players"):
+        former_players_of_each_version.setdefault(row['version_id'], []).append(row['former_player_id'])
     return render_template('admin/versions.html', versions=versions,
-                           all_users=all_users, version_player_map=version_player_map)
+                           all_users=all_users, version_player_map=version_player_map,
+                           all_former_players=all_former_players,
+                           former_players_of_each_version=former_players_of_each_version)
 
 
 @app.route('/admin/versions/new', methods=['POST'])
@@ -913,11 +942,26 @@ def admin_version_edit(vid):
 @app.route('/admin/versions/<int:vid>/players', methods=['POST'])
 @login_required
 def admin_version_players(vid):
+    """Quem jogou a versão: contas do site (player_ids) e jogadores antigos sem conta (former_player_ids)."""
     if not has_permission('manage_versions'): abort(403)
+    if not db_one("SELECT id FROM server_versions WHERE id=?", (vid,)): abort(404)
+    # Checkbox desmarcado não vem no formulário; este campo escondido prova que as duas listas vieram da tela.
+    if request.form.get('player_lists_sent') != '1':
+        flash('Os jogadores não foram salvos: o formulário chegou incompleto. Recarregue a página e tente de novo.', 'danger')
+        return redirect(url_for('admin_versions'))
+    existing_user_ids = {row['id'] for row in db_q("SELECT id FROM users")}
+    existing_former_player_ids = {row['id'] for row in db_q("SELECT id FROM former_players")}
+    chosen_user_ids = [int(uid) for uid in request.form.getlist('player_ids') if uid.isdigit() and int(uid) in existing_user_ids]
+    chosen_former_player_ids = [int(fid) for fid in request.form.getlist('former_player_ids')
+                                if fid.isdigit() and int(fid) in existing_former_player_ids]
+
     db_q("DELETE FROM version_players WHERE version_id=?", (vid,))
-    for uid in request.form.getlist('player_ids'):
-        db_insert("INSERT OR IGNORE INTO version_players (version_id,user_id) VALUES (?,?)",
-                  (vid, int(uid)))
+    for user_id in chosen_user_ids:
+        db_insert("INSERT OR IGNORE INTO version_players (version_id,user_id) VALUES (?,?)", (vid, user_id))
+    db_q("DELETE FROM version_former_players WHERE version_id=?", (vid,))
+    for former_player_id in chosen_former_player_ids:
+        db_insert("INSERT OR IGNORE INTO version_former_players (version_id,former_player_id) VALUES (?,?)",
+                  (vid, former_player_id))
     flash('Jogadores da versão atualizados!','success')
     return redirect(url_for('admin_versions'))
 

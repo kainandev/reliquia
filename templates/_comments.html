@@ -1,0 +1,50 @@
+{#
+  Comentários de um post (fórum ou evento da timeline).
+  comments: lista de comments_of_post(); comment_address: rota que salva o comentário.
+#}
+{% macro comments_section(comments, comment_address) -%}
+      <!-- COMENTÁRIOS -->
+      <section id="comments">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-chat-fill text-mc-teal"></i>
+          <h2 class="fs-5 mb-0 fw-bold">Comentários</h2>
+          <span class="badge text-bg-secondary">{{ comments|length }}</span>
+        </div>
+        <div class="activity-thread">
+          {% for comment in comments %}
+          <div class="activity-item">
+            <div style="flex-shrink:0;width:36px;">
+              {% if comment.minecraft_nick %}
+              <a href="{{ url_for('profile',username=comment.username) }}"><img src="https://mc-heads.net/avatar/{{ comment.minecraft_nick }}/36" class="mc-avatar" style="width:36px;height:36px;border-radius:2px;" alt="" onerror="this.style.display='none'"></a>
+              {% else %}<div style="width:36px;height:36px;border-radius:2px;background:var(--mc-surface-2);border:1px solid var(--mc-border);display:flex;align-items:center;justify-content:center;"><i class="bi bi-person-fill text-mc-muted"></i></div>{% endif %}
+            </div>
+            <div class="activity-bubble flex-grow-1">
+              <div class="activity-bubble-header">
+                <a href="{{ url_for('profile',username=comment.username) }}" class="text-mc-teal text-decoration-none fw-bold">{{ comment.username }}</a>
+                <span class="mc-role mc-role-{{ comment.role|lower }}">{{ comment.role }}</span>
+                <span class="text-mc-muted ms-auto" style="font-size:.75rem;">{{ comment.created_at|fmtdate }}</span>
+                {% if current_user and (current_user.id==comment.user_id or has_perm('soft_delete_comments')) %}
+                <form method="POST" action="{{ url_for('delete_review',rid=comment.id) }}" class="ms-1"><button type="submit" class="btn p-0 text-mc-muted" style="background:none;border:none;line-height:1;" title="Apagar comentário"><i class="bi bi-trash3" style="font-size:.72rem;"></i></button></form>
+                {% endif %}
+              </div>
+              {% if comment.body %}<div class="activity-bubble-body"><div class="md-content" style="font-size:.9rem;">{{ comment.body|md|safe }}</div></div>{% endif %}
+            </div>
+          </div>
+          {% else %}
+          <p class="text-mc-muted small">Ninguém comentou ainda.</p>
+          {% endfor %}
+        </div>
+
+        {% if current_user and has_perm('comment') %}
+        <form method="POST" action="{{ comment_address }}" class="mc-card p-3 mt-2">
+          <textarea name="body" class="form-control mc-input mb-2" rows="3" maxlength="5000" required placeholder="Escreva um comentário..."></textarea>
+          <button type="submit" class="btn btn-mc-primary btn-sm"><i class="bi bi-chat-fill me-1"></i>Comentar</button>
+        </form>
+        {% elif not current_user %}
+        <div class="mc-card p-3 text-center mt-2">
+          <a href="{{ url_for('login', next=request.path) }}" class="btn btn-mc-primary btn-sm me-2"><i class="bi bi-box-arrow-in-right me-1"></i>Entrar para comentar</a>
+          <a href="{{ url_for('register') }}" class="btn btn-mc-secondary btn-sm">Criar conta</a>
+        </div>
+        {% endif %}
+      </section>
+{%- endmacro %}
