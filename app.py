@@ -481,8 +481,49 @@ def forum_status(pid):
 #  HISTORY / TIMELINE  (completamente separado do fórum)
 # ─────────────────────────────────────────
 
+def images_of_each_version_folder():
+    """Fotos antigas ficam em static/img/<número da versão>/ (ex: static/img/2/ para a versão 2.0)."""
+    base = os.path.join(app.root_path, 'static', 'img')
+    version_images = {}
+    if os.path.exists(base):
+        for folder in sorted(os.listdir(base)):
+            folder_path = os.path.join(base, folder)
+            if os.path.isdir(folder_path) and folder.isdigit():
+                version_images[folder] = [f"/static/img/{folder}/{file_name}" for file_name in sorted(os.listdir(folder_path))
+                                          if file_name.lower().endswith(('.png','.jpg','.jpeg','.webp','.gif'))]
+    return version_images
+
+
+def image_folder_of_version(version_name):
+    return (version_name or '').split('.')[0]
+
+
+def put_version_gallery_in_one_entry(timeline, version_images):
+    """
+    A galeria de cada versão aparece uma vez só: no Marco Principal da versão
+    ou, se a versão não tiver marco, no evento mais antigo dela (o começo da história).
+    Devolve os ids das versões que ganharam galeria dentro de algum evento.
+    """
+    entry_that_shows_gallery = {}
+    oldest_first = reversed(timeline)
+    for entry in oldest_first:
+        version_id = entry['version_id']
+        if not version_id:
+            continue
+        already_chosen = entry_that_shows_gallery.get(version_id)
+        if already_chosen is None or (entry['is_version_milestone'] and not already_chosen['is_version_milestone']):
+            entry_that_shows_gallery[version_id] = entry
+
+    for entry in timeline:
+        entry['version_gallery'] = []
+    for entry in entry_that_shows_gallery.values():
+        entry['version_gallery'] = version_images.get(image_folder_of_version(entry['version_name']), [])
+    return set(entry_that_shows_gallery)
+
+
 @app.route('/history')
 def history():
+    chosen_version_id = request.args.get('versao', type=int)
     timeline = db_q("""
         SELECT p.*,u.username as author,u.minecraft_nick,u.role as author_role,
                t.id as timeline_id, t.event_date,t.is_version_milestone,t.version_id,
@@ -493,9 +534,10 @@ def history():
         LEFT JOIN server_versions sv ON sv.id=t.version_id
         LEFT JOIN reactions r ON r.post_id=p.id
         WHERE p.post_type IN ('history','version') AND p.status!='archived'
+          AND (? IS NULL OR t.version_id=?)
         GROUP BY p.id
         ORDER BY COALESCE(t.event_date, p.created_at) DESC
-    """)
+    """, (chosen_version_id, chosen_version_id))
     for entry in timeline:
         summary_limit = TIMELINE_MILESTONE_SUMMARY_LENGTH if entry['is_version_milestone'] else TIMELINE_SUMMARY_LENGTH
         entry['summary'] = summary_by_whole_paragraphs(entry['content'], summary_limit)
@@ -521,20 +563,20 @@ def history():
     for row in former_players_of_versions:
         version_players_map.setdefault(row['version_id'], []).append(row)
 
-    # legacy image folders
-    base = os.path.join(app.root_path, 'static', 'img')
-    version_images = {}
-    if os.path.exists(base):
-        for vf in sorted(os.listdir(base)):
-            vp = os.path.join(base, vf)
-            if os.path.isdir(vp) and vf.isdigit():
-                imgs = [f"/static/img/{vf}/{fn}" for fn in sorted(os.listdir(vp))
-                        if fn.lower().endswith(('.png','.jpg','.jpeg','.webp','.gif'))]
-                version_images[vf] = imgs
+    version_images = images_of_each_version_folder()
+    versions_with_gallery_in_an_entry = put_version_gallery_in_one_entry(timeline, version_images)
 
     versions = db_q("SELECT * FROM server_versions ORDER BY id DESC")
-    return render_template('history/index.html', timeline=timeline,
-                           version_images=version_images, versions=versions,
+    galleries_of_versions_without_events = []
+    for version in versions:
+        is_hidden_by_filter = chosen_version_id is not None and version['id'] != chosen_version_id
+        images = version_images.get(image_folder_of_version(version['name']), [])
+        if images and not is_hidden_by_filter and version['id'] not in versions_with_gallery_in_an_entry:
+            galleries_of_versions_without_events.append({'name': version['name'], 'images': images})
+
+    return render_template('history/index.html', timeline=timeline, versions=versions,
+                           chosen_version_id=chosen_version_id,
+                           galleries_of_versions_without_events=galleries_of_versions_without_events,
                            version_players_map=version_players_map)
 
 
