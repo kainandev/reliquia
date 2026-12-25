@@ -264,12 +264,21 @@ class PluginReader:
         common_enchantments = [(name.lower(), int(level)) for name, level in
                                re.findall(r'piece\.addUnsafeEnchantment\(Enchantment\.([A-Z_]+),\s*(\d+)\)', armor_body)]
         extra_by_piece = {0: ([], []), 1: ([], []), 2: ([], []), 3: ([], [])}
-        boss_block = re.search(rf'if \(boss == BossType\.{boss_id.upper()}\)\s*\{{(.*?)\n        \}}', armor_body, re.DOTALL)
-        if boss_block:
-            for piece, name, level in re.findall(r'pieces\.get\((\d)\)\.addUnsafeEnchantment\(Enchantment\.([A-Z_]+),\s*(\d+)\)', boss_block.group(1)):
+        # Blocos "if (boss == BossType.X || boss == BossType.Y) { ... }" que valem para este boss.
+        for condition, block in re.findall(r'if \(([^)]*)\)\s*\{(.*?)\n        \}', armor_body, re.DOTALL):
+            if f'BossType.{boss_id.upper()}' not in condition:
+                continue
+            for piece, name, level in re.findall(r'pieces\.get\((\d)\)\.addUnsafeEnchantment\(Enchantment\.([A-Z_]+),\s*(\d+)\)', block):
                 extra_by_piece[int(piece)][0].append((name.lower(), int(level)))
-            for piece, name, level in re.findall(r'customEnchant\(pieces\.get\((\d)\),\s*"(\w+)",\s*(\d+)\)', boss_block.group(1)):
+            for piece, name, level in re.findall(r'customEnchant\(pieces\.get\((\d)\),\s*"(\w+)",\s*(\d+)\)', block):
                 extra_by_piece[int(piece)][1].append((name, int(level)))
+            # Método chamado com as peças (ex.: makeBestArmorOfTheGame): encantamento dele vale nas 4 peças e troca o nível.
+            for method_name in re.findall(r'(\w+)\(pieces\);', block):
+                method = re.search(rf'void {method_name}\(List<ItemStack> pieces\)\s*\{{(.*?)\n    \}}', items_source, re.DOTALL)
+                if method:
+                    for name, level in re.findall(r'piece\.addUnsafeEnchantment\(Enchantment\.([A-Z_]+),\s*(\d+)\)', method.group(1)):
+                        common_enchantments = [(old, lvl) for old, lvl in common_enchantments if old != name.lower()]
+                        common_enchantments.append((name.lower(), int(level)))
         pieces = []
         for slot_index, slot in enumerate(ARMOR_SLOTS):
             item_id = f'{prefix}_{slot}'
@@ -422,8 +431,8 @@ class PluginReader:
         currency = to_plain_text(self.message('economy.coin.name', 'Coin'))
         illusionist_texts = self.message('magic.illusionist', {})
 
-        artifacts, talismans = [], []
-        for name, material in re.findall(r'^\s+([A-Z_]+)\(Material\.([A-Z_]+)', magic_item_source, re.MULTILINE):
+        artifacts, talismans, beast_tamers = [], [], []
+        for name, material in re.findall(r'^\s+([A-Z0-9_]+)\(Material\.([A-Z_]+)', magic_item_source, re.MULTILINE):
             item_id = name.lower()
             is_talisman = item_id.startswith('talisman_')
             prices = (catalog.get('talismans') if is_talisman else catalog.get('artifacts', {})).get(item_id, {})
@@ -435,7 +444,10 @@ class PluginReader:
             shown = self.item(material, name=texts.get('name'), lore=texts.get('lore'), extra_lore=extra_lore,
                               placeholders={'levels': prices.get('xp-cost', 0), 'price': prices.get('price', 0), 'currency': currency})
             shown['price'] = prices.get('price', 0)
-            (talismans if is_talisman else artifacts).append(shown)
+            if item_id.startswith('beast_tamer'):
+                beast_tamers.append(shown)  # Domador de Feras I, II e III: linha de cima do menu (BEAST_TAMER_SLOTS)
+            else:
+                (talismans if is_talisman else artifacts).append(shown)
 
         spells = []
         for name, material in re.findall(r'^\s+([A-Z_]+)\(Material\.([A-Z_]+)', spell_source, re.MULTILINE):
@@ -452,6 +464,9 @@ class PluginReader:
         for position, slot in enumerate(self.java_int_array(menu_source, 'ARTIFACT_SLOTS')):
             if position < len(artifacts):
                 slots[slot] = artifacts[position]
+        for position, slot in enumerate(self.java_int_array(menu_source, 'BEAST_TAMER_SLOTS')):
+            if position < len(beast_tamers):
+                slots[slot] = beast_tamers[position]
         for position, slot in enumerate(self.java_int_array(menu_source, 'TALISMAN_SLOTS')):
             if position < len(talismans):
                 slots[slot] = talismans[position]
@@ -462,7 +477,7 @@ class PluginReader:
             slots[slot] = self.purple_pane()
         slots = [slot or self.gray_pane() for slot in slots]
         return {'title_html': to_html(illusionist_texts.get('title', 'Ilusionista')), 'slots': slots,
-                'artifacts': artifacts, 'talismans': talismans, 'spells': spells}
+                'artifacts': beast_tamers + artifacts, 'talismans': talismans, 'spells': spells}
 
     def rune_table_menu(self):
         """Mesa de runas da Bruxa (RuneTableMenu.java + magic/runes.yml)."""
@@ -577,7 +592,7 @@ class PluginReader:
             for letter in row.ljust(3)[:3]:
                 material = recipe.get('ingredients', {}).get(letter)
                 grid.append(self.item(material) if material and letter != ' ' else None)
-        result_material = 'ender_eye' if 'end' in relative_path else 'lodestone'
+        result_material = str(recipe.get('item', 'barrier')).lower()
         return {'title': title, 'grid': grid, 'result': self.item(result_material, amount=recipe.get('amount', 1))}
 
     def familiars(self):
@@ -591,8 +606,34 @@ class PluginReader:
                 continue
             result.append({'id': kind_id, 'name_html': to_html(self.message(f'familiars.kinds.{kind_id}', kind_id)),
                            'entity': camel_to_snake(entity_class), 'egg': self.item(egg),
-                           'movement': movement.lower(), 'attack': attack.lower()})
+                           'movement': movement.lower(), 'attack': attack.lower(),
+                           'tamer_level': self.familiar_tamer_level(kinds_source, name),
+                           'supports': self.familiar_supports(kinds_source, name)})
         return result
+
+    @staticmethod
+    def familiar_tamer_level(kinds_source, kind_name):
+        """Nível do Domador de Feras que doma o tipo (CompanionKind.tamerLevel(): "case A, B -> 2;", o resto 1)."""
+        method = re.search(r'int tamerLevel\(\)\s*\{(.*?)\n    \}', kinds_source, re.DOTALL)
+        if method:
+            for names, level in re.findall(r'case ([A-Z_, ]+) -> (\d+);', method.group(1)):
+                if kind_name in [name.strip() for name in names.split(',')]:
+                    return int(level)
+        return 1
+
+    def familiar_supports(self, kinds_source, kind_name):
+        """Efeitos que o dono ganha perto do familiar (new Support(PotionEffectType.X, nível) no CompanionKind.java)."""
+        start = re.search(rf'^    {kind_name}\(', kinds_source, re.MULTILINE)
+        if not start:
+            return []
+        next_constant = re.search(r'^    (?:[A-Z_]+\(|//|/\*\*)', kinds_source[start.end():], re.MULTILINE)
+        block = kinds_source[start.end():start.end() + next_constant.start()] if next_constant else kinds_source[start.end():]
+        roman = ['I', 'II', 'III', 'IV', 'V']
+        effects = []
+        for effect, amplifier in re.findall(r'Support\(PotionEffectType\.([A-Z_]+),\s*(\d+)\)', block):
+            effect_name = self.assets.translate(f'effect.minecraft.{effect.lower()}') or effect.lower()
+            effects.append(f'{effect_name} {roman[int(amplifier)]}')
+        return effects
 
     def achievement_rewards(self):
         config = self.read_yaml('achievements.yml')

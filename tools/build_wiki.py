@@ -122,8 +122,9 @@ def main():
         'custom_villagers': plugin.custom_villagers(ItemValues(plugin.read_yaml('prices.yml'), assets.jar)),
         'enchantments': plugin.enchantments(),
         'recipes': [
-            plugin.crafting_recipe('end/craft.yml', 'Olho do Ender'),
-            plugin.crafting_recipe('teleporter/craft.yml', 'Magnetita do teleportador'),
+            plugin.crafting_recipe('crafts/ender_eye.yml', 'Olho do Ender'),
+            plugin.crafting_recipe('crafts/lodestone.yml', 'Magnetita do teleportador'),
+            plugin.crafting_recipe('crafts/enchanted_golden_apple.yml', 'Maçã Dourada Encantada'),
         ],
         'achievements': plugin.achievement_rewards(),
         'guides': plugin.readme_guides(),

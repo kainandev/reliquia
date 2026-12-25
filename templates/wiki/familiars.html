@@ -8,6 +8,7 @@
 {% set attack_names = {'melee': 'Corpo a corpo', 'spark': 'Faísca', 'sting': 'Ferroada', 'tongue': 'Língua', 'slam': 'Pancada', 'snowball': 'Bola de neve', 'none': 'Não ataca', 'natural': 'Do próprio mob', 'bullet': 'Projétil', 'arrow': 'Flecha'} %}
 <h1 class="mc-title fs-3 mb-2">Familiares</h1>
 <p>Mobs domados com o Domador de Feras do <a href="{{ url_for('wiki.mage', slug='ilusionista') }}">Ilusionista</a>. Clique para ver em 3D.</p>
+<p class="small text-mc-muted">O Domador de Feras tem três níveis: o I doma os familiares de nível I, o II doma os de nível I e II, e o III doma todos. Os efeitos valem enquanto você está a até 8 blocos do familiar.</p>
 
 <div class="row g-4">
   <div class="col-md-5 order-md-2">
@@ -23,6 +24,8 @@
               {% if familiar.model %}data-show-model="{{ familiar.model }}" data-viewer="#mob-viewer" data-mob-name="{{ familiar.name_html|striptags }}"{% endif %}>
         {{ slot(familiar.egg) }}
         <span class="flex-grow-1 mc-font">{{ familiar.name_html|safe }}</span>
+        {% if familiar.supports %}<span class="badge text-bg-success">{{ familiar.supports|join(', ') }}</span>{% endif %}
+        <span class="badge text-bg-warning">Domador {{ 'I' * (familiar.tamer_level or 1) }}</span>
         <span class="badge text-bg-dark">{{ movement_names.get(familiar.movement, familiar.movement) }}</span>
         <span class="badge text-bg-secondary">{{ attack_names.get(familiar.attack, familiar.attack) }}</span>
       </button>

@@ -227,46 +227,100 @@ class PluginMenus:
     #  Teleportador
     # ─────────────────────────────────────────
 
-    def teleporter_destination(self, name, owner, is_warp=False, world='Mundo normal', position=(120, 70, -340)):
+    def teleporter_destination(self, name, owner, icon='lodestone', is_warp=False, world='Mundo normal', position=(120, 70, -340),
+                               name_key='teleporters.menu.destination-name', free=False):
         teleporters = self.config.get('teleporters', {})
-        icon = teleporters.get('warp-icon', 'WITHER_SKELETON_SKULL').lower() if is_warp else 'lodestone'
-        level = teleporters.get('warp-min-level' if is_warp else 'min-level', 0)
-        points = teleporters.get('warp-cost-points' if is_warp else 'cost-points', 0)
-        return self.button(icon, 'teleporters.menu.destination-name', 'teleporters.menu.destination-lore',
+        level = 0 if free else teleporters.get('warp-min-level' if is_warp else 'min-level', 0)
+        points = 0 if free else teleporters.get('warp-cost-points' if is_warp else 'cost-points', 0)
+        return self.button(icon, name_key, 'teleporters.menu.destination-lore',
                            {'name': name, 'world': world, 'x': position[0], 'y': position[1], 'z': position[2],
                             'owner': owner, 'level': level, 'points': points})
 
+    @staticmethod
+    def centered_positions(count):
+        """Mesma regra do TeleporterMenu.java: ímpar fica junto no meio; par deixa a casa do meio vazia."""
+        middle = MENU_COLUMNS // 2
+        half = count // 2
+        positions = [middle - offset for offset in range(half, 0, -1)]
+        if count % 2 == 1:
+            positions.append(middle)
+        positions += [middle + offset for offset in range(1, half + 1)]
+        return positions
+
+    def boss_destinations(self, count):
+        """Teleportadores de boss de exemplo, na ordem dos bosses, com o ícone de cada boss (BossType.java)."""
+        icons = dict(self.java_enum_icons('modules/bosses/BossType.java'))
+        boss_files = self.reader.boss_files()
+        story, _ = self.reader.bosses_in_story_order(boss_files)
+        destinations = []
+        for boss_id in story[:count]:
+            boss_file = boss_files[boss_id]
+            destinations.append(self.teleporter_destination(to_plain_text(boss_file.get('name', boss_id)), 'Servidor',
+                                                            icon=icons.get(boss_id, 'lodestone'), is_warp=True,
+                                                            position=(400, 64, 400)))
+        return destinations
+
     def teleporter_menus(self):
-        """As duas abas do teleportador: destinos comuns (spawn e bases dos jogadores) e Locais do servidor (arena)."""
+        """O menu do teleportador numa tela só: locais do servidor, bosses e jogadores, com os botões do dono embaixo."""
         java_file = 'modules/teleporters/TeleporterMenu.java'
-        tab_slot = self.java_slot(java_file, 'TAB_SLOT')
-        warp_icon = self.config.get('teleporters', {}).get('warp-icon', 'WITHER_SKELETON_SKULL').lower()
         here_name = f'Base de {player_token(1)}'
-        active_status = to_plain_text(self.reader.message('teleporters.status-active', 'Ativo'))
+        active_status = to_plain_text(self.reader.message('teleporters.status-active', 'Público'))
+        slots = self.empty_slots(6)
 
-        common = self.empty_slots(6)
-        destinations = [self.teleporter_destination('Spawn', 'Servidor', position=(0, 72, 0))]
-        destinations += [self.teleporter_destination(f'Base de {player_token(number)}', player_token(number),
-                                                     position=(150 * number, 64 + number, -90 * number)) for number in range(2, 6)]
-        destination_slots = [slot for slot in range(45) if slot != tab_slot]
-        for slot, destination in zip(destination_slots, destinations):
-            common[slot] = destination
-        common[tab_slot] = self.button(warp_icon, 'teleporters.menu.warps-name', 'teleporters.menu.warps-lore')
-        common[self.java_slot(java_file, 'RENAME_SLOT')] = self.button('name_tag', 'teleporters.menu.rename-name', 'teleporters.menu.rename-lore')
-        common[self.java_slot(java_file, 'THIS_TELEPORTER_SLOT')] = self.button(
-            'ender_eye', 'teleporters.menu.here-name', 'teleporters.menu.here-lore',
+        server_row = self.java_slot(java_file, 'SERVER_ROW_FIRST_SLOT')
+        server_places = [self.teleporter_destination('Spawn', 'Servidor', icon='nether_star', is_warp=True, position=(0, 72, 0)),
+                         self.teleporter_destination('Mercado', 'Servidor', icon='emerald', is_warp=True, position=(40, 70, 12)),
+                         self.teleporter_destination('Arena', 'Servidor', icon='iron_sword', is_warp=True, position=(300, 80, 300))]
+        for position, destination in zip(self.centered_positions(len(server_places)), server_places):
+            slots[server_row + position] = destination
+
+        boss_row = self.java_slot(java_file, 'BOSS_ROW_FIRST_SLOT')
+        bosses = self.boss_destinations(4)
+        for position, destination in zip(self.centered_positions(len(bosses)), bosses):
+            slots[boss_row + position] = destination
+
+        separator = self.reader.item('black_stained_glass_pane', name='<white> ', show_attributes=False)
+        for first_slot in (self.java_slot(java_file, 'FIRST_SEPARATOR_ROW_FIRST_SLOT'), self.java_slot(java_file, 'SECOND_SEPARATOR_ROW_FIRST_SLOT')):
+            for column in range(MENU_COLUMNS):
+                slots[first_slot + column] = separator
+
+        players_row = self.java_slot(java_file, 'PLAYERS_ROW_FIRST_SLOT')
+        your_base = self.teleporter_destination(here_name, player_token(1), position=(150, 65, -90),
+                                                name_key='teleporters.menu.base-destination-name', free=True)
+        your_base['glint'] = True
+        players = [your_base] + [self.teleporter_destination(f'Base de {player_token(number)}', player_token(number),
+                                                             position=(150 * number, 64 + number, -90 * number)) for number in range(2, 6)]
+        for column, destination in enumerate(players):
+            slots[players_row + column] = destination
+
+        slots[self.java_slot(java_file, 'BASE_SLOT')] = self.button('red_bed', 'teleporters.menu.unmark-base-name', 'teleporters.menu.unmark-base-lore')
+        slots[self.java_slot(java_file, 'BASE_SLOT')]['glint'] = True
+        slots[self.java_slot(java_file, 'RENAME_SLOT')] = self.button('name_tag', 'teleporters.menu.rename-name', 'teleporters.menu.rename-lore')
+        slots[self.java_slot(java_file, 'THIS_TELEPORTER_SLOT')] = self.button(
+            'lodestone', 'teleporters.menu.here-name', 'teleporters.menu.here-lore',
             {'name': here_name, 'owner': player_token(1), 'status': active_status})
-        common[self.java_slot(java_file, 'TOGGLE_SLOT')] = self.button('lime_dye', 'teleporters.menu.deactivate-name', 'teleporters.menu.deactivate-lore')
+        slots[self.java_slot(java_file, 'ICON_SLOT')] = self.button('item_frame', 'teleporters.menu.icon-name', 'teleporters.menu.icon-lore')
+        slots[self.java_slot(java_file, 'TOGGLE_SLOT')] = self.button('lime_dye', 'teleporters.menu.deactivate-name', 'teleporters.menu.deactivate-lore')
+        purple = to_plain_text(self.reader.message('teleporters.beam.colors.purple', 'Roxo'))
+        slots[self.java_slot(java_file, 'BEAM_SLOT')] = self.button('purple_dye', 'teleporters.menu.beam-name', 'teleporters.menu.beam-lore',
+                                                                     {'color': purple})
 
-        warps = self.empty_slots(6)
-        warps[0] = self.teleporter_destination('Arena', 'Servidor', is_warp=True, position=(300, 80, 300))
-        warps[1] = self.teleporter_destination('Praça de encontro', 'Servidor', is_warp=True, position=(12, 72, -20))
-        warps[tab_slot] = self.button('compass', 'teleporters.menu.back-to-destinations')
-        warps[self.java_slot(java_file, 'THIS_TELEPORTER_SLOT')] = common[self.java_slot(java_file, 'THIS_TELEPORTER_SLOT')]
+        return {'common': self.menu('teleporters.menu.title', 6, slots, {'name': here_name}),
+                'beam': self.beam_menu(here_name),
+                'recipe': self.reader.crafting_recipe('crafts/lodestone.yml', 'Magnetita do teleportador')}
 
-        return {'common': self.menu('teleporters.menu.title', 6, common, {'name': here_name}),
-                'warps': self.menu('teleporters.menu.title-warps', 6, warps),
-                'recipe': self.reader.crafting_recipe('teleporter/craft.yml', 'Magnetita do teleportador')}
+    def beam_menu(self, here_name):
+        """Janela da cor do feixe de luz: as 16 cores de tinta e Sem feixe; a cor atual (roxo) brilha."""
+        colors = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
+                  'purple', 'blue', 'brown', 'green', 'red', 'black']  # ordem do DyeColor do jogo
+        slots = self.empty_slots(3)
+        for slot, color in enumerate(colors):
+            item = self.button(f'{color}_dye', f'teleporters.beam.colors.{color}', 'teleporters.beam.color-lore')
+            item['glint'] = color == 'purple'
+            slots[slot] = item
+        slots[self.java_slot('modules/teleporters/TeleporterBeamMenu.java', 'NO_BEAM_SLOT')] = self.button(
+            'barrier', 'teleporters.beam.none-name', 'teleporters.beam.none-lore')
+        return self.menu('teleporters.beam.title', 3, slots, {'name': here_name})
 
     # ─────────────────────────────────────────
     #  Skins
