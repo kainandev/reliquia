@@ -4,7 +4,8 @@ Preço dos vendedores, com a mesma conta do plugin (core/economy/ItemValues.java
 - prices.yml tem o valor (em coins) dos materiais básicos; "same-as" copia o valor de um item para outro.
 - O valor do que se fabrica sai das receitas do jogo (lidas do jar): soma dos ingredientes dividida pelo
   que a receita entrega. Com várias receitas, vale a mais barata. Valor escrito no arquivo sempre vence.
-- Villager VENDE pelo valor arredondado para cima; COMPRA por sell-percent % do valor, arredondado para baixo.
+- Villager VENDE pelo valor arredondado para cima; COMPRA por sell-percent % do valor, arredondado para baixo
+  (ou a % do próprio vendedor em sell-percent-by-villager).
 - Até 128 coins o preço vai em moedas; acima disso em diamante, ouro e ferro.
 """
 import json
@@ -23,7 +24,9 @@ class ItemValues:
 
     def __init__(self, prices_file, minecraft_jar):
         self.jar = minecraft_jar
-        self.sell_percent = max(0, min(100, int(prices_file.get('sell-percent', 25))))
+        self.sell_percent = max(0, min(100, int(prices_file.get('sell-percent', 50))))
+        self.sell_percent_by_villager = {name.lower(): max(0, min(100, int(percent)))
+                                         for name, percent in (prices_file.get('sell-percent-by-villager') or {}).items()}
         self.written_in_file = {name.lower(): float(value) for name, value in (prices_file.get('values') or {}).items()}
         self.same_as = {name.lower(): str(original).lower() for name, original in (prices_file.get('same-as') or {}).items()}
         self.value_by_item = dict(self.written_in_file)
@@ -162,12 +165,19 @@ class ItemValues:
                 return [(biggest, biggest_count), (smaller, smaller_count)]
         return None
 
-    def buy_receipt(self, item, amount):
-        """O que o jogador recebe ao vender <amount> do item para o villager: (material, quantidade) ou None."""
+    def sell_percent_of(self, villager_id):
+        return self.sell_percent_by_villager.get(villager_id.lower(), self.sell_percent)
+
+    def buy_receipt(self, item, amount, sell_percent=None, price_multiplier=1):
+        """
+        O que o jogador recebe ao vender <amount> do item para o villager: (material, quantidade) ou None.
+        Nas lojas de construção é a % do preço que a própria loja cobra (DiscoveryShop.withConstructionReceipt).
+        """
         unit_value = self.value_by_item.get(item)
         if unit_value is None:
             return None
-        paid = math.floor(unit_value * amount * self.sell_percent / 100 + 0.0001)
+        percent = self.sell_percent if sell_percent is None else sell_percent
+        paid = math.floor(unit_value * amount * price_multiplier * percent / 100 + 0.0001)
         if paid < 1:
             return None
         if paid <= MAX_STACK:

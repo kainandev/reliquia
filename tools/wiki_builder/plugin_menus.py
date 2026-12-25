@@ -301,26 +301,12 @@ class PluginMenus:
             {'name': here_name, 'owner': player_token(1), 'status': active_status})
         slots[self.java_slot(java_file, 'ICON_SLOT')] = self.button('item_frame', 'teleporters.menu.icon-name', 'teleporters.menu.icon-lore')
         slots[self.java_slot(java_file, 'TOGGLE_SLOT')] = self.button('lime_dye', 'teleporters.menu.deactivate-name', 'teleporters.menu.deactivate-lore')
-        purple = to_plain_text(self.reader.message('teleporters.beam.colors.purple', 'Roxo'))
-        slots[self.java_slot(java_file, 'BEAM_SLOT')] = self.button('purple_dye', 'teleporters.menu.beam-name', 'teleporters.menu.beam-lore',
-                                                                     {'color': purple})
+        beam_button = self.button('end_crystal', 'teleporters.menu.beam-on-name', 'teleporters.menu.beam-on-lore')
+        beam_button['glint'] = True
+        slots[self.java_slot(java_file, 'BEAM_SLOT')] = beam_button
 
         return {'common': self.menu('teleporters.menu.title', 6, slots, {'name': here_name}),
-                'beam': self.beam_menu(here_name),
                 'recipe': self.reader.crafting_recipe('crafts/lodestone.yml', 'Magnetita do teleportador')}
-
-    def beam_menu(self, here_name):
-        """Janela da cor do feixe de luz: as 16 cores de tinta e Sem feixe; a cor atual (roxo) brilha."""
-        colors = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
-                  'purple', 'blue', 'brown', 'green', 'red', 'black']  # ordem do DyeColor do jogo
-        slots = self.empty_slots(3)
-        for slot, color in enumerate(colors):
-            item = self.button(f'{color}_dye', f'teleporters.beam.colors.{color}', 'teleporters.beam.color-lore')
-            item['glint'] = color == 'purple'
-            slots[slot] = item
-        slots[self.java_slot('modules/teleporters/TeleporterBeamMenu.java', 'NO_BEAM_SLOT')] = self.button(
-            'barrier', 'teleporters.beam.none-name', 'teleporters.beam.none-lore')
-        return self.menu('teleporters.beam.title', 3, slots, {'name': here_name})
 
     # ─────────────────────────────────────────
     #  Skins

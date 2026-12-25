@@ -5,9 +5,11 @@
 
 {% block wiki_content %}
 <h1 class="mc-title fs-3 mb-2">Villagers e receitas</h1>
-<p class="mb-2">Vendedores do servidor. Eles vendem pelo valor do item e compram de você por um quarto dele.</p>
-<p class="mb-3 small text-mc-muted">As <b>lojas de construção</b> (marcadas abaixo) cobram mais caro e só vendem para você o que você já liberou:
-  o básico (pedra, terra, areia, cascalho, vidro, carvalho, pinheiro e bétula) vem liberado; os blocos do Nether e do End liberam ao entrar no Nether e ao chegar ao End;
+<p class="mb-2">Vendedores do servidor. Eles vendem pelo valor do item e compram de você pela metade: se comprar custa 8, vender rende 4.
+  O Câmbio e o Caçador pagam um quarto, porque ouro, ferro e o que cai de mob saem de farm.</p>
+<p class="mb-3 small text-mc-muted">As <b>lojas de construção</b> (marcadas abaixo) só vendem para você o que você já liberou:
+  o básico (pedra, terra, areia, cascalho, vidro e toda a madeira) vem liberado e custa o dobro do valor; o que você liberou sai pelo valor normal, porque achar já deu trabalho.
+  Vender para elas rende a metade do que elas cobram. Os blocos do Nether e do End liberam ao entrar no Nether e ao chegar ao End; os blocos do Nether e do End liberam ao entrar no Nether e ao chegar ao End;
   o resto libera quando você acha o item no mundo (minerando, pegando do chão, fabricando ou tirando da fornalha). O que está trancado aparece esgotado na troca.</p>
 
 <h2 class="mc-section-title fs-5">Vendedores</h2>
@@ -20,7 +22,7 @@
            data-filter-text="{{ (villager.name ~ ' ' ~ (villager.trades|map(attribute='result.name_text')|join(' ')) ~ ' ' ~ (bought|map(attribute='ingredients')|map('first')|map(attribute='name_text')|join(' ')))|lower }}">
     <summary class="mc-window-title d-flex align-items-center gap-2">
       <span class="flex-grow-1">{{ villager.name_html|safe }}</span>
-      {% if villager.is_construction_shop %}<span class="badge text-bg-warning">Loja de construção · {{ villager.price_multiplier }}× o valor</span>{% endif %}
+      {% if villager.is_construction_shop %}<span class="badge text-bg-warning">Loja de construção</span>{% endif %}
       <small class="mc-font text-dark">
         {% if villager.is_bank %}depositar e sacar moedas{% else %}{{ sold|length }} à venda{% if bought %} · compra {{ bought|length }}{% endif %}{% endif %}
       </small>

@@ -526,21 +526,24 @@ class PluginReader:
             stacks.append(self.item(material, amount=amount - first_stack))
         return stacks
 
-    def villager_trades(self, template, item_values, price_multiplier=1):
-        """Trocas escritas à mão ("trades"), as que o villager vende ("sells") e as que ele compra ("buys")."""
+    def villager_trades(self, template, item_values, sell_percent, multiplier_of=lambda material: 1):
+        """
+        Trocas escritas à mão ("trades"), as que o villager vende ("sells") e as que ele compra ("buys").
+        multiplier_of: multiplicador de preço de cada item (lojas de construção: liberado para todos ou precisa liberar).
+        """
         trades = [{'result': self.item_from_text(trade['result']),
                    'ingredients': [self.item_from_text(text) for text in trade['ingredients']]}
                   for trade in template.get('trades') or []]
         for text in template.get('sells') or []:
             material, _, amount = text.partition(':')
             material, amount = material.lower(), int(amount or 1)
-            payment = item_values.sell_price(material, amount, price_multiplier)
+            payment = item_values.sell_price(material, amount, multiplier_of(material))
             if payment:
                 trades.append({'result': self.item(material, amount=amount), 'ingredients': self.payment_items(payment)})
         for text in template.get('buys') or []:
             material, _, amount = text.partition(':')
             material, amount = material.lower(), int(amount or 1)
-            receipt = item_values.buy_receipt(material, amount)
+            receipt = item_values.buy_receipt(material, amount, sell_percent, multiplier_of(material))
             if receipt:
                 trades.append({'result': self.payment_items([receipt])[0], 'ingredients': self.split_in_stacks(material, amount),
                                'is_purchase': True})
@@ -557,13 +560,21 @@ class PluginReader:
         templates.update(self.read_yaml('villager/templates.yml'))
         shop_rules = self.config.get('villagers', {}).get('construction-shops', {})
         construction_shops = set(shop_rules.get('shops', [])) if shop_rules.get('enabled') else set()
-        multiplier = max(1, shop_rules.get('price-multiplier', 1))
+        free_multiplier = max(1, shop_rules.get('price-multiplier', 1))
+        unlocked_multiplier = max(1, shop_rules.get('unlocked-price-multiplier', 1))
+        always_unlocked = [re.compile(re.escape(str(name).upper()).replace(r'\*', '.*')) for name in shop_rules.get('always-unlocked', [])]
+
+        def construction_multiplier(material):
+            is_free = any(pattern.fullmatch(material.upper()) for pattern in always_unlocked)
+            return free_multiplier if is_free else unlocked_multiplier
+
         villagers = []
         for template_id, template in templates.items():
             if not isinstance(template, dict):
                 continue
             is_construction_shop = template_id in construction_shops
-            trades = self.villager_trades(template, item_values, multiplier if is_construction_shop else 1)
+            trades = self.villager_trades(template, item_values, item_values.sell_percent_of(template_id),
+                                          construction_multiplier if is_construction_shop else (lambda material: 1))
             if not trades and not template.get('bank'):
                 continue
             villagers.append({
@@ -573,7 +584,9 @@ class PluginReader:
                 'profession': str(template.get('profession', 'NONE')).lower(),
                 'is_bank': bool(template.get('bank')),
                 'is_construction_shop': is_construction_shop,
-                'price_multiplier': multiplier if is_construction_shop else 1,
+                'price_multiplier': free_multiplier if is_construction_shop else 1,
+                'unlocked_price_multiplier': unlocked_multiplier if is_construction_shop else 1,
+                'sell_percent': item_values.sell_percent_of(template_id),
                 'trades': trades,
             })
         return villagers
@@ -664,7 +677,8 @@ class PluginReader:
         mobs = [{'id': mob, 'name': self.assets.entity_name(mob), 'armored': mob in armored, 'egg': self.item(f'{mob}_spawn_egg')}
                 for mob in config.get('mobs', [])]
         return {'enabled': config.get('enabled', False), 'chance': config.get('chance-percent', 1),
-                'vanish_minutes': config.get('vanish-minutes', 10), 'near_distance': config.get('near-distance', 32),
+                'vanish_minutes': config.get('vanish-minutes', 10), 'max_alive': config.get('max-alive', 8),
+                'min_distance': config.get('min-distance', 128),
                 'rarities': rarities, 'mobs': mobs}
 
     # ─────────────────────────────────────────
