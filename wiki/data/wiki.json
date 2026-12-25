@@ -1,5 +1,5 @@
 {
- "generated_at": "25/12/2026 11:30",
+ "generated_at": "25/12/2026 11:32",
  "plugin_version": "0.4.0",
  "minecraft_version": "26.3",
  "bosses": [
@@ -9498,6 +9498,8 @@
    "name": "Zora, a Alquimista",
    "profession": "cleric",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -10039,6 +10041,8 @@
    "name": "Aurélio, o Antiquário",
    "profession": "cartographer",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -10599,6 +10603,8 @@
    "name": "Banco",
    "profession": "cartographer",
    "is_bank": true,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": []
   },
   {
@@ -10607,6 +10613,8 @@
    "name": "Iara, a Construtora da Praia",
    "profession": "fisherman",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -10628,7 +10636,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -10653,7 +10661,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -10678,7 +10686,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10703,7 +10711,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10728,7 +10736,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10753,7 +10761,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10778,7 +10786,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10803,7 +10811,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10828,7 +10836,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10853,7 +10861,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -10875,7 +10883,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -10897,16 +10905,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 4,
-       "glint": false
-      },
-      {
-       "material": "iron_ingot",
-       "icon": "/static/wiki/icons/iron_ingot.png",
-       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
-       "name_text": "Lingote de Ferro",
-       "lines_html": [],
-       "amount": 16,
+       "amount": 18,
        "glint": false
       }
      ]
@@ -10928,7 +10927,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       },
       {
@@ -10940,7 +10939,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -10962,16 +10961,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 3,
-       "glint": false
-      },
-      {
-       "material": "iron_ingot",
-       "icon": "/static/wiki/icons/iron_ingot.png",
-       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
-       "name_text": "Lingote de Ferro",
-       "lines_html": [],
-       "amount": 16,
+       "amount": 14,
        "glint": false
       }
      ]
@@ -10996,7 +10986,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -11021,7 +11011,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -11046,7 +11036,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -11071,7 +11061,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -11096,7 +11086,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -11121,7 +11111,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11146,7 +11136,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11171,7 +11161,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11196,7 +11186,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11221,7 +11211,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11246,7 +11236,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11271,7 +11261,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 2,
        "glint": false
       }
      ]
@@ -11284,6 +11274,8 @@
    "name": "Bento, o Ferreiro",
    "profession": "weaponsmith",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -11847,6 +11839,8 @@
    "name": "Vendedor de Blocos",
    "profession": "mason",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -11878,6 +11872,8 @@
    "name": "Flora, a Botânica",
    "profession": "farmer",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -11899,7 +11895,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11924,7 +11920,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11949,7 +11945,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11974,7 +11970,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -11999,7 +11995,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12024,7 +12020,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12049,7 +12045,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12074,7 +12070,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12099,7 +12095,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12124,7 +12120,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12149,7 +12145,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12174,7 +12170,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12199,7 +12195,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -12224,7 +12220,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12249,7 +12245,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12274,7 +12270,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12299,7 +12295,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12324,7 +12320,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12349,7 +12345,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12374,7 +12370,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -12399,7 +12395,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12424,7 +12420,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12474,7 +12470,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -12624,7 +12620,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12724,7 +12720,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -12749,7 +12745,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -12774,7 +12770,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12799,7 +12795,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12824,7 +12820,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 11,
        "glint": false
       }
      ]
@@ -12849,7 +12845,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12874,7 +12870,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12899,7 +12895,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -12924,7 +12920,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12949,7 +12945,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -12999,7 +12995,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -13024,7 +13020,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -13049,7 +13045,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -13099,7 +13095,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13124,7 +13120,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -13149,7 +13145,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -13174,7 +13170,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13199,7 +13195,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13224,7 +13220,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13249,7 +13245,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13274,7 +13270,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13299,7 +13295,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13324,7 +13320,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13349,7 +13345,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13374,7 +13370,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13399,7 +13395,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13424,7 +13420,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13449,7 +13445,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -13566,6 +13562,8 @@
    "name": "Seu Dito, o Açougueiro",
    "profession": "butcher",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -14061,6 +14059,8 @@
    "name": "Dona Rosa, a Cozinheira",
    "profession": "butcher",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -14507,6 +14507,8 @@
    "name": "Vesper, o Mercador da Torre Negra",
    "profession": "cleric",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -14746,6 +14748,8 @@
    "name": "Lia, a Decoradora",
    "profession": "shepherd",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -14767,7 +14771,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 24,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 32,
        "glint": false
       }
      ]
@@ -14792,7 +14808,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -14817,7 +14845,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 21,
        "glint": false
       }
      ]
@@ -14842,7 +14870,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -14867,7 +14895,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 10,
+       "amount": 37,
        "glint": false
       }
      ]
@@ -14892,7 +14920,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -14908,6 +14948,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -14942,7 +14991,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -14967,7 +15016,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -14992,7 +15041,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15017,7 +15066,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -15033,6 +15094,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15067,7 +15137,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15092,7 +15162,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -15117,7 +15187,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15142,7 +15212,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -15158,6 +15240,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15192,7 +15283,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15217,7 +15308,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -15242,7 +15333,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15259,27 +15350,21 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       },
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 24,
+       "material": "iron_ingot",
+       "icon": "/static/wiki/icons/iron_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
+       "name_text": "Lingote de Ferro",
+       "lines_html": [],
+       "amount": 12,
        "glint": false
       }
      ]
@@ -15296,27 +15381,21 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       },
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 54,
+       "material": "iron_ingot",
+       "icon": "/static/wiki/icons/iron_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
+       "name_text": "Lingote de Ferro",
+       "lines_html": [],
+       "amount": 27,
        "glint": false
       }
      ]
@@ -15341,7 +15420,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 10,
+       "amount": 37,
        "glint": false
       }
      ]
@@ -15357,6 +15436,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15383,6 +15474,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -15391,7 +15491,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 34,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -15416,7 +15516,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -15432,6 +15544,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15466,7 +15587,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15491,7 +15612,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -15516,7 +15637,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15541,7 +15662,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -15557,6 +15690,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15591,7 +15733,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15616,7 +15758,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -15641,7 +15783,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15666,7 +15808,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -15682,6 +15836,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -15716,7 +15879,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15741,7 +15904,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -15766,7 +15929,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -15791,7 +15954,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 30,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 56,
        "glint": false
       }
      ]
@@ -15808,6 +15983,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -15816,7 +16000,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 40,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -15841,7 +16025,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -15866,7 +16050,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 7,
+       "amount": 28,
        "glint": false
       }
      ]
@@ -15891,7 +16075,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 12,
+       "amount": 46,
        "glint": false
       }
      ]
@@ -15916,7 +16100,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 28,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 48,
        "glint": false
       }
      ]
@@ -15933,6 +16129,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -15941,7 +16146,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 38,
+       "amount": 22,
        "glint": false
       }
      ]
@@ -15966,7 +16171,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 22,
        "glint": false
       }
      ]
@@ -15991,7 +16196,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 7,
+       "amount": 26,
        "glint": false
       }
      ]
@@ -16016,7 +16221,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 11,
+       "amount": 43,
        "glint": false
       }
      ]
@@ -16041,7 +16246,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 30,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 56,
        "glint": false
       }
      ]
@@ -16058,6 +16275,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -16066,7 +16292,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 40,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -16091,7 +16317,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16116,7 +16342,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 7,
+       "amount": 28,
        "glint": false
       }
      ]
@@ -16141,7 +16367,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 12,
+       "amount": 46,
        "glint": false
       }
      ]
@@ -16166,7 +16392,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -16182,6 +16420,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -16216,7 +16463,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16241,7 +16488,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -16266,7 +16513,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -16291,7 +16538,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -16307,6 +16566,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -16341,7 +16609,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16366,7 +16634,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -16391,7 +16659,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -16416,7 +16684,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -16432,6 +16712,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -16466,7 +16755,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16491,7 +16780,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -16516,7 +16805,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -16541,7 +16830,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -16557,6 +16858,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -16591,7 +16901,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16616,7 +16926,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -16641,7 +16951,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -16666,7 +16976,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -16682,6 +17004,15 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -16716,7 +17047,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 23,
        "glint": false
       }
      ]
@@ -16741,7 +17072,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -16766,7 +17097,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 13,
+       "amount": 49,
        "glint": false
       }
      ]
@@ -16791,7 +17122,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 22,
        "glint": false
       }
      ]
@@ -16816,7 +17147,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 10,
        "glint": false
       }
      ]
@@ -16841,7 +17172,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 12,
+       "amount": 48,
        "glint": false
       }
      ]
@@ -16866,7 +17197,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 24,
        "glint": false
       }
      ]
@@ -16891,7 +17222,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -16916,7 +17247,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -16941,7 +17272,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 30,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 55,
        "glint": false
       }
      ]
@@ -16954,6 +17297,8 @@
    "name": "Brasa, o Mercador das Profundezas",
    "profession": "mason",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -17569,6 +17914,8 @@
    "name": "Tito, o Engenheiro",
    "profession": "toolsmith",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -18211,6 +18558,8 @@
    "name": "Câmbio",
    "profession": "cartographer",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -18395,6 +18744,8 @@
    "name": "Vasco, o Explorador",
    "profession": "cartographer",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -18772,6 +19123,8 @@
    "name": "Tião, o Fazendeiro",
    "profession": "farmer",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -19417,6 +19770,8 @@
    "name": "Marés, o Pescador",
    "profession": "fisherman",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -20058,6 +20413,8 @@
    "name": "Otto, o Vidraceiro",
    "profession": "librarian",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -20079,7 +20436,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -20104,7 +20461,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 2,
        "glint": false
       }
      ]
@@ -20121,15 +20478,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       },
       {
@@ -20166,7 +20520,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20191,7 +20545,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20216,7 +20570,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20241,7 +20595,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20266,7 +20620,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20291,7 +20645,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20316,7 +20670,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20341,7 +20695,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20366,7 +20720,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 9,
+       "amount": 34,
        "glint": false
       }
      ]
@@ -20391,7 +20745,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 7,
+       "amount": 26,
        "glint": false
       }
      ]
@@ -20416,7 +20770,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20441,7 +20795,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20466,7 +20820,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20491,7 +20845,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20516,7 +20870,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20541,7 +20895,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20566,7 +20920,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20591,7 +20945,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -20616,7 +20970,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -20641,7 +20995,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 3,
        "glint": false
       }
      ]
@@ -20666,7 +21020,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20691,7 +21045,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -20716,7 +21070,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20741,7 +21095,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20766,7 +21120,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20791,7 +21145,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20816,7 +21170,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20841,7 +21195,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20866,7 +21220,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20891,7 +21245,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20916,7 +21270,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -20941,7 +21295,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 5,
        "glint": false
       }
      ]
@@ -20954,6 +21308,8 @@
    "name": "Kauã, o Caçador",
    "profession": "fletcher",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -21508,6 +21864,8 @@
    "name": "Elias, o Bibliotecário",
    "profession": "librarian",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -21863,6 +22221,8 @@
    "name": "Lumi, a Lampioneira",
    "profession": "librarian",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -21884,7 +22244,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 9,
+       "amount": 36,
        "glint": false
       }
      ]
@@ -21909,7 +22269,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 22,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 21,
        "glint": false
       }
      ]
@@ -21934,7 +22306,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 12,
+       "amount": 46,
        "glint": false
       }
      ]
@@ -21959,7 +22331,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 30,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 55,
        "glint": false
       }
      ]
@@ -21984,7 +22368,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 61,
        "glint": false
       }
      ]
@@ -22009,7 +22405,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 11,
+       "amount": 44,
        "glint": false
       }
      ]
@@ -22026,24 +22422,21 @@
      },
      "ingredients": [
       {
-       "material": "gold_ingot",
-       "icon": "/static/wiki/icons/gold_ingot.png",
-       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
-       "name_text": "Lingote de Ouro",
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
        "lines_html": [],
        "amount": 3,
        "glint": false
       },
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 32,
+       "material": "iron_ingot",
+       "icon": "/static/wiki/icons/iron_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
+       "name_text": "Lingote de Ferro",
+       "lines_html": [],
+       "amount": 16,
        "glint": false
       }
      ]
@@ -22065,16 +22458,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 1,
-       "glint": false
-      },
-      {
-       "material": "iron_ingot",
-       "icon": "/static/wiki/icons/iron_ingot.png",
-       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
-       "name_text": "Lingote de Ferro",
-       "lines_html": [],
-       "amount": 16,
+       "amount": 6,
        "glint": false
       }
      ]
@@ -22096,16 +22480,7 @@
        "name_html": "<span class=\"mc-color-white\">Diamante</span>",
        "name_text": "Diamante",
        "lines_html": [],
-       "amount": 3,
-       "glint": false
-      },
-      {
-       "material": "iron_ingot",
-       "icon": "/static/wiki/icons/iron_ingot.png",
-       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
-       "name_text": "Lingote de Ferro",
-       "lines_html": [],
-       "amount": 16,
+       "amount": 14,
        "glint": false
       }
      ]
@@ -22130,7 +22505,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22147,27 +22522,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
-       "glint": false
-      },
-      {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 2,
        "glint": false
       }
      ]
@@ -22184,27 +22544,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
-       "glint": false
-      },
-      {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 2,
        "glint": false
       }
      ]
@@ -22221,27 +22566,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
-       "glint": false
-      },
-      {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 2,
        "glint": false
       }
      ]
@@ -22258,27 +22588,21 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       },
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 44,
+       "material": "iron_ingot",
+       "icon": "/static/wiki/icons/iron_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ferro</span>",
+       "name_text": "Lingote de Ferro",
+       "lines_html": [],
+       "amount": 22,
        "glint": false
       }
      ]
@@ -22295,6 +22619,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 3,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -22303,7 +22636,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 61,
+       "amount": 52,
        "glint": false
       }
      ]
@@ -22328,7 +22661,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 6,
+       "amount": 22,
        "glint": false
       }
      ]
@@ -22353,7 +22686,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 5,
+       "amount": 18,
        "glint": false
       }
      ]
@@ -22378,7 +22711,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 5,
+       "amount": 20,
        "glint": false
       }
      ]
@@ -22403,7 +22736,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 20,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 13,
        "glint": false
       }
      ]
@@ -22428,7 +22773,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 30,
        "glint": false
       }
      ]
@@ -22441,6 +22786,8 @@
    "name": "Bruno, o Lenhador",
    "profession": "fletcher",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -22462,7 +22809,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22487,7 +22834,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22503,6 +22850,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -22537,7 +22896,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -22562,7 +22921,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22587,7 +22946,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22603,6 +22962,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -22637,7 +23008,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -22662,7 +23033,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22687,7 +23058,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22703,6 +23074,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -22737,7 +23120,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -22762,7 +23145,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22787,7 +23170,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22803,6 +23186,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -22837,7 +23232,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -22862,7 +23257,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22887,7 +23282,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22903,6 +23298,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -22937,7 +23344,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -22962,7 +23369,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -22987,7 +23394,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23003,6 +23410,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -23037,7 +23456,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23062,7 +23481,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23087,7 +23506,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23103,6 +23522,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -23137,7 +23568,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23162,7 +23593,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23187,7 +23618,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23203,6 +23634,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -23237,7 +23680,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23262,7 +23705,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23287,7 +23730,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23303,6 +23746,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -23337,7 +23792,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23362,7 +23817,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23387,7 +23842,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23403,6 +23858,18 @@
       "glint": false
      },
      "ingredients": [
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
+       "glint": false
+      },
       {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
@@ -23437,7 +23904,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23462,7 +23929,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23487,7 +23954,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23512,7 +23979,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23537,7 +24004,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 8,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -23562,7 +24029,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23587,7 +24054,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23612,7 +24079,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -23637,7 +24104,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -23936,6 +24403,8 @@
    "name": "Gusto, o Pedreiro",
    "profession": "mason",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -23957,7 +24426,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -23982,7 +24451,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24007,7 +24476,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 9,
+       "amount": 36,
        "glint": false
       }
      ]
@@ -24032,7 +24501,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24057,7 +24526,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24082,7 +24551,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24107,7 +24576,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24132,7 +24601,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24157,7 +24626,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24182,7 +24651,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 32,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24207,7 +24688,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24232,7 +24713,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24257,7 +24738,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24282,7 +24763,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24307,7 +24788,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24324,15 +24805,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       }
      ]
@@ -24357,7 +24835,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24382,7 +24860,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 25,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 36,
        "glint": false
       }
      ]
@@ -24407,7 +24897,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24432,7 +24922,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24457,7 +24947,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 9,
+       "amount": 36,
        "glint": false
       }
      ]
@@ -24482,7 +24972,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24507,7 +24997,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24532,7 +25022,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24557,7 +25047,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24582,7 +25072,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 16,
+       "amount": 64,
        "glint": false
       }
      ]
@@ -24607,7 +25097,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24632,7 +25122,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24657,7 +25147,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24682,7 +25172,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24707,7 +25197,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24732,7 +25222,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24757,7 +25247,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24782,7 +25272,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24807,7 +25297,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24832,7 +25322,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -24857,7 +25347,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24882,7 +25372,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24907,7 +25397,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24932,7 +25422,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24957,7 +25447,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 4,
+       "amount": 16,
        "glint": false
       }
      ]
@@ -24974,15 +25464,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       }
      ]
@@ -25007,7 +25494,19 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 25,
+       "amount": 64,
+       "glint": false
+      },
+      {
+       "material": "sunflower",
+       "icon": "/static/wiki/icons/sunflower.png",
+       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+       "name_text": "Coin",
+       "lines_html": [
+        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+       ],
+       "amount": 36,
        "glint": false
       }
      ]
@@ -25032,7 +25531,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -25057,7 +25556,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -25082,7 +25581,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 1,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -25304,6 +25803,8 @@
    "name": "Dário, o Minerador",
    "profession": "toolsmith",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -25939,6 +26440,8 @@
    "name": "Melodia, a Musicista",
    "profession": "librarian",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {
@@ -27129,6 +27632,8 @@
    "name": "Nara, a Ceramista",
    "profession": "mason",
    "is_bank": false,
+   "is_construction_shop": true,
+   "price_multiplier": 4,
    "trades": [
     {
      "result": {
@@ -27142,15 +27647,12 @@
      },
      "ingredients": [
       {
-       "material": "sunflower",
-       "icon": "/static/wiki/icons/sunflower.png",
-       "name_html": "<span class=\"mc-color-gold\">Coin</span>",
-       "name_text": "Coin",
-       "lines_html": [
-        "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
-        "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
-       ],
-       "amount": 64,
+       "material": "diamond",
+       "icon": "/static/wiki/icons/diamond.png",
+       "name_html": "<span class=\"mc-color-white\">Diamante</span>",
+       "name_text": "Diamante",
+       "lines_html": [],
+       "amount": 1,
        "glint": false
       }
      ]
@@ -27167,6 +27669,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27175,7 +27686,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27192,6 +27703,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27200,7 +27720,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27225,7 +27745,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27250,7 +27770,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27267,6 +27787,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27275,7 +27804,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27292,6 +27821,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27300,7 +27838,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27325,7 +27863,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27350,7 +27888,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27367,6 +27905,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27375,7 +27922,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27392,6 +27939,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27400,7 +27956,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27425,7 +27981,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27450,7 +28006,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27467,6 +28023,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27475,7 +28040,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27492,6 +28057,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27500,7 +28074,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27525,7 +28099,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27550,7 +28124,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27567,6 +28141,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27575,7 +28158,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 40,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -27592,6 +28175,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27600,7 +28192,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 40,
+       "amount": 32,
        "glint": false
       }
      ]
@@ -27625,7 +28217,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 10,
+       "amount": 37,
        "glint": false
       }
      ]
@@ -27650,7 +28242,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 10,
+       "amount": 37,
        "glint": false
       }
      ]
@@ -27667,6 +28259,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27675,7 +28276,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27692,6 +28293,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27700,7 +28310,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27725,7 +28335,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27750,7 +28360,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27767,6 +28377,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27775,7 +28394,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27792,6 +28411,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27800,7 +28428,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27825,7 +28453,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27850,7 +28478,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27867,6 +28495,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27875,7 +28512,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27892,6 +28529,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27900,7 +28546,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -27925,7 +28571,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27950,7 +28596,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -27967,6 +28613,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -27975,7 +28630,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 3,
        "glint": false
       }
      ]
@@ -27992,6 +28647,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28000,7 +28664,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 3,
        "glint": false
       }
      ]
@@ -28025,7 +28689,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -28050,7 +28714,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -28067,6 +28731,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28075,7 +28748,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 2,
        "glint": false
       }
      ]
@@ -28092,6 +28765,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28100,7 +28782,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 2,
        "glint": false
       }
      ]
@@ -28125,7 +28807,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 7,
        "glint": false
       }
      ]
@@ -28150,7 +28832,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 7,
        "glint": false
       }
      ]
@@ -28167,6 +28849,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28175,7 +28866,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 3,
        "glint": false
       }
      ]
@@ -28192,6 +28883,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28200,7 +28900,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 3,
        "glint": false
       }
      ]
@@ -28225,7 +28925,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -28250,7 +28950,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 2,
+       "amount": 8,
        "glint": false
       }
      ]
@@ -28267,6 +28967,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28275,7 +28984,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28292,6 +29001,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28300,7 +29018,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28325,7 +29043,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28350,7 +29068,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28367,6 +29085,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28375,7 +29102,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28392,6 +29119,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28400,7 +29136,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28425,7 +29161,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28450,7 +29186,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28467,6 +29203,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28475,7 +29220,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28492,6 +29237,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28500,7 +29254,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28525,7 +29279,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28550,7 +29304,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28567,6 +29321,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28575,7 +29338,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28592,6 +29355,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28600,7 +29372,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28625,7 +29397,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28650,7 +29422,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28667,6 +29439,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28675,7 +29456,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28692,6 +29473,15 @@
      },
      "ingredients": [
       {
+       "material": "gold_ingot",
+       "icon": "/static/wiki/icons/gold_ingot.png",
+       "name_html": "<span class=\"mc-color-white\">Lingote de Ouro</span>",
+       "name_text": "Lingote de Ouro",
+       "lines_html": [],
+       "amount": 2,
+       "glint": false
+      },
+      {
        "material": "sunflower",
        "icon": "/static/wiki/icons/sunflower.png",
        "name_html": "<span class=\"mc-color-gold\">Coin</span>",
@@ -28700,7 +29490,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 33,
+       "amount": 4,
        "glint": false
       }
      ]
@@ -28725,7 +29515,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28750,7 +29540,7 @@
         "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
         "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
        ],
-       "amount": 3,
+       "amount": 9,
        "glint": false
       }
      ]
@@ -28763,6 +29553,8 @@
    "name": "Rufo, o Domador",
    "profession": "leatherworker",
    "is_bank": false,
+   "is_construction_shop": false,
+   "price_multiplier": 1,
    "trades": [
     {
      "result": {

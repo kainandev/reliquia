@@ -130,12 +130,15 @@ class ItemValues:
         return {'coin': 1, 'iron_ingot': self.whole_value('iron_ingot', 8),
                 'gold_ingot': self.whole_value('gold_ingot', 64), 'diamond': self.whole_value('diamond', 256)}
 
-    def sell_price(self, item, amount):
-        """Quanto o jogador paga por <amount> do item: [(material, quantidade)] com até 2 itens, ou None."""
+    def sell_price(self, item, amount, price_multiplier=1):
+        """
+        Quanto o jogador paga por <amount> do item: [(material, quantidade)] com até 2 itens, ou None.
+        price_multiplier: as lojas de construção cobram o valor vezes este número (VillagerTemplates.sellTrade).
+        """
         unit_value = self.value_by_item.get(item)
         if unit_value is None:
             return None
-        return self.payment(max(1, math.ceil(unit_value * amount - 0.0001)), item)
+        return self.payment(max(1, math.ceil(unit_value * amount * price_multiplier - 0.0001)), item)
 
     def payment(self, price, item_being_sold):
         value = self.denominations()

@@ -526,7 +526,7 @@ class PluginReader:
             stacks.append(self.item(material, amount=amount - first_stack))
         return stacks
 
-    def villager_trades(self, template, item_values):
+    def villager_trades(self, template, item_values, price_multiplier=1):
         """Trocas escritas à mão ("trades"), as que o villager vende ("sells") e as que ele compra ("buys")."""
         trades = [{'result': self.item_from_text(trade['result']),
                    'ingredients': [self.item_from_text(text) for text in trade['ingredients']]}
@@ -534,7 +534,7 @@ class PluginReader:
         for text in template.get('sells') or []:
             material, _, amount = text.partition(':')
             material, amount = material.lower(), int(amount or 1)
-            payment = item_values.sell_price(material, amount)
+            payment = item_values.sell_price(material, amount, price_multiplier)
             if payment:
                 trades.append({'result': self.item(material, amount=amount), 'ingredients': self.payment_items(payment)})
         for text in template.get('buys') or []:
@@ -555,11 +555,15 @@ class PluginReader:
         templates = {file_name[:-4]: self.read_yaml(f'villager/ready/{file_name}')
                      for file_name in sorted(os.listdir(ready_folder)) if file_name.endswith('.yml')}
         templates.update(self.read_yaml('villager/templates.yml'))
+        shop_rules = self.config.get('villagers', {}).get('construction-shops', {})
+        construction_shops = set(shop_rules.get('shops', [])) if shop_rules.get('enabled') else set()
+        multiplier = max(1, shop_rules.get('price-multiplier', 1))
         villagers = []
         for template_id, template in templates.items():
             if not isinstance(template, dict):
                 continue
-            trades = self.villager_trades(template, item_values)
+            is_construction_shop = template_id in construction_shops
+            trades = self.villager_trades(template, item_values, multiplier if is_construction_shop else 1)
             if not trades and not template.get('bank'):
                 continue
             villagers.append({
@@ -568,6 +572,8 @@ class PluginReader:
                 'name': to_plain_text(template.get('name', template_id)),
                 'profession': str(template.get('profession', 'NONE')).lower(),
                 'is_bank': bool(template.get('bank')),
+                'is_construction_shop': is_construction_shop,
+                'price_multiplier': multiplier if is_construction_shop else 1,
                 'trades': trades,
             })
         return villagers
