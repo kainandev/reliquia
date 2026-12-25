@@ -582,6 +582,86 @@ class PluginReader:
         return result
 
     # ─────────────────────────────────────────
+    #  Bosses selvagens (bosses.wild no config.yml e WildBossGear.java)
+    # ─────────────────────────────────────────
+
+    def wild_boss_best_enchantments(self):
+        """Encantamentos do lendário por tipo de peça, lidos de WildBossGear.bestEnchantments()."""
+        source = self.read_java('modules/bosses/wild/WildBossGear.java')
+        body = re.search(r'private static ItemStack bestEnchantments\(ItemStack item\)\s*\{(.*?)\n    \}', source, re.DOTALL).group(1)
+        enchant = r'addUnsafeEnchantment\(Enchantment\.([A-Z_]+),\s*(\d+)\)'
+        first_branch = body.find('if (')
+        every_piece = [(name.lower(), int(level)) for name, level in re.findall(enchant, body[:first_branch])]
+        by_suffix = {}
+        armor_common = []
+        for suffix, branch in re.findall(r'name\.endsWith\("_([A-Z]+)"\)\)\s*\{(.*?)\}', body, re.DOTALL):
+            by_suffix[suffix.lower()] = [(name.lower(), int(level)) for name, level in re.findall(enchant, branch)]
+        armor_block = re.search(r'\} else \{(.*?)if \(name\.endsWith\("_HELMET"\)\)', body, re.DOTALL)
+        if armor_block:
+            armor_common = [(name.lower(), int(level)) for name, level in re.findall(enchant, armor_block.group(1))]
+        return every_piece, armor_common, by_suffix
+
+    def wild_boss_gear(self, rarity):
+        """Peças de exemplo que cada raridade veste e deixa cair."""
+        parts = ['helmet', 'chestplate', 'leggings', 'boots', 'sword', 'pickaxe', 'axe']
+        if rarity == 'legendary':
+            every_piece, armor_common, by_suffix = self.wild_boss_best_enchantments()
+            gear = []
+            for part in parts:
+                extra = by_suffix.get(part, [])
+                is_armor = part in ('helmet', 'chestplate', 'leggings', 'boots')
+                gear.append(self.item(f'netherite_{part}', enchantments=every_piece + (armor_common if is_armor else []) + extra))
+            return gear
+        prefixes = ['copper', 'iron'] if rarity == 'common' else ['diamond']
+        gear = []
+        for prefix in prefixes:
+            for part in parts:
+                shown = self.item(f'{prefix}_{part}')
+                shown['glint'] = True  # sai encantado como na mesa de encantamento
+                gear.append(shown)
+        return gear
+
+    def wild_bosses(self):
+        config = self.config.get('bosses', {}).get('wild', {})
+        currency = to_plain_text(self.message('economy.coin.name', 'Coin'))
+        rare_chance = config.get('rare-chance-percent', 25)
+        legendary_chance = config.get('legendary-chance-percent', 5)
+        chances = {'common': max(0, 100 - rare_chance - legendary_chance), 'rare': rare_chance, 'legendary': legendary_chance}
+        colors = {'common': 'gray', 'rare': 'aqua', 'legendary': 'gold'}  # WildBossRarity.java
+        book_rarities = {'common': [], 'rare': ['rare'], 'legendary': ['epic', 'legendary']}  # WildBosses.customEnchantBook()
+        enchant_levels = {'common': 'encantamento de mesa fraco (10 níveis)', 'rare': 'encantamento de mesa forte (30 níveis)',
+                          'legendary': 'os melhores encantamentos normais'}
+        rarities = []
+        for rarity in ('common', 'rare', 'legendary'):
+            numbers = config.get(rarity, {})
+            rarities.append({
+                'id': rarity,
+                'color': colors[rarity],
+                'name_html': to_html(self.message(f'bosses.wild.names.{rarity}', rarity).replace('<mob>', '')),
+                'chance': chances[rarity],
+                'health': numbers.get('health-multiplier', 1),
+                'damage': numbers.get('damage-multiplier', 1),
+                'speed': numbers.get('speed-multiplier', 1),
+                'both_buffs': rarity != 'common',
+                'mount_chance': numbers.get('mount-chance-percent', 0),
+                'experience': numbers.get('experience', 0),
+                'coins': numbers.get('coins', 0),
+                'currency': currency,
+                'gear_drops': numbers.get('gear-drops', 0),
+                'book_chance': numbers.get('book-chance-percent', 0),
+                'book_rarities_html': [to_html(self.message(f'enchantments.rarity.{book}', book)) for book in book_rarities[rarity]],
+                'enchant_level': enchant_levels[rarity],
+                'gear': self.wild_boss_gear(rarity),
+                'coin': self.item_from_text(f"COIN:{min(64, max(1, numbers.get('coins', 1)))}"),
+            })
+        armored = {'zombie', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'zombie_villager'}
+        mobs = [{'id': mob, 'name': self.assets.entity_name(mob), 'armored': mob in armored, 'egg': self.item(f'{mob}_spawn_egg')}
+                for mob in config.get('mobs', [])]
+        return {'enabled': config.get('enabled', False), 'chance': config.get('chance-percent', 1),
+                'vanish_minutes': config.get('vanish-minutes', 10), 'near_distance': config.get('near-distance', 32),
+                'rarities': rarities, 'mobs': mobs}
+
+    # ─────────────────────────────────────────
     #  Receitas, familiares e conquistas
     # ─────────────────────────────────────────
 

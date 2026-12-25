@@ -1,0 +1,85 @@
+{% extends "wiki/layout.html" %}
+{% from "wiki/_macros.html" import slot %}
+{% block title %}Bosses comuns | Wiki {{ site.server_name or 'Relíquia' }}{% endblock %}
+{% block breadcrumb %}<li class="breadcrumb-item active">Bosses comuns</li>{% endblock %}
+
+{% block wiki_content %}
+{% set wild = wiki.wild_bosses %}
+{% set card_colors = {'common': 'mc-card-dark', 'rare': 'mc-card-teal', 'legendary': 'mc-card-orange'} %}
+<h1 class="mc-title fs-3 mb-2">Bosses comuns</h1>
+<p>Andando pelo mundo, às vezes você encontra um mob <b>brilhando</b>: é um boss selvagem, uma versão bem mais forte de um mob comum.
+  Cada mob que nasce sozinho no mundo (noite, escuro, bicho no campo) tem <b>{{ wild.chance }}%</b> de chance de virar um.
+  Ovo, gerador de monstros e comando nunca viram.</p>
+<p class="small text-mc-muted">Se nenhum jogador chegar a {{ wild.near_distance }} blocos dele em {{ wild.vanish_minutes }} minutos, ele some.
+  Nada do que ele deixa é indestrutível: é um mob forte, não um boss de arena.</p>
+
+<h2 class="mc-section-title fs-5">Raridades</h2>
+<div class="row g-4">
+  {% for rarity in wild.rarities %}
+  <div class="col-12">
+    <div class="mc-card {{ card_colors[rarity.id] }} p-3">
+      <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+        <h3 class="mc-font fs-5 mb-0">{{ rarity.name_html|safe }}</h3>
+        <span class="badge text-bg-dark">{{ rarity.chance }}% dos bosses selvagens</span>
+        <span class="badge text-bg-secondary">Brilho {{ {'gray': 'cinza', 'aqua': 'azul', 'gold': 'laranja'}[rarity.color] }}</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-5">
+          <h4 class="fs-6 mc-font">Força</h4>
+          <ul class="small mb-2">
+            <li>Vida × {{ rarity.health }}</li>
+            {% if rarity.both_buffs %}
+            <li>Dano × {{ rarity.damage }} e velocidade × {{ rarity.speed }}</li>
+            {% else %}
+            <li>Dano × {{ rarity.damage }} <b>ou</b> velocidade × {{ rarity.speed }} (sorteado)</li>
+            {% endif %}
+            <li>Zumbis e esqueletos vêm de armadura e arma, com {{ rarity.enchant_level }}</li>
+            {% if rarity.mount_chance %}<li>{{ rarity.mount_chance }}% de chance de vir montado num cavalo zumbi ou esqueleto</li>{% endif %}
+          </ul>
+          <h4 class="fs-6 mc-font">Prêmio (morto por um jogador)</h4>
+          <ul class="small mb-0">
+            <li>{{ rarity.gear_drops }} {{ 'peça sorteada' if rarity.gear_drops == 1 else 'peças sorteadas' }} entre as de baixo, {{ rarity.enchant_level }}</li>
+            <li class="d-flex align-items-center gap-2">{{ slot(rarity.coin) }} {{ rarity.coins }} {{ rarity.currency }}</li>
+            <li>{{ rarity.experience }} de experiência a mais</li>
+            {% if rarity.book_chance %}
+            <li>{{ rarity.book_chance }}% de chance de um <a href="{{ url_for('wiki.enchantments') }}">livro de encantamento especial</a>
+              {% for book in rarity.book_rarities_html %}{{ book|safe }}{{ ' ou ' if not loop.last }}{% endfor %}</li>
+            {% else %}
+            <li>Sem livro especial</li>
+            {% endif %}
+            <li>E o que o mob normal já deixa cair</li>
+          </ul>
+        </div>
+        <div class="col-md-7">
+          <h4 class="fs-6 mc-font">Peças que ele veste e pode deixar cair</h4>
+          <div class="d-flex flex-wrap gap-1">{% for item in rarity.gear %}{{ slot(item) }}{% endfor %}</div>
+          {% if rarity.id != 'legendary' %}<p class="small text-mc-muted mt-2 mb-0">Os encantamentos são sorteados como na mesa de encantamento.</p>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="mc-section-title fs-5">Quem pode virar boss selvagem</h2>
+<div class="row g-4">
+  <div class="col-md-5 order-md-2">
+    <div class="mc-card mc-card-teal mc-infobox position-sticky" style="top: 80px">
+      <div class="mc-infobox-header"><h2 class="mc-infobox-title" id="mob-viewer-title">{{ wild.mobs[0].name if wild.mobs else '' }}</h2></div>
+      <div class="mc-model-viewer" id="mob-viewer" data-model="{{ wild.mobs[0].model if wild.mobs else '' }}"><span class="mc-model-hint">Arraste para girar</span></div>
+    </div>
+  </div>
+  <div class="col-md-7 order-md-1">
+    <div class="list-group">
+      {% for mob in wild.mobs %}
+      <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-3 bg-transparent text-light border-secondary {{ 'active' if loop.first }}"
+              {% if mob.model %}data-show-model="{{ mob.model }}" data-viewer="#mob-viewer" data-mob-name="{{ mob.name }}"{% endif %}>
+        {{ slot(mob.egg) }}
+        <span class="flex-grow-1 mc-font">{{ mob.name }}</span>
+        <span class="badge {{ 'text-bg-warning' if mob.armored else 'text-bg-secondary' }}">{{ 'Com armadura' if mob.armored else 'Sem armadura' }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

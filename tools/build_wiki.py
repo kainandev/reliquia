@@ -106,6 +106,10 @@ def main():
     for familiar in familiars:
         familiar['model'] = models.model_url(familiar['entity'])
     knight_horse_model = models.model_url('skeleton_horse')
+    print('Lendo bosses selvagens...')
+    wild_bosses = plugin.wild_bosses()
+    for mob in wild_bosses['mobs']:
+        mob['model'] = models.model_url(mob['id'])
 
     data = {
         'generated_at': datetime.now().strftime('%d/%m/%Y %H:%M'),
@@ -119,6 +123,7 @@ def main():
         'evoker': evoker,
         'mobs': sorted(mobs, key=lambda mob: mob['name']),
         'familiars': familiars,
+        'wild_bosses': wild_bosses,
         'custom_villagers': plugin.custom_villagers(ItemValues(plugin.read_yaml('prices.yml'), assets.jar)),
         'enchantments': plugin.enchantments(),
         'recipes': [

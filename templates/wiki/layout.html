@@ -28,6 +28,8 @@
         </a>
         {% endfor %}
 
+        <a href="{{ url_for('wiki.wild_bosses') }}" class="{{ 'active' if request.endpoint == 'wiki.wild_bosses' }}"><img src="/static/wiki/icons/iron_sword.png" alt="">Bosses comuns</a>
+
         <div class="wiki-sidebar-group">Magos</div>
         {% for mage in wiki_mages %}
         <a href="{{ url_for('wiki.mage', slug=mage.slug) }}" class="{{ 'active' if request.view_args and request.view_args.get('slug') == mage.slug }}">

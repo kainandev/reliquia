@@ -1,5 +1,5 @@
 {
- "generated_at": "25/12/2026 10:59",
+ "generated_at": "25/12/2026 11:13",
  "plugin_version": "0.3.0",
  "minecraft_version": "26.3",
  "bosses": [
@@ -8814,6 +8814,683 @@
    "model": "/static/wiki/models/shulker.json"
   }
  ],
+ "wild_bosses": {
+  "enabled": true,
+  "chance": 1,
+  "vanish_minutes": 10,
+  "near_distance": 32,
+  "rarities": [
+   {
+    "id": "common",
+    "color": "gray",
+    "name_html": "<span class=\"mc-color-gray\">[Comum] </span>",
+    "chance": 70,
+    "health": 2,
+    "damage": 1.5,
+    "speed": 1.25,
+    "both_buffs": false,
+    "mount_chance": 30,
+    "experience": 50,
+    "coins": 30,
+    "currency": "Coin",
+    "gear_drops": 1,
+    "book_chance": 0,
+    "book_rarities_html": [],
+    "enchant_level": "encantamento de mesa fraco (10 níveis)",
+    "gear": [
+     {
+      "material": "copper_helmet",
+      "icon": "/static/wiki/icons/copper_helmet.png",
+      "name_html": "<span class=\"mc-color-white\">Capacete de Cobre</span>",
+      "name_text": "Capacete de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_chestplate",
+      "icon": "/static/wiki/icons/copper_chestplate.png",
+      "name_html": "<span class=\"mc-color-white\">Peitoral de Cobre</span>",
+      "name_text": "Peitoral de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_leggings",
+      "icon": "/static/wiki/icons/copper_leggings.png",
+      "name_html": "<span class=\"mc-color-white\">Calças de Cobre</span>",
+      "name_text": "Calças de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_boots",
+      "icon": "/static/wiki/icons/copper_boots.png",
+      "name_html": "<span class=\"mc-color-white\">Botas de Cobre</span>",
+      "name_text": "Botas de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_sword",
+      "icon": "/static/wiki/icons/copper_sword.png",
+      "name_html": "<span class=\"mc-color-white\">Espada de Cobre</span>",
+      "name_text": "Espada de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_pickaxe",
+      "icon": "/static/wiki/icons/copper_pickaxe.png",
+      "name_html": "<span class=\"mc-color-white\">Picareta de Cobre</span>",
+      "name_text": "Picareta de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "copper_axe",
+      "icon": "/static/wiki/icons/copper_axe.png",
+      "name_html": "<span class=\"mc-color-white\">Machado de Cobre</span>",
+      "name_text": "Machado de Cobre",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_helmet",
+      "icon": "/static/wiki/icons/iron_helmet.png",
+      "name_html": "<span class=\"mc-color-white\">Capacete de Ferro</span>",
+      "name_text": "Capacete de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na cabeça:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_chestplate",
+      "icon": "/static/wiki/icons/iron_chestplate.png",
+      "name_html": "<span class=\"mc-color-white\">Peitoral de Ferro</span>",
+      "name_text": "Peitoral de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">No peito:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +6</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_leggings",
+      "icon": "/static/wiki/icons/iron_leggings.png",
+      "name_html": "<span class=\"mc-color-white\">Calças de Ferro</span>",
+      "name_text": "Calças de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Nas pernas:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +5</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_boots",
+      "icon": "/static/wiki/icons/iron_boots.png",
+      "name_html": "<span class=\"mc-color-white\">Botas de Ferro</span>",
+      "name_text": "Botas de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Nos pés:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_sword",
+      "icon": "/static/wiki/icons/iron_sword.png",
+      "name_html": "<span class=\"mc-color-white\">Espada de Ferro</span>",
+      "name_text": "Espada de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 6</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 1,6</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_pickaxe",
+      "icon": "/static/wiki/icons/iron_pickaxe.png",
+      "name_html": "<span class=\"mc-color-white\">Picareta de Ferro</span>",
+      "name_text": "Picareta de Ferro",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "iron_axe",
+      "icon": "/static/wiki/icons/iron_axe.png",
+      "name_html": "<span class=\"mc-color-white\">Machado de Ferro</span>",
+      "name_text": "Machado de Ferro",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 9</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 0,9</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     }
+    ],
+    "coin": {
+     "material": "sunflower",
+     "icon": "/static/wiki/icons/sunflower.png",
+     "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+     "name_text": "Coin",
+     "lines_html": [
+      "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+      "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+     ],
+     "amount": 30,
+     "glint": false
+    }
+   },
+   {
+    "id": "rare",
+    "color": "aqua",
+    "name_html": "<span class=\"mc-color-aqua\">[Raro] </span>",
+    "chance": 25,
+    "health": 4,
+    "damage": 2,
+    "speed": 1.3,
+    "both_buffs": true,
+    "mount_chance": 0,
+    "experience": 200,
+    "coins": 150,
+    "currency": "Coin",
+    "gear_drops": 1,
+    "book_chance": 50,
+    "book_rarities_html": [
+     "<span class=\"mc-color-blue\">Raro</span>"
+    ],
+    "enchant_level": "encantamento de mesa forte (30 níveis)",
+    "gear": [
+     {
+      "material": "diamond_helmet",
+      "icon": "/static/wiki/icons/diamond_helmet.png",
+      "name_html": "<span class=\"mc-color-white\">Capacete de Diamante</span>",
+      "name_text": "Capacete de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na cabeça:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +3</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_chestplate",
+      "icon": "/static/wiki/icons/diamond_chestplate.png",
+      "name_html": "<span class=\"mc-color-white\">Peitoral de Diamante</span>",
+      "name_text": "Peitoral de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">No peito:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +8</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_leggings",
+      "icon": "/static/wiki/icons/diamond_leggings.png",
+      "name_html": "<span class=\"mc-color-white\">Calças de Diamante</span>",
+      "name_text": "Calças de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Nas pernas:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +6</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_boots",
+      "icon": "/static/wiki/icons/diamond_boots.png",
+      "name_html": "<span class=\"mc-color-white\">Botas de Diamante</span>",
+      "name_text": "Botas de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Nos pés:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +3</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +2</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_sword",
+      "icon": "/static/wiki/icons/diamond_sword.png",
+      "name_html": "<span class=\"mc-color-white\">Espada de Diamante</span>",
+      "name_text": "Espada de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 7</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 1,6</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_pickaxe",
+      "icon": "/static/wiki/icons/diamond_pickaxe.png",
+      "name_html": "<span class=\"mc-color-white\">Picareta de Diamante</span>",
+      "name_text": "Picareta de Diamante",
+      "lines_html": [],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "diamond_axe",
+      "icon": "/static/wiki/icons/diamond_axe.png",
+      "name_html": "<span class=\"mc-color-white\">Machado de Diamante</span>",
+      "name_text": "Machado de Diamante",
+      "lines_html": [
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 9</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 1</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     }
+    ],
+    "coin": {
+     "material": "sunflower",
+     "icon": "/static/wiki/icons/sunflower.png",
+     "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+     "name_text": "Coin",
+     "lines_html": [
+      "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+      "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+     ],
+     "amount": 64,
+     "glint": false
+    }
+   },
+   {
+    "id": "legendary",
+    "color": "gold",
+    "name_html": "<span class=\"mc-color-gold mc-bold\">[Lendário]</span><span class=\"mc-color-gold\"> </span>",
+    "chance": 5,
+    "health": 8,
+    "damage": 3,
+    "speed": 1.4,
+    "both_buffs": true,
+    "mount_chance": 0,
+    "experience": 800,
+    "coins": 600,
+    "currency": "Coin",
+    "gear_drops": 2,
+    "book_chance": 100,
+    "book_rarities_html": [
+     "<span class=\"mc-color-light_purple\">Épico</span>",
+     "<span class=\"mc-color-gold\">Lendário</span>"
+    ],
+    "enchant_level": "os melhores encantamentos normais",
+    "gear": [
+     {
+      "material": "netherite_helmet",
+      "icon": "/static/wiki/icons/netherite_helmet.png",
+      "name_html": "<span class=\"mc-color-aqua\">Capacete de Netherita</span>",
+      "name_text": "Capacete de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Proteção IV</span>",
+       "<span class=\"mc-color-gray\">Respiração III</span>",
+       "<span class=\"mc-color-gray\">Afinidade Aquática</span>",
+       "",
+       "<span class=\"mc-color-gray\">Na cabeça:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +3</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +3</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_chestplate",
+      "icon": "/static/wiki/icons/netherite_chestplate.png",
+      "name_html": "<span class=\"mc-color-aqua\">Peitoral de Netherita</span>",
+      "name_text": "Peitoral de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Proteção IV</span>",
+       "<span class=\"mc-color-gray\">Espinhos III</span>",
+       "",
+       "<span class=\"mc-color-gray\">No peito:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +8</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +3</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_leggings",
+      "icon": "/static/wiki/icons/netherite_leggings.png",
+      "name_html": "<span class=\"mc-color-aqua\">Calças de Netherita</span>",
+      "name_text": "Calças de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Proteção IV</span>",
+       "<span class=\"mc-color-gray\">Passos Furtivos III</span>",
+       "",
+       "<span class=\"mc-color-gray\">Nas pernas:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +6</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +3</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_boots",
+      "icon": "/static/wiki/icons/netherite_boots.png",
+      "name_html": "<span class=\"mc-color-aqua\">Botas de Netherita</span>",
+      "name_text": "Botas de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Proteção IV</span>",
+       "<span class=\"mc-color-gray\">Peso-Pena IV</span>",
+       "<span class=\"mc-color-gray\">Passos Profundos III</span>",
+       "",
+       "<span class=\"mc-color-gray\">Nos pés:</span>",
+       "<span class=\"mc-color-blue\"> Armadura: +3</span>",
+       "<span class=\"mc-color-blue\"> Resistência da Armadura: +3</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_sword",
+      "icon": "/static/wiki/icons/netherite_sword.png",
+      "name_html": "<span class=\"mc-color-aqua\">Espada de Netherita</span>",
+      "name_text": "Espada de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Afiação V</span>",
+       "<span class=\"mc-color-gray\">Saque III</span>",
+       "<span class=\"mc-color-gray\">Aspecto Flamejante II</span>",
+       "<span class=\"mc-color-gray\">Alcance III</span>",
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 8</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 1,6</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_pickaxe",
+      "icon": "/static/wiki/icons/netherite_pickaxe.png",
+      "name_html": "<span class=\"mc-color-aqua\">Picareta de Netherita</span>",
+      "name_text": "Picareta de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Eficiência V</span>",
+       "<span class=\"mc-color-gray\">Fortuna III</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     },
+     {
+      "material": "netherite_axe",
+      "icon": "/static/wiki/icons/netherite_axe.png",
+      "name_html": "<span class=\"mc-color-aqua\">Machado de Netherita</span>",
+      "name_text": "Machado de Netherita",
+      "lines_html": [
+       "<span class=\"mc-color-gray\">Inquebrável III</span>",
+       "<span class=\"mc-color-gray\">Remendo</span>",
+       "<span class=\"mc-color-gray\">Eficiência V</span>",
+       "<span class=\"mc-color-gray\">Afiação V</span>",
+       "",
+       "<span class=\"mc-color-gray\">Na mão principal:</span>",
+       "<span class=\"mc-color-dark_green\"> Dano de Ataque: 10</span>",
+       "<span class=\"mc-color-dark_green\"> Velocidade de Ataque: 1</span>"
+      ],
+      "amount": 1,
+      "glint": true
+     }
+    ],
+    "coin": {
+     "material": "sunflower",
+     "icon": "/static/wiki/icons/sunflower.png",
+     "name_html": "<span class=\"mc-color-gold\">Coin</span>",
+     "name_text": "Coin",
+     "lines_html": [
+      "<span class=\"mc-color-gray\">Moeda do servidor.</span>",
+      "<span class=\"mc-color-gray\">/depositar guarda no banco.</span>"
+     ],
+     "amount": 64,
+     "glint": false
+    }
+   }
+  ],
+  "mobs": [
+   {
+    "id": "zombie",
+    "name": "Zumbi",
+    "armored": true,
+    "egg": {
+     "material": "zombie_spawn_egg",
+     "icon": "/static/wiki/icons/zombie_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Zumbi</span>",
+     "name_text": "Ovo Gerador de Zumbi",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/zombie.json"
+   },
+   {
+    "id": "husk",
+    "name": "Cascoso",
+    "armored": true,
+    "egg": {
+     "material": "husk_spawn_egg",
+     "icon": "/static/wiki/icons/husk_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Cascoso</span>",
+     "name_text": "Ovo Gerador de Cascoso",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/husk.json"
+   },
+   {
+    "id": "drowned",
+    "name": "Afogado",
+    "armored": true,
+    "egg": {
+     "material": "drowned_spawn_egg",
+     "icon": "/static/wiki/icons/drowned_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Afogado</span>",
+     "name_text": "Ovo Gerador de Afogado",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/drowned.json"
+   },
+   {
+    "id": "skeleton",
+    "name": "Esqueleto",
+    "armored": true,
+    "egg": {
+     "material": "skeleton_spawn_egg",
+     "icon": "/static/wiki/icons/skeleton_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Esqueleto</span>",
+     "name_text": "Ovo Gerador de Esqueleto",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/skeleton.json"
+   },
+   {
+    "id": "stray",
+    "name": "Errante",
+    "armored": true,
+    "egg": {
+     "material": "stray_spawn_egg",
+     "icon": "/static/wiki/icons/stray_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Errante</span>",
+     "name_text": "Ovo Gerador de Errante",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/stray.json"
+   },
+   {
+    "id": "spider",
+    "name": "Aranha",
+    "armored": false,
+    "egg": {
+     "material": "spider_spawn_egg",
+     "icon": "/static/wiki/icons/spider_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Aranha</span>",
+     "name_text": "Ovo Gerador de Aranha",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/spider.json"
+   },
+   {
+    "id": "cave_spider",
+    "name": "Aranha-das-Cavernas",
+    "armored": false,
+    "egg": {
+     "material": "cave_spider_spawn_egg",
+     "icon": "/static/wiki/icons/cave_spider_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Aranha-das-Cavernas</span>",
+     "name_text": "Ovo Gerador de Aranha-das-Cavernas",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/cave_spider.json"
+   },
+   {
+    "id": "sheep",
+    "name": "Ovelha",
+    "armored": false,
+    "egg": {
+     "material": "sheep_spawn_egg",
+     "icon": "/static/wiki/icons/sheep_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Ovelha</span>",
+     "name_text": "Ovo Gerador de Ovelha",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/sheep.json"
+   },
+   {
+    "id": "cow",
+    "name": "Vaca",
+    "armored": false,
+    "egg": {
+     "material": "cow_spawn_egg",
+     "icon": "/static/wiki/icons/cow_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Vaca</span>",
+     "name_text": "Ovo Gerador de Vaca",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/cow.json"
+   },
+   {
+    "id": "pig",
+    "name": "Porco",
+    "armored": false,
+    "egg": {
+     "material": "pig_spawn_egg",
+     "icon": "/static/wiki/icons/pig_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Porco</span>",
+     "name_text": "Ovo Gerador de Porco",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/pig.json"
+   },
+   {
+    "id": "chicken",
+    "name": "Galinha",
+    "armored": false,
+    "egg": {
+     "material": "chicken_spawn_egg",
+     "icon": "/static/wiki/icons/chicken_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Galinha</span>",
+     "name_text": "Ovo Gerador de Galinha",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/chicken.json"
+   },
+   {
+    "id": "rabbit",
+    "name": "Coelho",
+    "armored": false,
+    "egg": {
+     "material": "rabbit_spawn_egg",
+     "icon": "/static/wiki/icons/rabbit_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Coelho</span>",
+     "name_text": "Ovo Gerador de Coelho",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/rabbit.json"
+   },
+   {
+    "id": "bat",
+    "name": "Morcego",
+    "armored": false,
+    "egg": {
+     "material": "bat_spawn_egg",
+     "icon": "/static/wiki/icons/bat_spawn_egg.png",
+     "name_html": "<span class=\"mc-color-white\">Ovo Gerador de Morcego</span>",
+     "name_text": "Ovo Gerador de Morcego",
+     "lines_html": [],
+     "amount": 1,
+     "glint": false
+    },
+    "model": "/static/wiki/models/bat.json"
+   }
+  ]
+ },
  "custom_villagers": [
   {
    "id": "alchemist",

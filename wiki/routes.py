@@ -126,6 +126,11 @@ def mobs():
     return render_template('wiki/mobs.html')
 
 
+@wiki_blueprint.route('/bosses-comuns')
+def wild_bosses():
+    return render_template('wiki/wild_bosses.html')
+
+
 @wiki_blueprint.route('/familiares')
 def familiars():
     return render_template('wiki/familiars.html')
