@@ -2,7 +2,8 @@ from flask import (Flask, render_template, request, redirect, url_for,
                    session, jsonify, flash, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta
-import os, re, json, secrets
+import os, re, json, secrets, html
+from urllib.parse import urlencode, urlsplit, parse_qsl
 from functools import wraps
 
 from database.connection import db_q, db_one, db_insert, close_db
@@ -744,25 +745,50 @@ def players():
 #  MAPAS DAS SEEDS
 # ─────────────────────────────────────────
 
+CHUNKSCAN_EMBED_ADDRESS = 'https://chunkscan.com/embed/'
+
+
 def is_valid_seed(seed):
     """Seed do Minecraft é um número inteiro (Java vai até 19 dígitos, com ou sem sinal de menos)."""
     return re.fullmatch(r'-?\d{1,20}', seed) is not None
 
 
-def map_address_of_the_seed(version):
-    """Usa o link cadastrado; sem link, monta o endereço do mapa Java da seed no ChunkScan."""
+def embed_address_from_pasted_text(pasted_text):
+    """Aceita o código <iframe> inteiro que o ChunkScan dá para copiar, ou só o endereço dele."""
+    iframe_source = re.search(r'src="([^"]+)"', pasted_text)
+    address = iframe_source.group(1) if iframe_source else pasted_text
+    return html.unescape(address).strip()
+
+
+def map_embed_address(version):
+    """Usa o mapa embutido cadastrado; sem ele, monta o mapa Java da seed."""
     if version['seed_map_url']:
         return version['seed_map_url']
-    return f"https://chunkscan.com/seed-map/java/{version['seed']}"
+    return f"{CHUNKSCAN_EMBED_ADDRESS}map?" + urlencode({'seed': version['seed'], 'edition': 'java'})
+
+
+def map_page_address(embed_address, seed):
+    """Página do mapa no site do ChunkScan, aberta na mesma edição e posição do mapa embutido."""
+    embed_options = dict(parse_qsl(urlsplit(embed_address).query))
+    edition = 'bedrock' if embed_options.get('edition') == 'bedrock' else 'java'
+    position = {option: embed_options[option] for option in ('x', 'z', 'zoom') if option in embed_options}
+    page_address = f"https://chunkscan.com/seed-map/{edition}/{seed}"
+    return page_address + ('#' + urlencode(position) if position else '')
 
 
 @app.route('/seeds')
 def seeds():
     versions_with_seed = db_q("""SELECT id, name, is_current, seed, seed_map_url
                                  FROM server_versions WHERE seed != '' ORDER BY id DESC""")
-    for version in versions_with_seed:
-        version['map_address'] = map_address_of_the_seed(version)
-    return render_template('seeds.html', versions=versions_with_seed)
+    if not versions_with_seed:
+        return render_template('seeds.html', versions=[], shown_version=None)
+
+    chosen_version_id = request.args.get('versao', type=int)
+    current_version = next((version for version in versions_with_seed if version['is_current']), versions_with_seed[0])
+    shown_version = next((version for version in versions_with_seed if version['id'] == chosen_version_id), current_version)
+    shown_version['embed_address'] = map_embed_address(shown_version)
+    shown_version['page_address'] = map_page_address(shown_version['embed_address'], shown_version['seed'])
+    return render_template('seeds.html', versions=versions_with_seed, shown_version=shown_version)
 
 
 # ─────────────────────────────────────────
@@ -962,12 +988,12 @@ def admin_version_edit(vid):
         return redirect(url_for('admin_versions'))
 
     seed = request.form['seed'].strip()
-    seed_map_url = request.form['seed_map_url'].strip()
+    seed_map_url = embed_address_from_pasted_text(request.form['seed_map_url'])
     if seed and not is_valid_seed(seed):
         flash('Seed inválida: use só o número da seed (pode começar com sinal de menos).', 'danger')
         return redirect(url_for('admin_versions'))
-    if seed_map_url and not seed_map_url.startswith('https://'):
-        flash('O link do mapa da seed tem que começar com https://.', 'danger')
+    if seed_map_url and not seed_map_url.startswith(CHUNKSCAN_EMBED_ADDRESS):
+        flash('Mapa embutido inválido: cole o código de embed do ChunkScan (Share > Embed).', 'danger')
         return redirect(url_for('admin_versions'))
 
     is_current = 1 if request.form.get('is_current') else 0

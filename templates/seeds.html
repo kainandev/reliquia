@@ -2,39 +2,53 @@
 {% block title %}Mapas das Seeds — {{ site.server_name or 'Reliquia' }}{% endblock %}
 
 {% block content %}
-<div class="container py-4">
+<div class="container py-3">
 
-  <div class="mb-4">
-    <h1 class="fs-4 fw-bold mb-0">
-      <i class="bi bi-map-fill text-mc-green me-2"></i>Mapas das Seeds
-    </h1>
-    <small class="text-mc-muted">O mundo de cada versão: estruturas, vilas e biomas.</small>
-  </div>
+  {% if shown_version %}
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-auto">
+      {# O embed do ChunkScan é um mapa quadrado de no máximo 600px com uma barra de altura fixa embaixo.
+         O mapa diminui para caber na tela; a altura é a largura do mapa mais a barra. #}
+      <iframe src="{{ shown_version.embed_address }}" title="Mapa da seed da Relíquia {{ shown_version.name }}"
+              class="border-0 rounded d-block mx-auto"
+              style="--map-width:min(620px, calc(100vw - 32px), calc(100vh - 170px));width:var(--map-width);height:calc(var(--map-width) + 76px);"
+              referrerpolicy="no-referrer"></iframe>
+    </div>
 
-  {% if versions %}
-  <div class="row g-3">
-    {% for version in versions %}
-    <div class="col-md-6 col-lg-4">
-      <div class="mc-card h-100 p-3 d-flex flex-column gap-2">
-        <div class="d-flex align-items-center justify-content-between gap-2">
-          <h2 class="fs-5 fw-bold mb-0">Relíquia {{ version.name }}</h2>
-          {% if version.is_current %}<span class="badge text-bg-success">Atual</span>{% endif %}
-        </div>
+    <div class="col-lg-4 col-xl-3 d-flex flex-column gap-3">
+      <div>
+        <h1 class="fs-4 fw-bold mb-1">
+          <i class="bi bi-map-fill text-mc-green me-2"></i>Relíquia {{ shown_version.name }}
+        </h1>
+        {% if shown_version.is_current %}<span class="badge text-bg-success">Versão atual</span>{% endif %}
+      </div>
 
-        <label class="mc-label mb-0">Seed</label>
+      <div>
+        <label class="mc-label">Seed</label>
         <div class="input-group input-group-sm">
-          <input type="text" class="form-control mc-input font-monospace" value="{{ version.seed }}" readonly aria-label="Seed da versão {{ version.name }}">
-          <button type="button" class="btn btn-mc-secondary" data-seed="{{ version.seed }}" onclick="copySeed(this)">
+          <input type="text" class="form-control mc-input font-monospace" value="{{ shown_version.seed }}" readonly aria-label="Seed da versão {{ shown_version.name }}">
+          <button type="button" class="btn btn-mc-secondary" data-seed="{{ shown_version.seed }}" onclick="copySeed(this)">
             <i class="bi bi-clipboard me-1"></i>Copiar
           </button>
         </div>
-
-        <a href="{{ version.map_address }}" target="_blank" rel="noopener noreferrer" class="btn btn-mc-primary btn-sm mt-auto">
-          <i class="bi bi-box-arrow-up-right me-1"></i>Abrir mapa
-        </a>
       </div>
+
+      <a href="{{ shown_version.page_address }}" target="_blank" rel="noopener noreferrer" class="btn btn-mc-primary btn-sm">
+        <i class="bi bi-box-arrow-up-right me-1"></i>Abrir mapa completo
+      </a>
+
+      {% if versions|length > 1 %}
+      <div>
+        <label class="mc-label">Outras versões</label>
+        <div class="d-flex flex-wrap gap-2">
+          {% for version in versions %}
+          <a href="{{ url_for('seeds', versao=version.id) }}"
+             class="btn btn-sm {{ 'btn-mc-primary' if version.id == shown_version.id else 'btn-mc-secondary' }}">Relíquia {{ version.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
     </div>
-    {% endfor %}
   </div>
   {% else %}
   <div class="mc-card p-4 text-center text-mc-muted">Nenhuma seed cadastrada ainda.</div>
