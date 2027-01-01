@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Mapas das Seeds — {{ site.server_name or 'Reliquia' }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="mb-4">
+    <h1 class="fs-4 fw-bold mb-0">
+      <i class="bi bi-map-fill text-mc-green me-2"></i>Mapas das Seeds
+    </h1>
+    <small class="text-mc-muted">O mundo de cada versão: estruturas, vilas e biomas.</small>
+  </div>
+
+  {% if versions %}
+  <div class="row g-3">
+    {% for version in versions %}
+    <div class="col-md-6 col-lg-4">
+      <div class="mc-card h-100 p-3 d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <h2 class="fs-5 fw-bold mb-0">Relíquia {{ version.name }}</h2>
+          {% if version.is_current %}<span class="badge text-bg-success">Atual</span>{% endif %}
+        </div>
+
+        <label class="mc-label mb-0">Seed</label>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control mc-input font-monospace" value="{{ version.seed }}" readonly aria-label="Seed da versão {{ version.name }}">
+          <button type="button" class="btn btn-mc-secondary" data-seed="{{ version.seed }}" onclick="copySeed(this)">
+            <i class="bi bi-clipboard me-1"></i>Copiar
+          </button>
+        </div>
+
+        <a href="{{ version.map_address }}" target="_blank" rel="noopener noreferrer" class="btn btn-mc-primary btn-sm mt-auto">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Abrir mapa
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="mc-card p-4 text-center text-mc-muted">Nenhuma seed cadastrada ainda.</div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copySeed(button) {
+  navigator.clipboard.writeText(button.dataset.seed).then(() => showToast('Seed copiada: ' + button.dataset.seed, 'success'));
+}
+</script>
+{% endblock %}

@@ -76,6 +76,8 @@ CREATE TABLE IF NOT EXISTS server_versions (
     post_id INTEGER DEFAULT NULL,
     map_zip TEXT DEFAULT '',
     map_mcworld TEXT DEFAULT '',
+    seed TEXT DEFAULT '',
+    seed_map_url TEXT DEFAULT '',
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 

@@ -741,6 +741,31 @@ def players():
 
 
 # ─────────────────────────────────────────
+#  MAPAS DAS SEEDS
+# ─────────────────────────────────────────
+
+def is_valid_seed(seed):
+    """Seed do Minecraft é um número inteiro (Java vai até 19 dígitos, com ou sem sinal de menos)."""
+    return re.fullmatch(r'-?\d{1,20}', seed) is not None
+
+
+def map_address_of_the_seed(version):
+    """Usa o link cadastrado; sem link, monta o endereço do mapa Java da seed no ChunkScan."""
+    if version['seed_map_url']:
+        return version['seed_map_url']
+    return f"https://chunkscan.com/seed-map/java/{version['seed']}"
+
+
+@app.route('/seeds')
+def seeds():
+    versions_with_seed = db_q("""SELECT id, name, is_current, seed, seed_map_url
+                                 FROM server_versions WHERE seed != '' ORDER BY id DESC""")
+    for version in versions_with_seed:
+        version['map_address'] = map_address_of_the_seed(version)
+    return render_template('seeds.html', versions=versions_with_seed)
+
+
+# ─────────────────────────────────────────
 #  REVIEW / MODERATION
 # ─────────────────────────────────────────
 
@@ -928,13 +953,30 @@ def admin_version_new():
 @login_required
 def admin_version_edit(vid):
     if not has_permission('manage_versions'): abort(403)
+    if not db_one("SELECT id FROM server_versions WHERE id=?", (vid,)): abort(404)
+    fields_of_the_edit_form = ['name', 'description', 'start_date', 'end_date', 'map_zip', 'map_mcworld',
+                               'seed', 'seed_map_url']
+    missing_fields = [field for field in fields_of_the_edit_form if field not in request.form]
+    if missing_fields:
+        flash('A versão não foi salva: o formulário chegou incompleto. Recarregue a página e tente de novo.', 'danger')
+        return redirect(url_for('admin_versions'))
+
+    seed = request.form['seed'].strip()
+    seed_map_url = request.form['seed_map_url'].strip()
+    if seed and not is_valid_seed(seed):
+        flash('Seed inválida: use só o número da seed (pode começar com sinal de menos).', 'danger')
+        return redirect(url_for('admin_versions'))
+    if seed_map_url and not seed_map_url.startswith('https://'):
+        flash('O link do mapa da seed tem que começar com https://.', 'danger')
+        return redirect(url_for('admin_versions'))
+
     is_current = 1 if request.form.get('is_current') else 0
     if is_current: db_q("UPDATE server_versions SET is_current=0")
     db_q("""UPDATE server_versions SET name=?,description=?,start_date=?,end_date=?,
-            is_current=?,map_zip=?,map_mcworld=? WHERE id=?""",
-         (request.form.get('name',''), request.form.get('description',''),
-          request.form.get('start_date',''), request.form.get('end_date',''),
-          is_current, request.form.get('map_zip',''), request.form.get('map_mcworld',''), vid))
+            is_current=?,map_zip=?,map_mcworld=?,seed=?,seed_map_url=? WHERE id=?""",
+         (request.form['name'], request.form['description'],
+          request.form['start_date'], request.form['end_date'],
+          is_current, request.form['map_zip'], request.form['map_mcworld'], seed, seed_map_url, vid))
     flash('Versão atualizada.','success')
     return redirect(url_for('admin_versions'))
 
