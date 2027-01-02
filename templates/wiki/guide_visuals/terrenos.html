@@ -34,7 +34,7 @@
         {% for price in land.prices %}<tr><td>{{ price.chunk_number }}º</td><td>{% if price.cost %}{{ price.cost }} {{ land.currency }}{% else %}Grátis{% endif %}</td></tr>{% endfor %}
       </tbody>
     </table>
-    <p class="small text-mc-muted">O preço sobe a cada chunk que você já tem. Um terreno por mundo, com até {{ land.max_chunks }} chunks.</p>
+    <p class="small text-mc-muted">O preço sobe a cada chunk que você já tem.{% if land.max_price_per_chunk and land.first_chunk_at_max_price %} Do {{ land.first_chunk_at_max_price }}º chunk em diante, todos custam {{ land.max_price_per_chunk }} {{ land.currency }}.{% endif %} Um terreno por mundo, com até {{ land.max_chunks }} chunks. Liberar um chunk devolve o que você pagou nele.</p>
     <h2 class="mc-section-title fs-6">Menu do terreno (/t)</h2>
     {{ window(visuals.land_menu.title_html, visuals.land_menu.slots) }}
   </div>

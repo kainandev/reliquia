@@ -7,9 +7,14 @@
 {% set wild = wiki.wild_bosses %}
 {% set card_colors = {'common': 'mc-card-dark', 'rare': 'mc-card-teal', 'legendary': 'mc-card-orange'} %}
 <h1 class="mc-title fs-3 mb-2">Bosses comuns</h1>
-<p>Andando pelo mundo, às vezes você encontra um mob <b>brilhando</b>: é um boss selvagem, uma versão bem mais forte de um mob comum.
-  Cada mob que nasce sozinho no mundo (noite, escuro, bicho no campo) tem <b>{{ wild.chance }}%</b> de chance de virar um.
-  Ovo, gerador de monstros e comando nunca viram.</p>
+<p>Andando pelo mundo, às vezes aparece um mob <b>brilhando</b> perto de você: é um boss selvagem, uma versão bem mais forte de um mob comum.
+  A cada {{ wild.spawn_interval_seconds }} segundos, cada jogador tem <b>{{ wild.spawn_chance }}%</b> de chance de ganhar um,
+  de {{ wild.spawn_min_distance }} a {{ wild.spawn_max_distance }} blocos de distância.</p>
+<ul class="small">
+  <li><b>Mundo normal:</b> nasce na superfície, de dia ou de noite. Zumbi e esqueleto selvagem não pegam fogo no sol.</li>
+  <li><b>Nether:</b> nasce no chão perto da sua altura, e o prêmio em moedas e experiência vale {{ wild.nether_reward_multiplier|string|replace('.', ',') }} vezes mais.</li>
+  <li>Nunca nasce em terreno, safezone, arena, spawn, água ou lava.</li>
+</ul>
 <p class="small text-mc-muted">São raros: no máximo {{ wild.max_alive }} no servidor ao mesmo tempo, e nunca dois a menos de {{ wild.min_distance }} blocos um do outro.
   Se ninguém lutar com ele (bater nele ou apanhar dele) em {{ wild.vanish_minutes }} minutos, ele some. Só ficar perto não segura.
   Nada do que ele deixa é indestrutível: é um mob forte, não um boss de arena.</p>
@@ -54,7 +59,12 @@
         <div class="col-md-7">
           <h4 class="fs-6 mc-font">Peças que ele veste e pode deixar cair</h4>
           <div class="d-flex flex-wrap gap-1">{% for item in rarity.gear %}{{ slot(item) }}{% endfor %}</div>
-          {% if rarity.id != 'legendary' %}<p class="small text-mc-muted mt-2 mb-0">Os encantamentos são sorteados como na mesa de encantamento.</p>{% endif %}
+          {% if rarity.id == 'common' %}<p class="small text-mc-muted mt-2 mb-0">Os encantamentos são sorteados como na mesa de encantamento. No Nether, só ferro.</p>
+          {% elif rarity.id == 'rare' %}<p class="small text-mc-muted mt-2 mb-0">Os encantamentos são sorteados como na mesa de encantamento.</p>
+          {% else %}
+          <p class="small text-mc-muted mt-2 mb-1">No mundo normal, diamante. Só o lendário do Nether vem de netherite:</p>
+          <div class="d-flex flex-wrap gap-1">{% for item in rarity.nether_gear %}{{ slot(item) }}{% endfor %}</div>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -77,6 +87,7 @@
               {% if mob.model %}data-show-model="{{ mob.model }}" data-viewer="#mob-viewer" data-mob-name="{{ mob.name }}"{% endif %}>
         {{ slot(mob.egg) }}
         <span class="flex-grow-1 mc-font">{{ mob.name }}</span>
+        <span class="badge {{ 'text-bg-danger' if mob.world == 'Nether' else 'text-bg-success' }}">{{ mob.world }}</span>
         <span class="badge {{ 'text-bg-warning' if mob.armored else 'text-bg-secondary' }}">{{ 'Com armadura' if mob.armored else 'Sem armadura' }}</span>
       </button>
       {% endfor %}

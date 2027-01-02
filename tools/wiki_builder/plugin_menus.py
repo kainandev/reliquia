@@ -7,6 +7,7 @@ Só os dados são de exemplo (nome do teleportador, saldo, tamanho do terreno).
 Jogadores de exemplo: o texto __PLAYER1__, __PLAYER2__... é trocado pelo site por jogadores de verdade
 (wiki/routes.py), e __PLAYER1_URL__ pelo nick pronto para ir num endereço (cabeça do jogador).
 """
+import math
 import os
 import re
 
@@ -178,6 +179,7 @@ class PluginMenus:
         """Quanto custa cada chunk: o primeiro grátis e os outros pela quantidade que a pessoa já tem (config.yml)."""
         claims = self.config.get('claims', {})
         price = claims.get('price', {})
+        max_price_per_chunk = max(0, price.get('max-per-chunk', 100))
         prices = []
         for owned_chunks in range(6):
             if not price.get('enabled', True):
@@ -186,10 +188,23 @@ class PluginMenus:
                 cost = 0
             else:
                 cost = price.get('base', 0) + price.get('per-owned-chunk', 0) * owned_chunks
+                if max_price_per_chunk > 0:
+                    cost = min(cost, max_price_per_chunk)
             prices.append({'chunk_number': owned_chunks + 1, 'cost': cost})
         return {'prices': prices, 'max_chunks': claims.get('max-chunks', 36),
+                'max_price_per_chunk': max_price_per_chunk if price.get('enabled', True) else 0,
+                'first_chunk_at_max_price': self.first_chunk_at_max_price(price, max_price_per_chunk),
                 'must_touch': claims.get('require-adjacent', True), 'currency': self.currency,
                 'grass_tile': self.assets.grass_tile('chunk_grass'), 'tool': self.reader.item(claims.get('tool-material', 'STICK').lower())}
+
+    @staticmethod
+    def first_chunk_at_max_price(price, max_price_per_chunk):
+        """Número do chunk (1º, 2º...) a partir do qual o preço chega no teto (ClaimManager.priceFor no plugin)."""
+        per_owned_chunk = price.get('per-owned-chunk', 0)
+        if max_price_per_chunk <= 0 or per_owned_chunk <= 0:
+            return 0
+        owned_chunks = max(1, math.ceil((max_price_per_chunk - price.get('base', 0)) / per_owned_chunk))
+        return owned_chunks + 1
 
     # ─────────────────────────────────────────
     #  Lojas de placa
@@ -264,7 +279,6 @@ class PluginMenus:
         """O menu do teleportador numa tela só: locais do servidor, bosses e jogadores, com os botões do dono embaixo."""
         java_file = 'modules/teleporters/TeleporterMenu.java'
         here_name = f'Base de {player_token(1)}'
-        active_status = to_plain_text(self.reader.message('teleporters.status-active', 'Público'))
         slots = self.empty_slots(6)
 
         server_row = self.java_slot(java_file, 'SERVER_ROW_FIRST_SLOT')
@@ -296,12 +310,12 @@ class PluginMenus:
         slots[self.java_slot(java_file, 'BASE_SLOT')] = self.button('red_bed', 'teleporters.menu.unmark-base-name', 'teleporters.menu.unmark-base-lore')
         slots[self.java_slot(java_file, 'BASE_SLOT')]['glint'] = True
         slots[self.java_slot(java_file, 'RENAME_SLOT')] = self.button('name_tag', 'teleporters.menu.rename-name', 'teleporters.menu.rename-lore')
-        slots[self.java_slot(java_file, 'THIS_TELEPORTER_SLOT')] = self.button(
-            'lodestone', 'teleporters.menu.here-name', 'teleporters.menu.here-lore',
-            {'name': here_name, 'owner': player_token(1), 'status': active_status})
+        crystal_button = self.button('amethyst_cluster', 'teleporters.menu.crystal-on-name', 'teleporters.menu.crystal-on-lore')
+        crystal_button['glint'] = True
+        slots[self.java_slot(java_file, 'CRYSTAL_SLOT')] = crystal_button
         slots[self.java_slot(java_file, 'ICON_SLOT')] = self.button('item_frame', 'teleporters.menu.icon-name', 'teleporters.menu.icon-lore')
         slots[self.java_slot(java_file, 'TOGGLE_SLOT')] = self.button('lime_dye', 'teleporters.menu.deactivate-name', 'teleporters.menu.deactivate-lore')
-        beam_button = self.button('end_crystal', 'teleporters.menu.beam-on-name', 'teleporters.menu.beam-on-lore')
+        beam_button = self.button('beacon', 'teleporters.menu.beam-on-name', 'teleporters.menu.beam-on-lore')
         beam_button['glint'] = True
         slots[self.java_slot(java_file, 'BEAM_SLOT')] = beam_button
 

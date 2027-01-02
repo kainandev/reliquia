@@ -5,6 +5,7 @@ Regra: tudo que aparece na Wiki vem do plugin. Se algo mudar lá, basta rodar to
 Os trechos de Java lidos aqui são enums e listas com formato fixo (ex.: "QUEEN_BEE(300, ...)"),
 por isso dá para ler com expressões regulares simples.
 """
+import math
 import os
 import re
 
@@ -15,6 +16,7 @@ from wiki_builder.minimessage import to_html, to_plain_text
 JAVA_PACKAGE = os.path.join('src', 'main', 'java', 'dev', 'kainan', 'ssp')
 RESOURCES = os.path.join('src', 'main', 'resources')
 MENU_SIZE_SLOTS = 54  # baú grande: 6 linhas de 9
+ROWS_IN_MAIN_ILLUSIONIST_MENU = 3
 
 # Atributos que o próprio jogo mostra no item (Minecraft Java 1.21+).
 WEAPON_ATTRIBUTES = {
@@ -135,7 +137,19 @@ class PluginReader:
         if material.upper() == 'COIN':
             coin = self.message('economy.coin', {})
             return self.item('sunflower', name=coin.get('name'), lore=coin.get('lore'), amount=amount)
+        if material.upper().startswith('BACKPACK_'):
+            return self.backpack_item(int(material.split('_')[1]), amount)
         return self.item(material, amount=amount)
+
+    def backpack_item(self, level_number, amount=1):
+        """Mochila vazia (BACKPACK_1 a BACKPACK_3 nos arquivos do plugin), com material e espaços de BackpackLevel.java."""
+        level_source = self.read_java('modules/backpacks/BackpackLevel.java')
+        for number, material, slots in re.findall(r'LEVEL_\d+\((\d+), Material\.([A-Z_]+), (\d+)', level_source):
+            if int(number) == level_number:
+                texts = self.message(f'backpacks.items.level-{level_number}', {})
+                return self.item(material, name=texts.get('name'), lore=texts.get('lore'), amount=amount,
+                                 placeholders={'level': level_number, 'used': 0, 'slots': slots}, show_attributes=False)
+        return self.item('bundle', amount=amount)
 
     def attribute_lines(self, material):
         translate = self.assets.translate
@@ -423,15 +437,70 @@ class PluginReader:
         return [None] * MENU_SIZE_SLOTS
 
     def illusionist_menu(self):
-        """Menu do Ilusionista com os itens nas mesmas posições do jogo (IllusionistMenu.java)."""
-        menu_source = self.read_java('modules/magic/menu/IllusionistMenu.java')
+        """
+        Ilusionista por categorias, como no jogo: menu principal (IllusionistMenu.java) com um botão por categoria,
+        e cada categoria (IllusionistCategoryMenu.java) com os itens nas posições de ITEM_SLOTS e moldura roxa.
+        """
+        main_menu_source = self.read_java('modules/magic/menu/IllusionistMenu.java')
+        category_source = self.read_java('modules/magic/menu/IllusionistCategory.java')
+        category_menu_source = self.read_java('modules/magic/menu/IllusionistCategoryMenu.java')
+        illusionist_texts = self.message('magic.illusionist', {})
+        items_by_category = self.illusionist_items_by_category()
+
+        main_slots = self.empty_menu()[:ROWS_IN_MAIN_ILLUSIONIST_MENU * 9]
+        for slot in self.java_int_array(main_menu_source, 'PURPLE_SLOTS'):
+            main_slots[slot] = self.purple_pane()
+
+        item_slots = self.java_int_array(category_menu_source, 'ITEM_SLOTS')
+        icon_slot = self.java_int(category_menu_source, 'ICON_SLOT')
+        back_slot = self.java_int(category_menu_source, 'BACK_SLOT')
+        previous_page_slot = self.java_int(category_menu_source, 'PREVIOUS_PAGE_SLOT')
+        next_page_slot = self.java_int(category_menu_source, 'NEXT_PAGE_SLOT')
+        categories = []
+        for category_name, main_slot, icon_material in re.findall(
+                r'^\s+([A-Z]+)\((\d+), Material\.([A-Z_]+)', category_source, re.MULTILINE):
+            category_id = category_name.lower()
+            texts = illusionist_texts.get('categories', {}).get(category_id, {})
+            button = self.item(icon_material, name=texts.get('name'), lore=texts.get('lore'), show_attributes=False)
+            main_slots[int(main_slot)] = button
+
+            items = items_by_category.get(category_id, [])
+            page_count = max(1, math.ceil(len(items) / len(item_slots)))
+            pages = []
+            for page in range(page_count):
+                slots = self.empty_menu()
+                for slot in range(MENU_SIZE_SLOTS):
+                    is_frame = slot < 9 or slot >= 45 or slot % 9 in (0, 8)
+                    if is_frame:
+                        slots[slot] = self.purple_pane()
+                slots[icon_slot] = self.item(icon_material, name=texts.get('name'), lore=texts.get('lore'), show_attributes=False)
+                slots[back_slot] = self.item('arrow', name=illusionist_texts.get('back'), show_attributes=False)
+                if page > 0:
+                    slots[previous_page_slot] = self.item('spectral_arrow', name=illusionist_texts.get('previous-page'), show_attributes=False)
+                if page < page_count - 1:
+                    slots[next_page_slot] = self.item('spectral_arrow', name=illusionist_texts.get('next-page'), show_attributes=False)
+                items_on_page = items[page * len(item_slots):(page + 1) * len(item_slots)]
+                for item, slot in zip(items_on_page, item_slots):
+                    slots[slot] = item
+                pages.append([slot or self.gray_pane() for slot in slots])
+            categories.append({'id': category_id, 'name_text': button['name_text'], 'title_html': button['name_html'],
+                               'pages': pages, 'items': items})
+
+        main_slots = [slot or self.gray_pane() for slot in main_slots]
+        return {'title_html': to_html(illusionist_texts.get('title', 'Ilusionista')), 'slots': main_slots,
+                'categories': categories}
+
+    def illusionist_items_by_category(self):
+        """O que cada categoria vende, na ordem do jogo (MagicItem.java, Spell.java e magic/illusioner.yml → tools)."""
         catalog = self.read_yaml('magic/illusioner.yml')
         magic_item_source = self.read_java('modules/magic/item/MagicItem.java')
         spell_source = self.read_java('modules/magic/Spell.java')
         currency = to_plain_text(self.message('economy.coin.name', 'Coin'))
         illusionist_texts = self.message('magic.illusionist', {})
+        price_lore = illusionist_texts.get('price-lore', [])
+        items_by_category = {'wands': [], 'weapons': [], 'tools': [], 'talismans': [], 'spells': [], 'familiars': []}
+        weapon_ids, familiar_item_ids = self.illusionist_category_rules(magic_item_source)
 
-        artifacts, talismans, beast_tamers = [], [], []
         for name, material in re.findall(r'^\s+([A-Z0-9_]+)\(Material\.([A-Z_]+)', magic_item_source, re.MULTILINE):
             item_id = name.lower()
             is_talisman = item_id.startswith('talisman_')
@@ -440,44 +509,56 @@ class PluginReader:
             extra_lore = []
             if not is_talisman and prices.get('xp-cost'):
                 extra_lore += illusionist_texts.get('xp-cost-lore', [])
-            extra_lore += illusionist_texts.get('price-lore', [])
+            extra_lore += price_lore
             shown = self.item(material, name=texts.get('name'), lore=texts.get('lore'), extra_lore=extra_lore,
                               placeholders={'levels': prices.get('xp-cost', 0), 'price': prices.get('price', 0), 'currency': currency})
             shown['price'] = prices.get('price', 0)
-            if item_id.startswith('beast_tamer'):
-                beast_tamers.append(shown)  # Domador de Feras I, II e III: linha de cima do menu (BEAST_TAMER_SLOTS)
+            if item_id.startswith('beast_tamer') or item_id in familiar_item_ids:
+                category_id = 'familiars'
+            elif is_talisman:
+                category_id = 'talismans'
+            elif item_id in weapon_ids:
+                category_id = 'weapons'
             else:
-                (talismans if is_talisman else artifacts).append(shown)
+                category_id = 'wands'
+            items_by_category[category_id].append(shown)
 
-        spells = []
+        for tool_id, tool in (catalog.get('tools') or {}).items():
+            texts = self.message(f'magic.tools.{tool_id}', {})
+            vanilla_enchantments, custom_enchantments = [], []
+            for enchantment_text in tool.get('enchantments', []):
+                name, _, level = enchantment_text.rpartition(':')
+                if name.lower().startswith('ssp:'):
+                    custom_enchantments.append((name[4:].lower(), int(level)))
+                else:
+                    vanilla_enchantments.append((name.lower(), int(level)))
+            shown = self.item(tool['item'], name=texts.get('name'), lore=texts.get('lore'), extra_lore=price_lore,
+                              enchantments=vanilla_enchantments, custom_enchantments=custom_enchantments,
+                              placeholders={'price': tool.get('price', 0), 'currency': currency})
+            shown['price'] = tool.get('price', 0)
+            items_by_category['tools'].append(shown)
+
         for name, material in re.findall(r'^\s+([A-Z_]+)\(Material\.([A-Z_]+)', spell_source, re.MULTILINE):
             spell_id = name.lower()
             texts = self.message(f'magic.spells.{spell_id}', {})
             price = catalog.get('spells', {}).get(spell_id, {}).get('price', 0)
-            shown = self.item(material, name=texts.get('name'), lore=texts.get('lore'),
-                              extra_lore=illusionist_texts.get('price-lore', []),
+            shown = self.item(material, name=texts.get('name'), lore=texts.get('lore'), extra_lore=price_lore,
                               placeholders={'price': price, 'currency': currency})
             shown['price'] = price
-            spells.append(shown)
+            items_by_category['spells'].append(shown)
+        return items_by_category
 
-        slots = self.empty_menu()
-        for position, slot in enumerate(self.java_int_array(menu_source, 'ARTIFACT_SLOTS')):
-            if position < len(artifacts):
-                slots[slot] = artifacts[position]
-        for position, slot in enumerate(self.java_int_array(menu_source, 'BEAST_TAMER_SLOTS')):
-            if position < len(beast_tamers):
-                slots[slot] = beast_tamers[position]
-        for position, slot in enumerate(self.java_int_array(menu_source, 'TALISMAN_SLOTS')):
-            if position < len(talismans):
-                slots[slot] = talismans[position]
-        first_spell_slot = self.java_int(menu_source, 'FIRST_SPELL_SLOT')
-        for position, spell in enumerate(spells):
-            slots[first_spell_slot + position] = spell
-        for slot in self.java_int_array(menu_source, 'PURPLE_SLOTS'):
-            slots[slot] = self.purple_pane()
-        slots = [slot or self.gray_pane() for slot in slots]
-        return {'title_html': to_html(illusionist_texts.get('title', 'Ilusionista')), 'slots': slots,
-                'artifacts': beast_tamers + artifacts, 'talismans': talismans, 'spells': spells}
+    def illusionist_category_rules(self, magic_item_source):
+        """
+        Mesma regra de IllusionistCategory.of() no plugin: as armas estão no "case ... -> WEAPONS" e os itens de
+        familiares em MagicItem.needsFamiliarsModule() ("this == ZOMBIE_WAND || ...", além dos Domadores de Feras).
+        """
+        category_source = self.read_java('modules/magic/menu/IllusionistCategory.java')
+        weapons_case = re.search(r'case ([A-Z0-9_, ]+) -> WEAPONS', category_source)
+        weapon_ids = {name.strip().lower() for name in weapons_case.group(1).split(',')} if weapons_case else set()
+        familiars_method = re.search(r'needsFamiliarsModule\(\) \{(.*?)\}', magic_item_source, re.DOTALL)
+        familiar_item_ids = {name.lower() for name in re.findall(r'this == ([A-Z0-9_]+)', familiars_method.group(1))} if familiars_method else set()
+        return weapon_ids, familiar_item_ids
 
     def rune_table_menu(self):
         """Mesa de runas da Bruxa (RuneTableMenu.java + magic/runes.yml)."""
@@ -620,8 +701,11 @@ class PluginReader:
             armor_common = [(name.lower(), int(level)) for name, level in re.findall(enchant, armor_block.group(1))]
         return every_piece, armor_common, by_suffix
 
-    def wild_boss_gear(self, rarity):
-        """Peças de exemplo que cada raridade veste e deixa cair."""
+    def wild_boss_gear(self, rarity, legendary_material='diamond'):
+        """
+        Peças de exemplo que cada raridade veste e deixa cair (WildBossGear.materialPrefix no plugin).
+        O lendário usa os melhores encantamentos: diamante no mundo normal e netherite no Nether.
+        """
         parts = ['helmet', 'chestplate', 'leggings', 'boots', 'sword', 'pickaxe', 'axe']
         if rarity == 'legendary':
             every_piece, armor_common, by_suffix = self.wild_boss_best_enchantments()
@@ -629,7 +713,7 @@ class PluginReader:
             for part in parts:
                 extra = by_suffix.get(part, [])
                 is_armor = part in ('helmet', 'chestplate', 'leggings', 'boots')
-                gear.append(self.item(f'netherite_{part}', enchantments=every_piece + (armor_common if is_armor else []) + extra))
+                gear.append(self.item(f'{legendary_material}_{part}', enchantments=every_piece + (armor_common if is_armor else []) + extra))
             return gear
         prefixes = ['copper', 'iron'] if rarity == 'common' else ['diamond']
         gear = []
@@ -671,12 +755,22 @@ class PluginReader:
                 'book_rarities_html': [to_html(self.message(f'enchantments.rarity.{book}', book)) for book in book_rarities[rarity]],
                 'enchant_level': enchant_levels[rarity],
                 'gear': self.wild_boss_gear(rarity),
+                'nether_gear': self.wild_boss_gear(rarity, legendary_material='netherite') if rarity == 'legendary' else [],
                 'coin': self.item_from_text(f"COIN:{min(64, max(1, numbers.get('coins', 1)))}"),
             })
-        armored = {'zombie', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'zombie_villager'}
-        mobs = [{'id': mob, 'name': self.assets.entity_name(mob), 'armored': mob in armored, 'egg': self.item(f'{mob}_spawn_egg')}
-                for mob in config.get('mobs', [])]
-        return {'enabled': config.get('enabled', False), 'chance': config.get('chance-percent', 1),
+        armored = {'zombie', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'zombie_villager', 'piglin_brute'}
+
+        def mob_list(mob_ids, world_name):
+            return [{'id': mob, 'name': self.assets.entity_name(mob), 'armored': mob in armored, 'world': world_name,
+                     'egg': self.item(f'{mob}_spawn_egg')} for mob in mob_ids]
+
+        mobs = mob_list(config.get('mobs', []), 'Mundo normal') + mob_list(config.get('nether-mobs', []), 'Nether')
+        return {'enabled': config.get('enabled', False),
+                'spawn_chance': config.get('spawn-chance-percent', 3),
+                'spawn_interval_seconds': config.get('spawn-interval-seconds', 60),
+                'spawn_min_distance': config.get('spawn-min-distance', 24),
+                'spawn_max_distance': config.get('spawn-max-distance', 48),
+                'nether_reward_multiplier': config.get('nether-reward-multiplier', 1.5),
                 'vanish_minutes': config.get('vanish-minutes', 10), 'max_alive': config.get('max-alive', 8),
                 'min_distance': config.get('min-distance', 128),
                 'rarities': rarities, 'mobs': mobs}
@@ -685,15 +779,22 @@ class PluginReader:
     #  Receitas, familiares e conquistas
     # ─────────────────────────────────────────
 
-    def crafting_recipe(self, relative_path, title):
+    def crafting_recipe(self, relative_path, title, result_text=None):
+        """
+        Receita da bancada (crafts/*.yml). Ingrediente com lista de opções (ex.: baús de cobre de toda oxidação)
+        mostra a primeira. result_text troca o resultado quando o item da receita vira outro (ex.: "BACKPACK_1").
+        """
         recipe = self.read_yaml(relative_path)
         grid = []
         for row in recipe.get('shape', []):
             for letter in row.ljust(3)[:3]:
-                material = recipe.get('ingredients', {}).get(letter)
-                grid.append(self.item(material) if material and letter != ' ' else None)
-        result_material = str(recipe.get('item', 'barrier')).lower()
-        return {'title': title, 'grid': grid, 'result': self.item(result_material, amount=recipe.get('amount', 1))}
+                ingredient = recipe.get('ingredients', {}).get(letter)
+                if isinstance(ingredient, list):
+                    ingredient = ingredient[0] if ingredient else None
+                grid.append(self.item_from_text(str(ingredient)) if ingredient and letter != ' ' else None)
+        result_amount = recipe.get('amount', 1)
+        result = self.item_from_text(f"{result_text or recipe.get('item', 'barrier')}:{result_amount}")
+        return {'title': title, 'grid': grid, 'result': result}
 
     def familiars(self):
         kinds_source = self.read_java('modules/familiars/CompanionKind.java')
@@ -760,7 +861,8 @@ class PluginReader:
     def readme_guides(self):
         """Cada seção "## Título" do README vira uma página de guia."""
         readme = self.read_doc('README.md')
-        skipped_sections = {'Instalação', 'Compilar o código', 'Permissões', 'Comandos'}
+        # Login de operadores fica de fora: é manual do dono do servidor e explica como a proteção dos admins funciona.
+        skipped_sections = {'Instalação', 'Compilar o código', 'Permissões', 'Comandos', 'Login de operadores'}
         guides = []
         for block in re.split(r'^## ', readme, flags=re.MULTILINE)[1:]:
             title, _, body = block.partition('\n')

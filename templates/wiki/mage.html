@@ -17,13 +17,16 @@
 
   <div class="col-md-8">
     {% if page.shop == 'illusionist' %}
-    <p>Vende artefatos, talismãs e feitiços. Paga com as moedas do banco.</p>
+    <p>Vende varinhas, armas, ferramentas, talismãs, feitiços e itens de familiares. Paga com as moedas do banco.</p>
+    <p class="small text-mc-muted">Clique numa categoria no menu do jogo para ver os itens dela.</p>
     {{ window(shop.title_html, shop.slots) }}
-    <ul class="small text-mc-muted mt-3">
-      <li>Linhas de cima: artefatos (poder com o botão direito).</li>
-      <li>Meio: talismãs (efeito enquanto estão no inventário).</li>
-      <li>Última linha: feitiços jogados na hora.</li>
-    </ul>
+    {% for category in shop.categories %}
+    <h2 class="mc-section-title fs-5 mt-4">{{ category.name_text }}</h2>
+    {% for page_slots in category.pages %}
+    {% if category.pages|length > 1 %}<p class="small text-mc-muted mb-1">Página {{ loop.index }} de {{ category.pages|length }}</p>{% endif %}
+    <div class="mb-3">{{ window(category.title_html, page_slots) }}</div>
+    {% endfor %}
+    {% endfor %}
 
     {% elif page.shop == 'rune_table' %}
     <p>Monta itens raros com runas na mesa de encantamento. Coloque as runas nos 4 cantos.</p>
