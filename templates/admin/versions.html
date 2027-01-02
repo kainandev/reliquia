@@ -18,6 +18,8 @@
         <div class="col-md-3"><label class="mc-label">Fim</label><input type="date" name="end_date" class="form-control mc-input"></div>
         <div class="col-md-3 d-flex align-items-end"><div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox" name="is_current" id="isCurrentNew"><label class="form-check-label mc-label" for="isCurrentNew">Versão Atual</label></div></div>
         <div class="col-12"><label class="mc-label">Descrição / Novidades</label><textarea name="description" class="form-control mc-input" rows="2" placeholder="Descreva as principais novidades…"></textarea></div>
+        <div class="col-md-4"><label class="mc-label">Seed <i class="bi bi-question-circle text-mc-muted" tabindex="0" data-bs-toggle="tooltip" title="Número da seed do mundo (/seed no jogo). A versão com seed aparece em Mapas das Seeds."></i></label><input type="text" name="seed" class="form-control mc-input" inputmode="numeric" pattern="-?[0-9]{1,20}" placeholder="ex: -4172144997902289642"></div>
+        <div class="col-md-8"><label class="mc-label">Mapa embutido <i class="bi bi-question-circle text-mc-muted" tabindex="0" data-bs-toggle="tooltip" title="Opcional. Cole o código de embed do mapa no ChunkScan. Em branco, o site usa o mapa Java da seed."></i></label><input type="text" name="seed_map_url" class="form-control mc-input" placeholder="<iframe src=&quot;https://chunkscan.com/embed/map?...&quot;>"></div>
       </div>
       <button type="submit" class="btn btn-mc-primary mt-3"><i class="bi bi-plus-lg me-1"></i>Criar Versão</button>
     </form>

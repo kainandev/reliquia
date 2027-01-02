@@ -760,6 +760,20 @@ def embed_address_from_pasted_text(pasted_text):
     return html.unescape(address).strip()
 
 
+def checked_seed_and_map(typed_seed, pasted_map):
+    """
+    Confere a seed e o mapa embutido digitados na criação ou na edição de uma versão.
+    Devolve (seed, endereço do mapa, None) quando está tudo certo, ou (None, None, mensagem de erro).
+    """
+    seed = typed_seed.strip()
+    seed_map_url = embed_address_from_pasted_text(pasted_map)
+    if seed and not is_valid_seed(seed):
+        return None, None, 'Seed inválida: use só o número da seed (pode começar com sinal de menos).'
+    if seed_map_url and not seed_map_url.startswith(CHUNKSCAN_EMBED_ADDRESS):
+        return None, None, 'Mapa embutido inválido: cole o código de embed do ChunkScan (Share > Embed).'
+    return seed, seed_map_url, None
+
+
 def map_embed_address(version):
     """Usa o mapa embutido cadastrado; sem ele, monta o mapa Java da seed."""
     if version['seed_map_url']:
@@ -955,12 +969,16 @@ def admin_version_new():
     is_current  = 1 if request.form.get('is_current') else 0
     if not name:
         flash('Nome é obrigatório.','danger'); return redirect(url_for('admin_versions'))
+    seed, seed_map_url, seed_error = checked_seed_and_map(request.form.get('seed', ''), request.form.get('seed_map_url', ''))
+    if seed_error:
+        flash(f'A versão não foi criada. {seed_error}', 'danger')
+        return redirect(url_for('admin_versions'))
     if is_current:
         db_q("UPDATE server_versions SET is_current=0")
     vid = db_insert("""
-        INSERT INTO server_versions (name,description,start_date,end_date,is_current)
-        VALUES (?,?,?,?,?)
-    """, (name, description, start_date, end_date, is_current))
+        INSERT INTO server_versions (name,description,start_date,end_date,is_current,seed,seed_map_url)
+        VALUES (?,?,?,?,?,?,?)
+    """, (name, description, start_date, end_date, is_current, seed, seed_map_url))
     if vid:
         post_content = f"# 🎮 Versão {name} — Servidor Reliquia\n\n{description}\n\n---\n*Post oficial de lançamento da versão {name}.*"
         pid = db_insert("""
@@ -987,13 +1005,9 @@ def admin_version_edit(vid):
         flash('A versão não foi salva: o formulário chegou incompleto. Recarregue a página e tente de novo.', 'danger')
         return redirect(url_for('admin_versions'))
 
-    seed = request.form['seed'].strip()
-    seed_map_url = embed_address_from_pasted_text(request.form['seed_map_url'])
-    if seed and not is_valid_seed(seed):
-        flash('Seed inválida: use só o número da seed (pode começar com sinal de menos).', 'danger')
-        return redirect(url_for('admin_versions'))
-    if seed_map_url and not seed_map_url.startswith(CHUNKSCAN_EMBED_ADDRESS):
-        flash('Mapa embutido inválido: cole o código de embed do ChunkScan (Share > Embed).', 'danger')
+    seed, seed_map_url, seed_error = checked_seed_and_map(request.form['seed'], request.form['seed_map_url'])
+    if seed_error:
+        flash(seed_error, 'danger')
         return redirect(url_for('admin_versions'))
 
     is_current = 1 if request.form.get('is_current') else 0
